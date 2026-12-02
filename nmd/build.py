@@ -110,8 +110,8 @@ INDEX = f"""
     <div class="item"><img class="cover" src="/img/cover-2.jpg" alt="" width="80" height="120" loading="lazy"><div><div class="num">02</div>
       <h3>The 15-Minute Connection Kit <small>38 pages</small></h3>
       <p>52 weekly rituals sorted by age (8–10, 11–13, 14–17), each with an opening line and one question. Plus 6 word-for-word scripts for the hard talks: social media, strangers online, phone rules, and what to say when she shuts down.</p></div></div>
-    <div class="item"><img class="cover" src="/img/cover-3.jpg" alt="" width="80" height="120" loading="lazy"><div><div class="num">03</div>
-      <h3>The Daughter's Worth Journal <small>64 printable pages</small></h3>
+    <div class="item"><img class="cover" src="/img/cover-3.jpg?v=2" alt="" width="80" height="120" loading="lazy"><div><div class="num">03</div>
+      <h3>The Daughter's Self-Worth Journal <small>64 printable pages</small></h3>
       <p>52 weekly prompts she answers in her own words, with a line for you to answer back. A year-long written record of who she is and why she matters.</p></div></div>
   </div>
 </div></section>
@@ -129,11 +129,11 @@ INDEX = f"""
 <section class="offer" id="offer"><div class="wrap">
   <div class="box">
     <div class="kicker">Protect Your Daughter Online · The Father's Playbook</div>
-    <img class="mock" src="/img/bundle.jpg" alt="The Father's Blueprint, the 15-Minute Connection Kit and the Daughter's Worth Journal" width="800" height="1000" loading="lazy">
+    <img class="mock" src="/img/bundle.jpg?v=2" alt="The Father's Blueprint, the 15-Minute Connection Kit and the Daughter's Self-Worth Journal" width="800" height="1000" loading="lazy">
     <ul class="stack">
       <li><span>The Father's Blueprint</span><span>$37</span></li>
       <li><span>The 15-Minute Connection Kit</span><span>$37</span></li>
-      <li><span>The Daughter's Worth Journal</span><span>$23</span></li>
+      <li><span>The Daughter's Self-Worth Journal</span><span>$23</span></li>
       <li class="total"><span>Total value</span><span><s>$97</s></span></li>
     </ul>
     <div class="price">$37 <small>one time</small></div>
@@ -164,7 +164,6 @@ SITE_JS = """(function(){
   var V = {
     h: ['The best <b class="ol ol-b">predator</b> protection costs nothing.', "It's called Dad!", "15 minutes a week to become the one she tells first, before a stranger online does."],
     d: ['It arrives at 1:34am. Who does your <b class="ol ol-w">daughter</b> tell?', "Make sure the answer is you.", "15 minutes a week to become the one she tells first, before a predator gets the chance."],
-    i: ['Try the 10-second rule with your <b class="ol ol-w">daughter</b> tonight.', "Then 15 minutes a week, so she tells you first.", "The full system: 52 rituals, the words for every hard talk, and a journal she writes back in."]
   };
   try { var ac = (new URLSearchParams(location.search).get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0), v = V[ac], h1 = document.getElementById("hero-h1");
     if (v && h1){ h1.innerHTML = '<span class="lead-line">'+v[0]+'</span><br><span class="sub-line">'+v[1]+'</span>'; var l=document.getElementById("hero-lead"); if (l) l.innerHTML = v[2]; } } catch(e){}
@@ -213,7 +212,7 @@ section{padding:56px 0}
 .hero h1 .sub-line{color:#9a9a9a;font-size:.6em;line-height:1.25;display:inline-block;margin-top:10px;letter-spacing:.01em}
 .hero .cred{margin-top:10px;font-size:14px;color:#bdbdbd;padding-left:10px;border-left:3px solid var(--red)}
 .items .item .cover{width:80px;height:auto;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.25);align-self:flex-start}
-.offer .mock{display:block;width:100%;max-width:420px;height:auto;margin:6px auto 18px}
+.offer .mock{display:block;mix-blend-mode:multiply;width:100%;max-width:420px;height:auto;margin:6px auto 18px}
 .lead{font-size:20px;color:#ddd;margin:0 0 28px;max-width:560px}
 .btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:1px;font-weight:700;font-size:19px;padding:17px 26px;border-radius:3px;text-align:center}
 .btn:hover{background:#b81f1f}
@@ -298,7 +297,7 @@ THANKS = f"""<main class="simple"><div class="wrap">
 <div class="kicker">Payment complete</div>
 <h1>You're in. Your playbook is ready.</h1>
 <p>Sign in to <a href="https://whop.com/hub/">Whop</a> and open <strong>Protect Your Daughter Online</strong>. Your 3 PDFs are in <strong>Your Playbook Files</strong>:</p>
-<ul><li>The Father's Blueprint</li><li>The 15-Minute Connection Kit</li><li>The Daughter's Worth Journal</li></ul>
+<ul><li>The Father's Blueprint</li><li>The 15-Minute Connection Kit</li><li>The Daughter's Self-Worth Journal</li></ul>
 <p><strong>Start here:</strong> read the Blueprint tonight, then do Day 1 of the 7-day repair plan tomorrow.</p>
 <p class="meta">Can't find it? Email {M}.</p>
 <p><a class="btn" href="https://whop.com/hub/">Open Whop →</a></p>
