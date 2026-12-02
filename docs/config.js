@@ -1,28 +1,16 @@
 /* ============================================================
-   THE MAGNETIC WIFE: SITE SETTINGS
-   This is the only file you need to edit for checkout and offer
-   changes. Save, then upload the whole folder to Netlify again.
+   NOT MY DAUGHTER: SITE SETTINGS
+   Edit this file for checkout and tracking changes, then rebuild.
    ============================================================ */
-window.TMW = {
-  /* Your Whop Plan ID for the $55 plan, e.g. "plan_AbC123xyz".
-     Whop dashboard > Checkout Links > ... (three dots) > Details.
-     When this is filled in, the Whop checkout appears on the page. */
-  planId: "",
+window.NMD = {
+  /* Whop checkout link for the $27 plan, e.g. "https://whop.com/checkout/plan_XXXX/".
+     Leave empty until the Whop product exists; the buy buttons then point to #offer. */
+  checkoutUrl: "",
 
-  /* Backup: a normal Whop checkout link. Used only if planId is empty. */
-  checkoutUrl: "https://whop.com/checkout/plan_YVuQRgCviQJLl/",
+  /* Price used for tracking events (USD). */
+  value: 27,
 
-  /* Where Whop sends her after paying. */
-  returnUrl: "https://happyspousehappyhouse.love/thank-you/?payment=success",
-
-  /* Price used for Meta Pixel events (USD). */
-  value: 55,
-
-  /* Small label above the price, and the line under it.
-     Set offerUntil to "" to hide that line. */
-  offerLabel: "Early Black Friday price",
-  offerUntil: "",
-
-  /* Meta Pixel */
-  pixelId: "2606152179826950"
+  /* Meta Pixel for this offer. Use a separate pixel from The Magnetic Wife
+     so the two audiences don't mix. Leave empty to switch the pixel off. */
+  pixelId: ""
 };
