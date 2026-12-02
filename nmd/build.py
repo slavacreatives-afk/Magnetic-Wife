@@ -59,10 +59,11 @@ BUY = '<a class="btn" data-buy href="#offer">Get the Father\'s Playbook: $37 →
 INDEX = f"""
 <header class="hero" id="top"><div class="wrap">
   <div class="kicker">For fathers of daughters aged 8–17</div>
-  <h1><span class="lead-line">Here's what actually protects your <b class="ol ol-w">daughter</b> from <b class="ol ol-b">predators</b>.</span><br><span class="sub-line">Without needing to watch her 24/7.</span></h1>
-  <p class="lead">A 15-minute-a-week system that makes you the person she tells first, before a stranger online gets the chance.</p>
+  <h1 id="hero-h1"><span class="lead-line">Here's what actually protects your <b class="ol ol-w">daughter</b> from <b class="ol ol-b">predators</b>.</span><br><span class="sub-line">Without needing to watch her 24/7.</span></h1>
+  <p class="lead" id="hero-lead">15 minutes a week to become the one she tells first, before a stranger online does.</p>
   {BUY}
   <div class="trust">Instant download · 3 PDFs · 30-day refund</div>
+  <div class="cred">Built on University of Utah research and NCMEC and Thorn child-safety data</div>
 </div></header>
 
 <section class="numbers" id="numbers"><div class="wrap">
@@ -103,13 +104,13 @@ INDEX = f"""
   <h2>The system</h2>
   <p class="sub">Three pieces. One habit: 15 minutes a week.</p>
   <div class="items">
-    <div class="item"><div class="num">01</div><div>
+    <div class="item"><img class="cover" src="/img/cover-1.jpg" alt="" width="80" height="120" loading="lazy"><div><div class="num">01</div>
       <h3>The Father's Blueprint <small>E-book · 31 pages</small></h3>
       <p>The 4 pillars (attention, affirmation, presence, boundaries). 14 early warning signs and what each one usually means. A 7-day repair plan if she's already drifting. Readable in one evening.</p></div></div>
-    <div class="item"><div class="num">02</div><div>
+    <div class="item"><img class="cover" src="/img/cover-2.jpg" alt="" width="80" height="120" loading="lazy"><div><div class="num">02</div>
       <h3>The 15-Minute Connection Kit <small>38 pages</small></h3>
       <p>52 weekly rituals sorted by age (8–10, 11–13, 14–17), each with an opening line and one question. Plus 6 word-for-word scripts for the hard talks: social media, strangers online, phone rules, and what to say when she shuts down.</p></div></div>
-    <div class="item"><div class="num">03</div><div>
+    <div class="item"><img class="cover" src="/img/cover-3.jpg" alt="" width="80" height="120" loading="lazy"><div><div class="num">03</div>
       <h3>The Daughter's Worth Journal <small>64 printable pages</small></h3>
       <p>52 weekly prompts she answers in her own words, with a line for you to answer back. A year-long written record of who she is and why she matters.</p></div></div>
   </div>
@@ -128,6 +129,7 @@ INDEX = f"""
 <section class="offer" id="offer"><div class="wrap">
   <div class="box">
     <div class="kicker">Protect Your Daughter Online · The Father's Playbook</div>
+    <img class="mock" src="/img/bundle.jpg" alt="The Father's Blueprint, the 15-Minute Connection Kit and the Daughter's Worth Journal" width="800" height="1000" loading="lazy">
     <ul class="stack">
       <li><span>The Father's Blueprint</span><span>$39</span></li>
       <li><span>The 15-Minute Connection Kit</span><span>$37</span></li>
@@ -159,6 +161,13 @@ INDEX = f"""
 """
 
 SITE_JS = """(function(){
+  var V = {
+    h: ['The best protection from <b class="ol ol-b">predators</b> costs nothing.', "It's called Dad. Here's how to use it.", "15 minutes a week to become the one she tells first, before a stranger online does."],
+    d: ['A stranger messages your <b class="ol ol-w">daughter</b> at 1:34am.', "Who does she tell? Make sure it's you.", "15 minutes a week to become the one she tells first, before a predator gets the chance."],
+    i: ['Try the 10-second rule with your <b class="ol ol-w">daughter</b> tonight.', "Then 15 minutes a week, so she tells you first.", "The full system: 52 rituals, the words for every hard talk, and a journal she writes back in."]
+  };
+  try { var ac = (new URLSearchParams(location.search).get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0), v = V[ac], h1 = document.getElementById("hero-h1");
+    if (v && h1){ h1.innerHTML = '<span class="lead-line">'+v[0]+'</span><br><span class="sub-line">'+v[1]+'</span>'; var l=document.getElementById("hero-lead"); if (l) l.innerHTML = v[2]; } } catch(e){}
   var C = window.NMD || {}, initiated = false, KEY = "nmd:checkout-started";
   function track(n, p){ if (typeof fbq === "function") fbq("track", n, p || {}); if (window.posthog && posthog.capture) posthog.capture(n, p || {}); }
   function params(){ return {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||37, currency:"USD", num_items:1}; }
@@ -201,7 +210,10 @@ section{padding:56px 0}
 .hero h1 .ol-w{color:#0B0B0B;background:#fff}
 .hero h1 .ol-b{color:#fff;background:var(--red)}
 .hero h1 .lead-line{color:#fff}
-.hero h1 .sub-line{color:#a8a8a8}
+.hero h1 .sub-line{color:#9a9a9a;font-size:.6em;line-height:1.25;display:inline-block;margin-top:10px;letter-spacing:.01em}
+.hero .cred{margin-top:10px;font-size:14px;color:#bdbdbd;padding-left:10px;border-left:3px solid var(--red)}
+.items .item .cover{width:80px;height:auto;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.25);align-self:flex-start}
+.offer .mock{display:block;width:100%;max-width:420px;height:auto;margin:6px auto 18px}
 .lead{font-size:20px;color:#ddd;margin:0 0 28px;max-width:560px}
 .btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:1px;font-weight:700;font-size:19px;padding:17px 26px;border-radius:3px;text-align:center}
 .btn:hover{background:#b81f1f}
@@ -229,7 +241,7 @@ section{padding:56px 0}
 .punch span{color:var(--red)}
 .sub{margin:-8px 0 24px;color:var(--grey)}
 .item{display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
-.num{font-size:34px;font-weight:700;color:var(--red);line-height:1;min-width:48px}
+.num{font-size:22px;font-weight:700;color:var(--red);line-height:1;margin-bottom:6px}
 .item h3{margin:0 0 6px;font-size:22px;text-transform:uppercase}
 .item h3 small{display:block;font-size:13px;color:var(--grey);letter-spacing:1px;font-weight:500}
 .item p{margin:0;font-size:17px}

@@ -1,4 +1,11 @@
 (function(){
+  var V = {
+    h: ['The best protection from <b class="ol ol-b">predators</b> costs nothing.', "It's called Dad. Here's how to use it.", "15 minutes a week to become the one she tells first, before a stranger online does."],
+    d: ['A stranger messages your <b class="ol ol-w">daughter</b> at 1:34am.', "Who does she tell? Make sure it's you.", "15 minutes a week to become the one she tells first, before a predator gets the chance."],
+    i: ['Try the 10-second rule with your <b class="ol ol-w">daughter</b> tonight.', "Then 15 minutes a week, so she tells you first.", "The full system: 52 rituals, the words for every hard talk, and a journal she writes back in."]
+  };
+  try { var ac = (new URLSearchParams(location.search).get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0), v = V[ac], h1 = document.getElementById("hero-h1");
+    if (v && h1){ h1.innerHTML = '<span class="lead-line">'+v[0]+'</span><br><span class="sub-line">'+v[1]+'</span>'; var l=document.getElementById("hero-lead"); if (l) l.innerHTML = v[2]; } } catch(e){}
   var C = window.NMD || {}, initiated = false, KEY = "nmd:checkout-started";
   function track(n, p){ if (typeof fbq === "function") fbq("track", n, p || {}); if (window.posthog && posthog.capture) posthog.capture(n, p || {}); }
   function params(){ return {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||37, currency:"USD", num_items:1}; }
