@@ -131,10 +131,10 @@ INDEX = f"""
     <div class="kicker">Protect Your Daughter Online · The Father's Playbook</div>
     <img class="mock" src="/img/bundle.jpg" alt="The Father's Blueprint, the 15-Minute Connection Kit and the Daughter's Worth Journal" width="800" height="1000" loading="lazy">
     <ul class="stack">
-      <li><span>The Father's Blueprint</span><span>$39</span></li>
+      <li><span>The Father's Blueprint</span><span>$37</span></li>
       <li><span>The 15-Minute Connection Kit</span><span>$37</span></li>
       <li><span>The Daughter's Worth Journal</span><span>$23</span></li>
-      <li class="total"><span>Total value</span><span><s>$99</s></span></li>
+      <li class="total"><span>Total value</span><span><s>$97</s></span></li>
     </ul>
     <div class="price">$37 <small>one time</small></div>
     <div id="checkout">{BUY.replace('href="#offer"', 'href="#offer" id="buy-main"')}</div>
