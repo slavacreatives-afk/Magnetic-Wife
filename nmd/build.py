@@ -54,7 +54,7 @@ HELP = """<div class="help"><div class="help-l">If she is in danger</div>
 In the US, also report to the NCMEC CyberTipline (<a href="https://report.cybertip.org">report.cybertip.org</a>, 1-800-843-5678).
 In the UK, report to CEOP (<a href="https://www.ceop.police.uk">ceop.police.uk</a>). Elsewhere, contact your national child-protection hotline.</p></div>"""
 
-BUY = '<a class="btn" data-buy href="#offer">Get the Father\'s Playbook: $27 →</a>'
+BUY = '<a class="btn" data-buy href="#offer">Get the Father\'s Playbook: $37 →</a>'
 
 INDEX = f"""
 <header class="hero" id="top"><div class="wrap">
@@ -122,19 +122,19 @@ INDEX = f"""
     <div><b>52</b><span>weeks</span></div><i>=</i>
     <div><b>13 hrs</b><span>a year</span></div>
   </div>
-  <p>$27 once works out to about <strong>52 cents a week</strong> for the first year. No subscription.</p>
+  <p>$37 once works out to about <strong>71 cents a week</strong> for the first year. No subscription.</p>
 </div></section>
 
 <section class="offer" id="offer"><div class="wrap">
   <div class="box">
     <div class="kicker">Protect Your Daughter Online · The Father's Playbook</div>
     <ul class="stack">
-      <li><span>The Father's Blueprint</span><span>$27</span></li>
-      <li><span>The 15-Minute Connection Kit</span><span>$27</span></li>
-      <li><span>The Daughter's Worth Journal</span><span>$17</span></li>
-      <li class="total"><span>Total value</span><span><s>$71</s></span></li>
+      <li><span>The Father's Blueprint</span><span>$37</span></li>
+      <li><span>The 15-Minute Connection Kit</span><span>$37</span></li>
+      <li><span>The Daughter's Worth Journal</span><span>$23</span></li>
+      <li class="total"><span>Total value</span><span><s>$97</s></span></li>
     </ul>
-    <div class="price">$27 <small>one time</small></div>
+    <div class="price">$37 <small>one time</small></div>
     <div id="checkout">{BUY.replace('href="#offer"', 'href="#offer" id="buy-main"')}</div>
     <div class="trust">Instant access on Whop · 30-day refund, no questions asked</div>
   </div>
@@ -155,13 +155,13 @@ INDEX = f"""
   {HELP}
 </div></section>
 
-<div class="sticky" id="sticky"><span>The Father's Playbook · <b>$27</b></span><a class="btn sm" data-buy href="#offer">Get it →</a></div>
+<div class="sticky" id="sticky"><span>The Father's Playbook · <b>$37</b></span><a class="btn sm" data-buy href="#offer">Get it →</a></div>
 """
 
 SITE_JS = """(function(){
   var C = window.NMD || {}, initiated = false, KEY = "nmd:checkout-started";
   function track(n, p){ if (typeof fbq === "function") fbq("track", n, p || {}); if (window.posthog && posthog.capture) posthog.capture(n, p || {}); }
-  function params(){ return {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||27, currency:"USD", num_items:1}; }
+  function params(){ return {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||37, currency:"USD", num_items:1}; }
   function withUtm(url){ try { var q = new URLSearchParams(location.search), u = new URL(url);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){ var v=q.get(k); if (v) u.searchParams.set(k,v); });
     return u.toString(); } catch(e){ return url; } }
@@ -273,7 +273,7 @@ PURCHASE_JS = """<script>
   try { started = Number(localStorage.getItem("nmd:checkout-started")) || 0; done = sessionStorage.getItem("nmd:purchase") === "1"; } catch(e){}
   var recent = started && (Date.now() - started) < 2*60*60*1000;
   if (done || !(confirmed || recent)) return;
-  var p = {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||27, currency:"USD", num_items:1};
+  var p = {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||37, currency:"USD", num_items:1};
   if (typeof fbq === "function") fbq("track", "Purchase", p);
   if (window.posthog && posthog.capture) posthog.capture("Purchase", p);
   try { sessionStorage.setItem("nmd:purchase","1"); localStorage.removeItem("nmd:checkout-started"); } catch(e){}
