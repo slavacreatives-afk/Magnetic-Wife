@@ -75,10 +75,23 @@ INDEX = f"""
   </div>
 </div></section>
 
+<section class="tried"><div class="wrap">
+  <h2>What most fathers try</h2>
+  <p class="sub">Each one makes sense. Each one fails for the same reason.</p>
+  <div class="fails">
+    <div class="fail"><b>Parental control apps</b><p>They cover the phone you know about. Not the second account, the friend's phone, or the school laptop.</p></div>
+    <div class="fail"><b>Taking her phone away</b><p>She learns that telling you something costs her the phone. Next time, she doesn't tell you.</p></div>
+    <div class="fail"><b>Reading her messages</b><p>She finds out. The conversations move somewhere you can't see, and you become the person she hides from.</p></div>
+    <div class="fail"><b>The one big talk</b><p>One talk doesn't survive months of silence. Kids open up in small, regular moments, not lectures.</p></div>
+    <div class="fail"><b>Leaving it to school</b><p>School can explain the danger. It can't make you the person she comes to when it happens.</p></div>
+  </div>
+  <p class="punch">All five work from the outside.<br><span>This works on what decides the outcome: whether she tells you.</span></p>
+</div></section>
+
 <section class="logic"><div class="wrap">
   <h2>The logic</h2>
   <ol class="steps">
-    <li><strong>You can't control every app, message or room.</strong> Parental controls cover the device, not the person.</li>
+    <li><strong>Sooner or later, something gets through.</strong> No rule or app covers every account, device and message.</li>
     <li><strong>So when something goes wrong online, one thing protects her:</strong> whether she comes and tells you.</li>
     <li><strong>Whether she tells you is decided long before that moment.</strong> It depends on the relationship you've built, not the rules you've set.</li>
     <li><strong>The research agrees.</strong> A University of Utah study of sisters, published in <em>Developmental Psychology</em>, found that what shaped daughters' risk-taking was the quality of their father's involvement, not just whether he lived at home.</li>
@@ -195,6 +208,13 @@ section{padding:56px 0}
 .stat p{margin:8px 0 10px;font-size:16px;line-height:1.4}
 .stat cite{font-style:normal;font-size:12px;color:var(--grey);font-family:Oswald,sans-serif;letter-spacing:.5px;text-transform:uppercase}
 .logic{background:#f5f5f4}
+.fails{display:grid;gap:12px;margin-bottom:22px}
+.fail{border-left:5px solid var(--red);padding:4px 0 4px 16px}
+.fail b{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;font-size:19px;letter-spacing:.3px;display:block}
+.fail b:before{content:"\\2715  ";color:var(--red)}
+.fail p{margin:4px 0 0;font-size:16px;line-height:1.45}
+.tried .punch{font-size:24px}
+@media(min-width:760px){.fails{grid-template-columns:1fr 1fr}}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{counter-increment:s;position:relative;padding:0 0 18px 52px}
 .steps li:before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;background:var(--ink);color:#fff;font-family:Oswald,sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center}
