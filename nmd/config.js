@@ -12,5 +12,5 @@ window.NMD = {
 
   /* Meta Pixel for this offer. Use a separate pixel from The Magnetic Wife
      so the two audiences don't mix. Leave empty to switch the pixel off. */
-  pixelId: ""
+  pixelId: "1771040215025448"
 };
