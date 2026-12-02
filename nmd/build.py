@@ -207,7 +207,7 @@ section{padding:56px 0}
 .hero h1 span{color:var(--red)}
 .hero h1 .ol{font:inherit;letter-spacing:inherit;text-transform:inherit;display:inline-block;line-height:.95;padding:.1em .12em .07em;margin:.08em .03em}
 .hero h1 .ol-w{color:#0B0B0B;background:#fff}
-.hero h1 .ol-b{color:#fff;background:var(--red)}
+.hero h1 .ol-b{color:#0B0B0B;background:var(--red)}
 .hero h1 .lead-line{color:#fff}
 .hero h1 .sub-line{color:#fff;font-size:.92em;line-height:1.1;display:inline-block;margin-top:14px;padding-bottom:6px;border-bottom:6px solid var(--red)}
 .hero h1 .ol-you{color:var(--red);background:#fff}
