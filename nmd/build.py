@@ -163,7 +163,7 @@ INDEX = f"""
 SITE_JS = """(function(){
   var V = {
     h: ['The best <b class="ol ol-b">predator</b> protection costs nothing.', "It's called Dad!", "15 minutes a week to become the one she tells first, before a stranger online does."],
-    d: ['It arrives at 1:34am. Who does your <b class="ol ol-w">daughter</b> tell?', "Make sure the answer is you.", "15 minutes a week to become the one she tells first, before a predator gets the chance."],
+    d: ['It arrives at 1:34am. Who does your <b class="ol ol-w">daughter</b> tell?', "Make sure the answer is <span class='you'>you</span>.", "15 minutes a week to become the one she tells first, before a predator gets the chance."],
   };
   try { var ac = (new URLSearchParams(location.search).get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0), v = V[ac], h1 = document.getElementById("hero-h1");
     if (v && h1){ h1.innerHTML = '<span class="lead-line">'+v[0]+'</span><br><span class="sub-line">'+v[1]+'</span>'; var l=document.getElementById("hero-lead"); if (l) l.innerHTML = v[2]; } } catch(e){}
@@ -210,6 +210,7 @@ section{padding:56px 0}
 .hero h1 .ol-b{color:#fff;background:var(--red)}
 .hero h1 .lead-line{color:#fff}
 .hero h1 .sub-line{color:#fff;font-size:.92em;line-height:1.1;display:inline-block;margin-top:14px;padding-bottom:6px;border-bottom:6px solid var(--red)}
+.hero h1 .sub-line .you{color:var(--red)}
 .hero .cred{margin-top:10px;font-size:14px;color:#bdbdbd;padding-left:10px;border-left:3px solid var(--red)}
 .items .item .cover{width:80px;height:auto;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.25);align-self:flex-start}
 .offer .mock{display:block;mix-blend-mode:multiply;width:100%;max-width:420px;height:auto;margin:6px auto 18px}
