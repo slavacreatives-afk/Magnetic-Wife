@@ -8,4 +8,4 @@ The site now serves **Not My Daughter: The Father's Playbook** ($27).
 
 ## The Magnetic Wife (archived)
 
-The previous offer's source is in `archive/magnetic-wife/`. The last live version is tagged `magnetic-wife-final`. To restore it, check out `docs/` from that tag.
+The previous offer's source is in `archive/magnetic-wife/`. The last live version is kept on the `magnetic-wife-archive` branch. To restore it, check out `docs/` from that branch.
