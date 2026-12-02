@@ -219,6 +219,7 @@ section{padding:56px 0}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{counter-increment:s;position:relative;padding:0 0 18px 52px}
 .steps li:before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;background:var(--ink);color:#fff;font-family:Oswald,sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps li strong{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-skip-ink:none}
 .punch{font-size:28px;line-height:1.15;text-transform:uppercase;font-weight:700;margin:14px 0 0}
 .punch span{color:var(--red)}
 .sub{margin:-8px 0 24px;color:var(--grey)}
