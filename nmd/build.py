@@ -195,9 +195,9 @@ h2{font-size:30px;text-transform:uppercase;margin:0 0 22px;padding-top:14px;bord
 section{padding:56px 0}
 .kicker{color:var(--red);text-transform:uppercase;letter-spacing:3px;font-size:13px;font-weight:500}
 .hero{background:var(--ink);color:#fff;padding:64px 0 56px}
-.hero h1{font-size:42px;line-height:1.08;text-transform:uppercase;margin:14px 0 18px}
+.hero h1{font-size:42px;line-height:1.14;text-transform:uppercase;margin:14px 0 18px}
 .hero h1 span{color:var(--red)}
-.hero h1 .ol{font:inherit;letter-spacing:inherit;text-transform:inherit;background:var(--red);padding:0 .14em;margin:0 .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.15}
+.hero h1 .ol{font:inherit;letter-spacing:inherit;text-transform:inherit;display:inline-block;line-height:.95;padding:.1em .12em .07em;margin:0 .03em}
 .hero h1 .ol-w{color:#0B0B0B;background:#fff}
 .hero h1 .ol-b{color:#fff;background:var(--red)}
 .hero h1 .lead-line{color:#fff}
