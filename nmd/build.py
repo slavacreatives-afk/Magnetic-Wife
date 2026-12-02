@@ -91,10 +91,10 @@ INDEX = f"""
 <section class="logic"><div class="wrap">
   <h2>The logic</h2>
   <ol class="steps">
-    <li><strong>Sooner or later, something gets through.</strong> No rule or app covers every account, device and message.</li>
-    <li><strong>So when something goes wrong online, one thing protects her:</strong> whether she comes and tells you.</li>
-    <li><strong>Whether she tells you is decided long before that moment.</strong> It depends on the relationship you've built, not the rules you've set.</li>
-    <li><strong>The research agrees.</strong> A University of Utah study of sisters, published in <em>Developmental Psychology</em>, found that what shaped daughters' risk-taking was the quality of their father's involvement, not just whether he lived at home.</li>
+    <li><strong>Sooner or later, something gets through.</strong> No rule or app covers <span class="hl">every account, device and message</span>.</li>
+    <li><strong>So when something goes wrong online, one thing protects her:</strong> <span class="hl">whether she comes and tells you.</span></li>
+    <li><strong>Whether she tells you is decided long before that moment.</strong> It depends on <span class="hl">the relationship you've built, not the rules you've set.</span></li>
+    <li><strong>The research agrees.</strong> A University of Utah study of sisters, published in <em>Developmental Psychology</em>, found that what shaped daughters' risk-taking was <span class="hl">the quality of their father's involvement</span>, not just whether he lived at home.</li>
   </ol>
   <p class="punch">Being in the house isn't enough. <span>Connection is the protection.</span></p>
 </div></section>
@@ -219,7 +219,7 @@ section{padding:56px 0}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{counter-increment:s;position:relative;padding:0 0 18px 52px}
 .steps li:before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;background:var(--ink);color:#fff;font-family:Oswald,sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center}
-.steps li strong{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.hl{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='10' viewBox='0 0 140 10'%3E%3Cpath d='M0 5.5 C 14 3.2, 27 7.4, 43 5 S 72 3, 88 5.8 S 116 7.2, 140 5.5' fill='none' stroke='%23D62828' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left bottom/140px 10px;padding-bottom:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .punch{font-size:28px;line-height:1.15;text-transform:uppercase;font-weight:700;margin:14px 0 0}
 .punch span{color:var(--red)}
 .sub{margin:-8px 0 24px;color:var(--grey)}
