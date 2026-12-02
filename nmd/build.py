@@ -59,7 +59,7 @@ BUY = '<a class="btn" data-buy href="#offer">Get the Father\'s Playbook: $27 →
 INDEX = f"""
 <header class="hero" id="top"><div class="wrap">
   <div class="kicker">For fathers of daughters aged 8–17</div>
-  <h1>You can't watch her phone 24/7.<br><span>Here's what actually protects your <b class="ol ol-w">daughter</b> from <b class="ol ol-b">predators</b>.</span></h1>
+  <h1><span>Here's what actually protects your <b class="ol ol-w">daughter</b> from <b class="ol ol-b">predators</b>.</span><br>You can't watch her phone 24/7.</h1>
   <p class="lead">A 15-minute-a-week system that makes you the person she tells first, before a stranger online gets the chance.</p>
   {BUY}
   <div class="trust">Instant download · 3 PDFs · 30-day refund</div>
