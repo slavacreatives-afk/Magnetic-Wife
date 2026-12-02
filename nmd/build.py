@@ -59,7 +59,7 @@ BUY = '<a class="btn" data-buy href="#offer">Get the Father\'s Playbook: $27 →
 INDEX = f"""
 <header class="hero" id="top"><div class="wrap">
   <div class="kicker">For fathers of daughters aged 8–17</div>
-  <h1><span>Here's what actually protects your <b class="ol ol-w">daughter</b> from <b class="ol ol-b">predators</b>.</span><br>You can't watch her phone 24/7.</h1>
+  <h1><span class="lead-line">Here's what actually protects your <b class="ol ol-w">daughter</b> from <b class="ol ol-b">predators</b>.</span><br><span class="sub-line">You can't watch her phone 24/7.</span></h1>
   <p class="lead">A 15-minute-a-week system that makes you the person she tells first, before a stranger online gets the chance.</p>
   {BUY}
   <div class="trust">Instant download · 3 PDFs · 30-day refund</div>
@@ -198,8 +198,10 @@ section{padding:56px 0}
 .hero h1{font-size:42px;line-height:1.08;text-transform:uppercase;margin:14px 0 18px}
 .hero h1 span{color:var(--red)}
 .hero h1 .ol{font:inherit;letter-spacing:inherit;text-transform:inherit;background:var(--red);padding:0 .14em;margin:0 .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.15}
-.hero h1 .ol-w{color:#fff}
-.hero h1 .ol-b{color:#0B0B0B}
+.hero h1 .ol-w{color:#0B0B0B;background:#fff}
+.hero h1 .ol-b{color:#fff;background:var(--red)}
+.hero h1 .lead-line{color:#fff}
+.hero h1 .sub-line{color:#a8a8a8}
 .lead{font-size:20px;color:#ddd;margin:0 0 28px;max-width:560px}
 .btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:1px;font-weight:700;font-size:19px;padding:17px 26px;border-radius:3px;text-align:center}
 .btn:hover{background:#b81f1f}
