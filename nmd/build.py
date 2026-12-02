@@ -162,7 +162,7 @@ INDEX = f"""
 
 SITE_JS = """(function(){
   var V = {
-    h: ['The best <b class="ol ol-b">predator</b> protection costs nothing.', "It's called Dad!", "15 minutes a week to become the one she tells first, before a stranger online does."],
+    h: ['The best <b class="ol ol-b">predator</b> protection costs nothing.', "It's called <span class='you'>Dad</span>!", "15 minutes a week to become the one she tells first, before a stranger online does."],
     d: ['It arrives at 1:34am. Who does your <b class="ol ol-w">daughter</b> tell?', "Make sure the answer is <span class='you'>you</span>.", "15 minutes a week to become the one she tells first, before a predator gets the chance."],
   };
   try { var ac = (new URLSearchParams(location.search).get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0), v = V[ac], h1 = document.getElementById("hero-h1");
