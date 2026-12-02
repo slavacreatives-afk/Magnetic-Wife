@@ -1,7 +1,7 @@
 (function(){
   var V = {
-    h: ['The best <b class="ol ol-b">predator</b> protection costs nothing.', "It's called <span class='you'>Dad</span>!", "15 minutes a week to become the one she tells first, before a stranger online does."],
-    d: ['It arrives at 1:34am. Who does your <b class="ol ol-w">daughter</b> tell?', "Make sure the answer is <span class='you'>you</span>.", "15 minutes a week to become the one she tells first, before a predator gets the chance."],
+    h: ['The best <b class="ol ol-b">predator</b> protection costs nothing.', "It's called <b class='ol ol-you'>Dad</b>!", "15 minutes a week to become the one she tells first, before a stranger online does."],
+    d: ['It arrives at 1:34am. Who does your <b class="ol ol-w">daughter</b> tell?', "Make sure the answer is <b class='ol ol-you'>you</b>.", "15 minutes a week to become the one she tells first, before a predator gets the chance."],
   };
   try { var ac = (new URLSearchParams(location.search).get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0), v = V[ac], h1 = document.getElementById("hero-h1");
     if (v && h1){ h1.innerHTML = '<span class="lead-line">'+v[0]+'</span><br><span class="sub-line">'+v[1]+'</span>'; var l=document.getElementById("hero-lead"); if (l) l.innerHTML = v[2]; } } catch(e){}
