@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Purchase confirmed | Not My Daughter</title><meta name="description" content="Your purchase is confirmed.">
-<meta property="og:title" content="Purchase confirmed | Not My Daughter"><meta property="og:description" content="Your purchase is confirmed.">
+<title>Purchase confirmed | Protect Your Daughter Online</title><meta name="description" content="Your purchase is confirmed.">
+<meta property="og:title" content="Purchase confirmed | Protect Your Daughter Online"><meta property="og:description" content="Your purchase is confirmed.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=94d92449">
-<script src="/config.js?v=94d92449"></script>
+<link rel="stylesheet" href="/styles.css?v=3136a453">
+<script src="/config.js?v=3136a453"></script>
 <script>
 (function(){var C=window.NMD||{};if(!C.pixelId)return;
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -21,7 +21,7 @@ posthog.register({offer:'not-my-daughter'});
 <main class="simple"><div class="wrap">
 <div class="kicker">Payment complete</div>
 <h1>You're in. Your playbook is ready.</h1>
-<p>Sign in to <a href="https://whop.com/hub/">Whop</a> and open <strong>Not My Daughter</strong>. Your 3 PDFs are in <strong>Your Playbook Files</strong>:</p>
+<p>Sign in to <a href="https://whop.com/hub/">Whop</a> and open <strong>Protect Your Daughter Online</strong>. Your 3 PDFs are in <strong>Your Playbook Files</strong>:</p>
 <ul><li>The Father's Blueprint</li><li>The 15-Minute Connection Kit</li><li>The Daughter's Worth Journal</li></ul>
 <p><strong>Start here:</strong> read the Blueprint tonight, then do Day 1 of the 7-day repair plan tomorrow.</p>
 <p class="meta">Can't find it? Email <a href="mailto:slavacreatives@gmail.com">slavacreatives@gmail.com</a>.</p>
@@ -38,7 +38,7 @@ posthog.register({offer:'not-my-daughter'});
   try { started = Number(localStorage.getItem("nmd:checkout-started")) || 0; done = sessionStorage.getItem("nmd:purchase") === "1"; } catch(e){}
   var recent = started && (Date.now() - started) < 2*60*60*1000;
   if (done || !(confirmed || recent)) return;
-  var p = {content_name:"Not My Daughter", content_ids:"not-my-daughter", content_type:"product", value:C.value||27, currency:"USD", num_items:1};
+  var p = {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||27, currency:"USD", num_items:1};
   if (typeof fbq === "function") fbq("track", "Purchase", p);
   if (window.posthog && posthog.capture) posthog.capture("Purchase", p);
   try { sessionStorage.setItem("nmd:purchase","1"); localStorage.removeItem("nmd:checkout-started"); } catch(e){}

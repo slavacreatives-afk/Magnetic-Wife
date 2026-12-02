@@ -1,6 +1,6 @@
 # happyspousehappyhouse.love
 
-The site now serves **Not My Daughter: The Father's Playbook** ($27).
+The site now serves **Protect Your Daughter Online: The Father's Playbook** ($27).
 
 - Source: `nmd/build.py` (page copy, styles, tracking) and `nmd/config.js` (Whop checkout link, price, Meta pixel)
 - Build: `python3 nmd/build.py` writes the site to `docs/`, which GitHub Pages serves

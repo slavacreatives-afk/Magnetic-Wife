@@ -1,4 +1,4 @@
-"""Build the Not My Daughter site into docs/ (served by GitHub Pages).
+"""Build the Protect Your Daughter Online site into docs/ (served by GitHub Pages).
 
 Run:  python3 build.py
 Edit checkout and pixel settings in config.js.
@@ -127,7 +127,7 @@ INDEX = f"""
 
 <section class="offer" id="offer"><div class="wrap">
   <div class="box">
-    <div class="kicker">Not My Daughter · The Father's Playbook</div>
+    <div class="kicker">Protect Your Daughter Online · The Father's Playbook</div>
     <ul class="stack">
       <li><span>The Father's Blueprint</span><span>$27</span></li>
       <li><span>The 15-Minute Connection Kit</span><span>$27</span></li>
@@ -161,7 +161,7 @@ INDEX = f"""
 SITE_JS = """(function(){
   var C = window.NMD || {}, initiated = false, KEY = "nmd:checkout-started";
   function track(n, p){ if (typeof fbq === "function") fbq("track", n, p || {}); if (window.posthog && posthog.capture) posthog.capture(n, p || {}); }
-  function params(){ return {content_name:"Not My Daughter", content_ids:"not-my-daughter", content_type:"product", value:C.value||27, currency:"USD", num_items:1}; }
+  function params(){ return {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||27, currency:"USD", num_items:1}; }
   function withUtm(url){ try { var q = new URLSearchParams(location.search), u = new URL(url);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){ var v=q.get(k); if (v) u.searchParams.set(k,v); });
     return u.toString(); } catch(e){ return url; } }
@@ -271,7 +271,7 @@ PURCHASE_JS = """<script>
   try { started = Number(localStorage.getItem("nmd:checkout-started")) || 0; done = sessionStorage.getItem("nmd:purchase") === "1"; } catch(e){}
   var recent = started && (Date.now() - started) < 2*60*60*1000;
   if (done || !(confirmed || recent)) return;
-  var p = {content_name:"Not My Daughter", content_ids:"not-my-daughter", content_type:"product", value:C.value||27, currency:"USD", num_items:1};
+  var p = {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||27, currency:"USD", num_items:1};
   if (typeof fbq === "function") fbq("track", "Purchase", p);
   if (window.posthog && posthog.capture) posthog.capture("Purchase", p);
   try { sessionStorage.setItem("nmd:purchase","1"); localStorage.removeItem("nmd:checkout-started"); } catch(e){}
@@ -283,7 +283,7 @@ M = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 THANKS = f"""<main class="simple"><div class="wrap">
 <div class="kicker">Payment complete</div>
 <h1>You're in. Your playbook is ready.</h1>
-<p>Sign in to <a href="https://whop.com/hub/">Whop</a> and open <strong>Not My Daughter</strong>. Your 3 PDFs are in <strong>Your Playbook Files</strong>:</p>
+<p>Sign in to <a href="https://whop.com/hub/">Whop</a> and open <strong>Protect Your Daughter Online</strong>. Your 3 PDFs are in <strong>Your Playbook Files</strong>:</p>
 <ul><li>The Father's Blueprint</li><li>The 15-Minute Connection Kit</li><li>The Daughter's Worth Journal</li></ul>
 <p><strong>Start here:</strong> read the Blueprint tonight, then do Day 1 of the 7-day repair plan tomorrow.</p>
 <p class="meta">Can't find it? Email {M}.</p>
@@ -298,8 +298,8 @@ def legal(title, intro, sections):
     return b + '<p class="meta">This page is meant to make the agreement easier to understand. It is not legal advice.</p></div></main>'
 
 
-TERMS = legal("Terms & Conditions", "The ground rules for using Not My Daughter and placing an order.", [
-    ("Using Not My Daughter", [f"These Terms govern your use of the Not My Daughter website and digital guides (the \"Services\"). By using the Services or placing an order, you agree to these Terms. You can reach us at {M}. The Services are intended for adults."]),
+TERMS = legal("Terms & Conditions", "The ground rules for using Protect Your Daughter Online and placing an order.", [
+    ("Using Protect Your Daughter Online", [f"These Terms govern your use of the Protect Your Daughter Online website and digital guides (the \"Services\"). By using the Services or placing an order, you agree to these Terms. You can reach us at {M}. The Services are intended for adults."]),
     ("Orders and payment", ["Prices are shown in <strong>USD</strong>. Payments are processed through <strong>Whop</strong>. Taxes are shown at checkout where required by law."]),
     ("Refunds", [f"Our <a href=\"/refunds/\">Refund Policy</a> applies. You can request a full refund within 30 days of purchase by emailing {M}."]),
     ("Not professional advice", ["The Services are an educational parenting guide. They are not therapy, counselling, medical, legal or law-enforcement advice. If a child is in danger or being exploited, contact the police and the relevant child-protection organization immediately."]),
@@ -334,13 +334,13 @@ VERSION = hashlib.md5((CSS + SITE_JS + cfg).encode()).hexdigest()[:8]
 write("styles.css", CSS)
 write("site.js", SITE_JS)
 write("config.js", cfg)
-TITLE = "Not My Daughter: The Father's Playbook"
+TITLE = "Protect Your Daughter Online: The Father's Playbook"
 DESC = "A 15-minute-a-week system that makes you the person she tells first, before a stranger online gets the chance."
 write("index.html", page(TITLE, DESC, INDEX, scripts=f'<script src="/site.js?v={VERSION}"></script>'))
-write("thank-you/index.html", page("Purchase confirmed | Not My Daughter", "Your purchase is confirmed.", THANKS, extra_head='<meta name="robots" content="noindex">', scripts=PURCHASE_JS))
-write("terms/index.html", page("Terms | Not My Daughter", "Terms & Conditions", TERMS))
-write("privacy/index.html", page("Privacy | Not My Daughter", "Privacy Notice", PRIVACY))
-write("refunds/index.html", page("Refunds | Not My Daughter", "Refund Policy", REFUNDS))
+write("thank-you/index.html", page("Purchase confirmed | Protect Your Daughter Online", "Your purchase is confirmed.", THANKS, extra_head='<meta name="robots" content="noindex">', scripts=PURCHASE_JS))
+write("terms/index.html", page("Terms | Protect Your Daughter Online", "Terms & Conditions", TERMS))
+write("privacy/index.html", page("Privacy | Protect Your Daughter Online", "Privacy Notice", PRIVACY))
+write("refunds/index.html", page("Refunds | Protect Your Daughter Online", "Refund Policy", REFUNDS))
 write(".nojekyll", "")
 if DOMAIN:
     write("CNAME", DOMAIN)
