@@ -26,6 +26,7 @@ section{padding:56px 0}
 .fail b{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;font-size:19px;letter-spacing:.3px;display:block}
 .fail b:before{content:"\2715  ";color:var(--red)}
 .fail p{margin:4px 0 0;font-size:16px;line-height:1.45}
+.fail i{display:block;margin-top:6px;font-size:15px;color:var(--red);font-style:italic;font-weight:700}
 .tried .punch{font-size:24px}
 @media(min-width:760px){.fails{grid-template-columns:1fr 1fr}}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}

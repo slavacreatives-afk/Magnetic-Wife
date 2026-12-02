@@ -77,15 +77,15 @@ INDEX = f"""
 
 <section class="tried"><div class="wrap">
   <h2>What most fathers try</h2>
-  <p class="sub">Each one makes sense. Each one fails for the same reason.</p>
+  <p class="sub">Each one makes sense. Each one fails, and most leave the relationship worse than before.</p>
   <div class="fails">
-    <div class="fail"><b>Parental control apps</b><p>They cover the phone you know about. Not the second account, the friend's phone, or the school laptop.</p></div>
-    <div class="fail"><b>Taking her phone away</b><p>She learns that telling you something costs her the phone. Next time, she doesn't tell you.</p></div>
-    <div class="fail"><b>Reading her messages</b><p>She finds out. The conversations move somewhere you can't see, and you become the person she hides from.</p></div>
-    <div class="fail"><b>The one big talk</b><p>One talk doesn't survive months of silence. Kids open up in small, regular moments, not lectures.</p></div>
-    <div class="fail"><b>Leaving it to school</b><p>School can explain the danger. It can't make you the person she comes to when it happens.</p></div>
+    <div class="fail"><b>Parental control apps</b><p>They cover the phone you know about. Not the second account, the friend's phone, or the school laptop.</p><i>Result: she sees you as surveillance, not support.</i></div>
+    <div class="fail"><b>Taking her phone away</b><p>She learns that telling you something costs her the phone. Next time, she doesn't tell you.</p><i>Result: the one thing that protects her, telling you, stops.</i></div>
+    <div class="fail"><b>Reading her messages</b><p>She finds out. The conversations move somewhere you can't see, and you become the person she hides from.</p><i>Result: trust breaks, and it rebuilds slowly.</i></div>
+    <div class="fail"><b>The one big talk</b><p>One talk doesn't survive months of silence. Kids open up in small, regular moments, not lectures.</p><i>Result: she braces for the next lecture and tunes out.</i></div>
+    <div class="fail"><b>Leaving it to school</b><p>School can explain the danger. It can't make you the person she comes to when it happens.</p><i>Result: the distance at home stays exactly where it was.</i></div>
   </div>
-  <p class="punch">All five work from the outside.<br><span>This works on what decides the outcome: whether she tells you.</span></p>
+  <p class="punch">All five work from the outside, and push her further away.<br><span>This builds the one thing that protects her: a daughter who tells you.</span></p>
 </div></section>
 
 <section class="logic"><div class="wrap">
@@ -213,6 +213,7 @@ section{padding:56px 0}
 .fail b{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;font-size:19px;letter-spacing:.3px;display:block}
 .fail b:before{content:"\\2715  ";color:var(--red)}
 .fail p{margin:4px 0 0;font-size:16px;line-height:1.45}
+.fail i{display:block;margin-top:6px;font-size:15px;color:var(--red);font-style:italic;font-weight:700}
 .tried .punch{font-size:24px}
 @media(min-width:760px){.fails{grid-template-columns:1fr 1fr}}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}
