@@ -258,7 +258,7 @@ M = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 THANKS = f"""<main class="simple"><div class="wrap">
 <div class="kicker">Payment complete</div>
 <h1>You're in. Your playbook is ready.</h1>
-<p>Sign in to <a href="https://whop.com/hub/">Whop</a> and open <strong>Not My Daughter</strong>. Your 3 PDFs are in the <strong>Files</strong> area:</p>
+<p>Sign in to <a href="https://whop.com/hub/">Whop</a> and open <strong>Not My Daughter</strong>. Your 3 PDFs are in <strong>Your Playbook Files</strong>:</p>
 <ul><li>The Father's Blueprint</li><li>The 15-Minute Connection Kit</li><li>The Daughter's Worth Journal</li></ul>
 <p><strong>Start here:</strong> read the Blueprint tonight, then do Day 1 of the 7-day repair plan tomorrow.</p>
 <p class="meta">Can't find it? Email {M}.</p>
