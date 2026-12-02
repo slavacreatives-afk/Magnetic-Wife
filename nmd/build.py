@@ -197,7 +197,7 @@ section{padding:56px 0}
 .hero{background:var(--ink);color:#fff;padding:64px 0 56px}
 .hero h1{font-size:42px;line-height:1.08;text-transform:uppercase;margin:14px 0 18px}
 .hero h1 span{color:var(--red)}
-.hero h1 .ol{font:inherit;letter-spacing:inherit;text-transform:inherit;text-shadow:4.0px 0.0px 0 #D62828,3.86px 1.04px 0 #D62828,3.46px 2.0px 0 #D62828,2.83px 2.83px 0 #D62828,2.0px 3.46px 0 #D62828,1.04px 3.86px 0 #D62828,0.0px 4.0px 0 #D62828,-1.04px 3.86px 0 #D62828,-2.0px 3.46px 0 #D62828,-2.83px 2.83px 0 #D62828,-3.46px 2.0px 0 #D62828,-3.86px 1.04px 0 #D62828,-4.0px 0.0px 0 #D62828,-3.86px -1.04px 0 #D62828,-3.46px -2.0px 0 #D62828,-2.83px -2.83px 0 #D62828,-2.0px -3.46px 0 #D62828,-1.04px -3.86px 0 #D62828,-0.0px -4.0px 0 #D62828,1.04px -3.86px 0 #D62828,2.0px -3.46px 0 #D62828,2.83px -2.83px 0 #D62828,3.46px -2.0px 0 #D62828,3.86px -1.04px 0 #D62828}
+.hero h1 .ol{font:inherit;letter-spacing:inherit;text-transform:inherit;background:var(--red);padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero h1 .ol-w{color:#fff}
 .hero h1 .ol-b{color:#0B0B0B}
 .lead{font-size:20px;color:#ddd;margin:0 0 28px;max-width:560px}
