@@ -92,8 +92,8 @@ INDEX = f"""
   <h2>The logic</h2>
   <ol class="steps">
     <li><strong>Sooner or later, something gets through.</strong> No rule or app covers <span class="hl">every account, device and message</span>.</li>
-    <li><strong>So when something goes wrong online, one thing protects her:</strong> <span class="hl">whether she comes and tells you.</span></li>
-    <li><strong>Whether she tells you is decided long before that moment.</strong> It depends on <span class="hl">the relationship you've built, not the rules you've set.</span></li>
+    <li><strong>So when something goes wrong online, one thing protects her:</strong> whether she comes and <span class="hl">tells you</span>.</li>
+    <li><strong>Whether she tells you is decided long before that moment.</strong> It depends on <span class="hl">the relationship you've built</span>, not the rules you've set.</li>
     <li><strong>The research agrees.</strong> A University of Utah study of sisters, published in <em>Developmental Psychology</em>, found that what shaped daughters' risk-taking was <span class="hl">the quality of their father's involvement</span>, not just whether he lived at home.</li>
   </ol>
   <p class="punch">Being in the house isn't enough. <span>Connection is the protection.</span></p>
