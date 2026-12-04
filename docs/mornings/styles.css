@@ -1,0 +1,49 @@
+
+:root{--bg:#FAF8F4;--ink:#1E1C19;--soft:#EFEBE4;--line:#E2DDD4;--mute:#6E675E;--dark:#2B2824}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
+body.lock{overflow:hidden}
+.wrap{max-width:640px;margin:0 auto;padding:0 22px}
+.brand{padding:16px 0 0;font-family:"Instrument Serif",Georgia,serif;font-weight:700;font-size:20px;letter-spacing:.2px}
+.kicker{text-transform:uppercase;letter-spacing:2.5px;font-size:12px;font-weight:600;color:var(--mute)}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.hero{padding:34px 0 48px}
+.hero h1{font-size:46px;margin:12px 0 16px}
+.hero h1 .l2{font-style:italic;color:var(--mute)}
+.lead{font-size:18px;margin:0 0 20px;color:#3a3631}
+.bullets{list-style:none;padding:0;margin:0 0 24px}
+.bullets li{position:relative;padding:12px 0 12px 32px;border-top:1px solid var(--line);font-size:16px}
+.bullets li:last-child{border-bottom:1px solid var(--line)}
+.bullets li:before{content:"";position:absolute;left:4px;top:19px;width:12px;height:12px;border:2px solid var(--ink);border-radius:50%}
+.price-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 16px}
+.price{font-family:"Instrument Serif",Georgia,serif;font-size:52px;line-height:1}
+.price small{font-family:Inter,sans-serif;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:1px}
+.note{font-size:14px;color:var(--mute)}
+.btn{display:block;width:100%;font:600 18px/1 Inter,sans-serif;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:19px 22px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:hover{background:#000}.btn:focus-visible{outline:3px solid #b9b2a6;outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-top:10px}
+.trust{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+.how{background:var(--soft);padding:48px 0}
+.how h2{font-size:34px;margin-bottom:14px}
+.phases{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}
+.phases li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:96px 1fr;column-gap:12px}
+.phases span{grid-row:span 2;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mute);font-weight:600;padding-top:6px}
+.phases b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;line-height:1.1}
+.phases em{font-style:normal;font-size:15px;color:#3a3631}
+.modal{position:fixed;inset:0;background:rgba(30,28,25,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.modal[hidden]{display:none}
+.sheet{position:relative;background:var(--bg);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:28px 22px 26px;max-height:92vh;overflow:auto}
+.sheet h3{font-size:30px;margin:8px 0 10px}
+.sheet p{font-size:15px;color:#3a3631;margin:0 0 16px}
+.x{position:absolute;right:12px;top:10px;background:none;border:0;font-size:30px;line-height:1;color:var(--mute);cursor:pointer;padding:6px 10px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}label small{font-weight:400;color:var(--mute)}
+input,select{width:100%;font:16px Inter,sans-serif;padding:14px;border:1.5px solid #cfc8bc;border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--ink)}
+form .btn{margin-top:18px}
+.err{color:#9b2c2c;font-size:14px;margin:8px 0 0}
+.simple{padding:40px 0}.simple h1{font-size:40px;margin-bottom:12px}.simple h2{font-family:Inter,sans-serif;font-weight:600;font-size:18px;margin:24px 0 6px}
+.meta{color:var(--mute);font-size:14px}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:24px 0 40px}
+.foot a{color:var(--ink)}.foot p{margin:6px 0 0}
+@media(min-width:700px){.hero{padding:48px 0 64px}.hero h1{font-size:64px}.modal{align-items:center}.sheet{border-radius:18px}}
+@media(max-width:380px){.hero h1{font-size:40px}.price{font-size:46px}}
