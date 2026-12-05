@@ -19,3 +19,12 @@ Early-access page for the Parenting Compass morning-routine offer, live at `/mor
 - Analytics: PostHog events tagged `offer: morning-handover` (ViewContent, ClickedEarlyAccess, Lead). Sign-up emails are stored as PostHog persons.
 - Ads link with `?utm_content=a|b|c`; the page swaps its headline to match.
 - To move it to its own subdomain: set `BASE=""`, `OUT` to the new repo's `docs/` and `DOMAIN` in `mh/build.py`.
+
+## The Magnetic Wife v2 (desire-led smoke test)
+
+Early-access page for the desire-led relaunch of The Magnetic Wife, live at `/magnetic-wife/`.
+
+- Source: `mw/build.py` (copy, styles, tracking) and `mw/config.js` (Meta pixel, optional GoHighLevel webhook)
+- Build: `python3 mw/build.py` writes to `docs/magnetic-wife/`
+- Analytics: PostHog events tagged `offer: magnetic-wife-v2` (ViewContent, ClickedEarlyAccess, ReachedMechanism, Lead). Sign-ups are stored as PostHog persons with `top_wish` and `signup_angle`.
+- Ads link with `?utm_content=a` (His Favorite Person) or `?utm_content=b` (Do less, be cherished more); the page swaps its headline to match.
