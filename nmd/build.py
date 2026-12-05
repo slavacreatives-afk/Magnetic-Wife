@@ -151,7 +151,7 @@ INDEX = f"""
       <li class="total"><span>Total value</span><span><s>$97</s></span></li>
     </ul>
     <div class="price">$67 <small>one time · tax included</small></div>
-    <div class="guarantee"><b>30-day money-back guarantee.</b> Read the Blueprint and try the first week. If it's not for you, email {EMAIL} within 30 days and you get every cent back. No questions, no forms.</div>
+    <div class="guarantee"><b>30-day money-back guarantee.</b> Read the Blueprint and try the first week. If it's not for you, email us within 30 days and you get every cent back. No questions, no forms.</div>
     <div id="checkout">
       <div id="whop-checkout"></div>
       <div id="checkout-fallback"><a class="btn" data-checkout-link id="buy-main" href="#offer">Get the Father's Playbook: $67 →</a></div>
