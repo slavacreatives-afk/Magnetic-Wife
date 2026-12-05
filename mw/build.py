@@ -95,8 +95,8 @@ INDEX = f"""
 <header class="hero" id="top"><div class="wrap">
   <div class="kicker c">For wives who miss being pursued</div>
   <p class="pre c">You miss the texts at lunch. The Friday he planned. The way he used to reach for you first.</p>
-  <h1 class="c" id="hero-h1">Be his favorite person again <em>in 21 days</em></h1>
-  <p class="sub-h c" id="hero-lead">In about 10 minutes a day, with no hard talks, no “surrender”, and nothing he has to read.</p>
+  <h1 class="c" id="hero-h1">Be the reason he <em>hurries home</em></h1>
+  <p class="sub-h c" id="hero-lead">A 21-day plan, about 10 minutes a day. No hard talks, no “surrender”, and nothing he has to read.</p>
   <div class="ve">
     <div><b>The outcome</b><span>He pursues, plans and reaches for you</span></div>
     <div><b>The odds</b><span>Every step built on 7 published studies</span></div>
@@ -362,7 +362,7 @@ EXTRA_CSS = """
 
 SITE_JS = """(function(){
   var V = {
-    a: ['Be his favorite person again <em>in 21 days</em>', null],
+    a: ['Be the reason he <em>hurries home</em>', null],
     b: ['Stop running the marriage. <em>Start being romanced in 21 days.</em>', "Step out of &ldquo;Manager Mode&rdquo; in about 10 minutes a day, so he plans, pursues and shows up. No hard talks, no &ldquo;surrender&rdquo;, and nothing he has to read."]
   };
   var q = new URLSearchParams(location.search), ac = (q.get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0);
