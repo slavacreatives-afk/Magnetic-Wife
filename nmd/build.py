@@ -68,7 +68,7 @@ HELP = """<div class="help"><div class="help-l">If she is in danger</div>
 In the US, also report to the NCMEC CyberTipline (<a href="https://report.cybertip.org">report.cybertip.org</a>, 1-800-843-5678).
 In the UK, report to CEOP (<a href="https://www.ceop.police.uk">ceop.police.uk</a>). Elsewhere, contact your national child-protection hotline.</p></div>"""
 
-BUY = '<a class="btn" data-buy href="#offer">Get the Father\'s Playbook: $37 →</a>'
+BUY = '<a class="btn" data-buy href="#offer">Get the Father\'s Playbook: $67 →</a>'
 
 INDEX = f"""
 <header class="hero" id="top"><div class="wrap">
@@ -137,7 +137,7 @@ INDEX = f"""
     <div><b>52</b><span>weeks</span></div><i>=</i>
     <div><b>13 hrs</b><span>a year</span></div>
   </div>
-  <p>$37 once works out to about <strong>71 cents a week</strong> for the first year. No subscription.</p>
+  <p>$67 once works out to about <strong>$1.29 a week</strong> for the first year. No subscription.</p>
 </div></section>
 
 <section class="offer" id="offer"><div class="wrap">
@@ -150,11 +150,11 @@ INDEX = f"""
       <li><span>The Daughter's Self-Worth Journal</span><span>$23</span></li>
       <li class="total"><span>Total value</span><span><s>$97</s></span></li>
     </ul>
-    <div class="price">$37 <small>one time · tax included</small></div>
+    <div class="price">$67 <small>one time · tax included</small></div>
     <div class="guarantee"><b>30-day money-back guarantee.</b> Read the Blueprint and try the first week. If it's not for you, email {EMAIL} within 30 days and you get every cent back. No questions, no forms.</div>
     <div id="checkout">
       <div id="whop-checkout"></div>
-      <div id="checkout-fallback"><a class="btn" data-checkout-link id="buy-main" href="#offer">Get the Father's Playbook: $37 →</a></div>
+      <div id="checkout-fallback"><a class="btn" data-checkout-link id="buy-main" href="#offer">Get the Father's Playbook: $67 →</a></div>
       <p class="alt-pay" id="alt-pay" hidden><a data-checkout-link href="#offer">Prefer Apple Pay or PayPal? Pay on Whop's secure page →</a></p>
     </div>
     <ul class="assure">
@@ -181,7 +181,7 @@ INDEX = f"""
   {HELP}
 </div></section>
 
-<div class="sticky" id="sticky"><span>The Father's Playbook · <b>$37</b></span><a class="btn sm" data-buy href="#offer">Get it →</a></div>
+<div class="sticky" id="sticky"><span>The Father's Playbook · <b>$67</b></span><a class="btn sm" data-buy href="#offer">Get it →</a></div>
 """
 
 SITE_JS = """(function(){
@@ -193,7 +193,7 @@ SITE_JS = """(function(){
     if (v && h1){ h1.innerHTML = '<span class="lead-line">'+v[0]+'</span><br><span class="sub-line">'+v[1]+'</span>'; var l=document.getElementById("hero-lead"); if (l) l.innerHTML = v[2]; } } catch(e){}
   var C = window.NMD || {}, initiated = false, KEY = "nmd:checkout-started";
   function track(n, p){ if (typeof fbq === "function") fbq("track", n, p || {}); if (window.posthog && posthog.capture) posthog.capture(n, p || {}); }
-  function params(){ return {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||37, currency:"USD", num_items:1}; }
+  function params(){ return {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||67, currency:"USD", num_items:1}; }
   function withUtm(url){ try { var q = new URLSearchParams(location.search), u = new URL(url);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){ var v=q.get(k); if (v) u.searchParams.set(k,v); });
     return u.toString(); } catch(e){ return url; } }
@@ -346,7 +346,7 @@ PURCHASE_JS = """<script>
   try { started = Number(localStorage.getItem("nmd:checkout-started")) || 0; done = sessionStorage.getItem("nmd:purchase") === "1"; } catch(e){}
   var recent = started && (Date.now() - started) < 2*60*60*1000;
   if (done || !(confirmed || recent)) return;
-  var p = {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||37, currency:"USD", num_items:1};
+  var p = {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||67, currency:"USD", num_items:1};
   if (typeof fbq === "function") fbq("track", "Purchase", p);
   if (window.posthog && posthog.capture) posthog.capture("Purchase", p);
   try { sessionStorage.setItem("nmd:purchase","1"); localStorage.removeItem("nmd:checkout-started"); } catch(e){}

@@ -1,6 +1,6 @@
 # happyspousehappyhouse.love
 
-The site now serves **Protect Your Daughter Online: The Father's Playbook** ($37 price test since Dec 5 2026; the $67 price is kept in Whop).
+The site now serves **Protect Your Daughter Online: The Father's Playbook** ($67 one time, tax included).
 
 Checkout is Whop's Checkout element embedded in the offer box (`#whop-checkout`), with a link to Whop's own checkout page as the fallback.
 
