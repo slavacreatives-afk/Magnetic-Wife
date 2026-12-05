@@ -1,17 +1,19 @@
 (function(){
   var V = {
-    a: ['Be his favorite person <mark>again</mark>', null],
-    b: ['Stop running the marriage. <mark>Start being romanced.</mark>', "A simple 21-day plan to step out of &ldquo;Manager Mode&rdquo;, so he plans, pursues and shows up. Built on research from the Gottman Institute, UC Berkeley and Northwestern. About 10 minutes a day."]
+    a: ['Be his favorite person <em>again</em>', null],
+    b: ['Stop running the marriage. <em>Start being romanced.</em>', "A simple 21-day plan to step out of &ldquo;Manager Mode&rdquo;, so he plans, pursues and shows up. Built on relationship research from Harvard, UC Berkeley, Northwestern and the Gottman Institute. <b>About 10 minutes a day.</b>"]
   };
   var q = new URLSearchParams(location.search), ac = (q.get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0);
   try { var v = V[ac], h1 = document.getElementById("hero-h1");
     if (v && h1){ h1.innerHTML = v[0]; if (v[1]){ var l = document.getElementById("hero-lead"); if (l) l.innerHTML = v[1]; } } } catch(e){}
   var C = window.MW || {}, P = {content_name:"The Magnetic Wife", content_ids:"magnetic-wife-v2", content_type:"product", value:C.value||27, currency:"USD"};
   function track(n, p, custom){ if (typeof fbq === "function") fbq(custom ? "trackCustom" : "track", n, p || {}); if (window.posthog && posthog.capture) posthog.capture(n, p || {}); }
-  function once(el, cb){ if (!el) return; if (!("IntersectionObserver" in window)) { cb(); return; } var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ cb(); io.disconnect(); } }); }, {threshold:0.5}); io.observe(el); }
+  function once(el, cb){ if (!el) return; if (!("IntersectionObserver" in window)) { cb(); return; } var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ cb(); io.disconnect(); } }); }, {threshold:0.3}); io.observe(el); }
+  function ph(n){ return function(){ if (window.posthog && posthog.capture) posthog.capture(n, P); }; }
   once(document.getElementById("inside"), function(){ track("ViewContent", P); });
-  once(document.getElementById("how"), function(){ if (window.posthog && posthog.capture) posthog.capture("ReachedMechanism", P); });
-  once(document.getElementById("price"), function(){ if (window.posthog && posthog.capture) posthog.capture("ReachedFinalOffer", P); });
+  once(document.getElementById("how"), ph("ReachedMechanism"));
+  once(document.getElementById("research"), ph("ReachedResearch"));
+  once(document.getElementById("price"), ph("ReachedFinalOffer"));
   var modal = document.getElementById("ea"), clicked = false, last = null;
   function open(btn){ last = btn; modal.hidden = false; document.body.classList.add("lock"); setTimeout(function(){ var i = document.getElementById("ea-email"); if (i) i.focus(); }, 30);
     if (!clicked){ clicked = true; track("ClickedEarlyAccess", Object.assign({button: (btn.textContent||"").trim()}, P), true); } }

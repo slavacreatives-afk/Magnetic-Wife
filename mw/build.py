@@ -46,7 +46,7 @@ src="https://www.facebook.com/tr?id={PID}&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->""")
 
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
 
 
 def page(title, desc, body, scripts=""):
@@ -65,124 +65,153 @@ def page(title, desc, body, scripts=""):
 </head><body>
 {body}
 <footer class="foot"><div class="wrap">
-<b>The Magnetic Wife</b>
-<p>This is a relationship guide, not therapy or counseling. Every marriage is different, and results vary. If you feel unsafe or controlled in your relationship, please contact the National Domestic Violence Hotline: 1-800-799-7233 or thehotline.org.</p>
+<div class="f-brand">The Magnetic <i>Wife</i></div>
+<p>This is a relationship guide, not therapy or counseling. Every marriage is different, and results vary. Research findings are summarized from the published studies named on this page, which did not test this product. If you feel unsafe or controlled in your relationship, please contact the National Domestic Violence Hotline: 1-800-799-7233 or thehotline.org.</p>
 <p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{BASE}/privacy/">Privacy</a> · © 2026</p>
 </div></footer>
 {scripts}
 </body></html>"""
 
 
-def cta(text="Get early access for $27"):
+def cta(text="Yes, I want early access"):
     return f'<button class="btn" type="button" data-ea>{text}</button>'
 
 
-MICRO = '<p class="micro">$27 once. No subscription. Launching in about 7 days, so no payment today.</p>'
+def note(src, text):
+    return f'<div class="rn"><span class="rn-k">The research</span><p>{text} <span class="rn-s">{src}</span></p></div>'
+
+
+MICRO = '<p class="micro">$27 once · no subscription · launching in about 7 days, no payment today</p>'
 
 INDEX = f"""
-<a class="topbar" href="#guarantee">Early access · <b>$27 once</b> · full refund within 30 days</a>
+<a class="topbar" href="#guarantee">Early access · $27 once · <u>full refund within 30 days</u></a>
 
-<header class="hero" id="top"><div class="wrap c">
-  <div class="kicker">For wives who miss being pursued</div>
-  <p class="pre">You miss the texts at lunch. The Friday he planned.<br>The way he used to reach for you first.</p>
-  <h1 id="hero-h1">Be his favorite person <mark>again</mark></h1>
-  <p class="lead" id="hero-lead">A simple 21-day plan of small daily moves, built on relationship research from the Gottman Institute, UC Berkeley and Northwestern. About 10 minutes a day.</p>
-  <p class="trio"><b>No hard talks. No “surrender”. Nothing he has to read.</b></p>
-  {cta()}
-  {MICRO}
-  <img class="hero-img" src="{BASE}/img/hero.webp" srcset="{BASE}/img/hero-660.webp 660w, {BASE}/img/hero.webp 1320w" sizes="(max-width:700px) 100vw, 660px" width="660" height="480" alt="The Magnetic Wife Blueprint, the Receiving Journal, and a phone showing Day 15 of the plan">
-  <p class="cap">A digital guide with printables. Open it on your phone or print it.</p>
+<header class="hero" id="top"><div class="wrap">
+  <div class="kicker c">For wives who miss being pursued</div>
+  <p class="pre c">You miss the texts at lunch. The Friday he planned. The way he used to reach for you first.</p>
+  <h1 class="c" id="hero-h1">Be his favorite person <em>again</em></h1>
+  <div class="hero-grid">
+    <img class="hero-img" src="{BASE}/img/hero.webp" srcset="{BASE}/img/hero-660.webp 660w, {BASE}/img/hero.webp 1320w" sizes="(max-width:900px) 100vw, 560px" width="660" height="480" alt="The Magnetic Wife Blueprint, the Receiving Journal, and a phone showing Day 15 of the plan">
+    <div class="hero-copy">
+      <p class="lead" id="hero-lead">A simple 21-day plan of small daily moves, built on relationship research from Harvard, UC Berkeley, Northwestern and the Gottman Institute. <b>About 10 minutes a day.</b></p>
+      <p class="trio">No hard talks · No “surrender” · Nothing he has to read</p>
+      <p class="price-line"><b>$27</b> once · Instant access on launch day · Lifetime access</p>
+      {cta()}
+      <p class="micro">✓ Full refund within 30 days · no payment today</p>
+    </div>
+  </div>
 </div></header>
 
-<section class="alt"><div class="wrap">
+<div class="strip"><div class="wrap">
+  <div class="strip-k">Built on published research from</div>
+  <div class="marks"><span>The Gottman Institute</span><span>Harvard</span><span>UC Berkeley</span><span>Northwestern</span><span>UCLA</span><span>Stony Brook</span></div>
+</div></div>
+
+<section class="blush"><div class="wrap">
   <div class="kicker">What you want</div>
-  <h2>It isn't the big gestures. It's the small moments.</h2>
-  <p class="sub">The marriage you want is made of things that take him ten seconds.</p>
+  <h2>It isn't the big gestures. It's the <em>small moments.</em></h2>
   <div class="cards">
-    <div class="sc">A text at lunch. Just because.</div>
-    <div class="sc">Friday night planned. By him.</div>
-    <div class="sc">A kiss in the kitchen while the pasta boils.</div>
-    <div class="sc">“I'll handle it.” And he does.</div>
+    <div class="sc"><span>01</span>A text at lunch. Just because.</div>
+    <div class="sc"><span>02</span>Friday night planned. By him.</div>
+    <div class="sc"><span>03</span>A kiss in the kitchen while the pasta boils.</div>
+    <div class="sc"><span>04</span>“I'll handle it.” And he does.</div>
   </div>
-  <p class="bold-line"><b>You haven't lost him.</b> You just got promoted to manager. Somewhere between the kids' schedules and the shared calendar, you started running the marriage, and nobody feels romantic toward their project manager.</p>
+  {note("The Gottman Institute, six-year follow-up of newlyweds", "Couples who stayed married turned toward each other's small bids for connection <b>86%</b> of the time. Couples who divorced did it <b>33%</b> of the time.")}
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="kicker">Why the spark goes quiet</div>
+  <h2>You haven't lost him. You got <em>promoted to manager.</em></h2>
+  <p class="big">Somewhere between the kids' schedules and the shared calendar, you started running the marriage. You plan the dates, send the reminders and keep track of everything. It comes from love. But nobody feels romantic toward their project manager, and the research says so.</p>
+  <div class="facts">
+    <div class="fact"><div class="fact-n">26 of 32</div><p>different-sex couples in a Harvard study: the woman did more of the invisible work of running the home, especially <b>anticipating what's needed and keeping track</b> of whether it got done.</p><span>Daminger, American Sociological Review, 2019</span></div>
+    <div class="fact"><div class="fact-n">1,073</div><p>mothers partnered with men took part in two studies. Doing a large share of the household labor was linked to <b>significantly lower desire for their partner</b>, partly because he started to feel like a dependent.</p><span>Harris, Gormezano &amp; van Anders, Archives of Sexual Behavior, 2022</span></div>
+  </div>
+  <p class="big em">It isn't that you stopped trying. It's that you're carrying too much. Hand some of it back, and there's room for desire again.</p>
 </div></section>
 
 <section><div class="wrap">
   <div class="kicker">What most wives try</div>
-  <h2>The usual fixes feel good for a week. Then you're planning again.</h2>
+  <h2>The usual fixes feel good for a week. <em>Then you're planning again.</em></h2>
   <div class="xs">
     <div class="x"><b>More date nights.</b> Lovely evenings, but you're still the one booking the sitter.</div>
     <div class="x"><b>Having “the talk”.</b> It starts as a wish and lands as a list of complaints.</div>
     <div class="x"><b>Dropping hints.</b> They feel safe. Most men miss them, and you feel unseen.</div>
     <div class="x"><b>The “surrender” books.</b> Some of it rings true, but the tone feels decades old.</div>
-    <div class="x"><b>Trying harder.</b> More planning, more doing. More Manager Mode.</div>
+    <div class="x"><b>Trying harder.</b> More planning, more doing. More managing.</div>
   </div>
+  <p class="turn">Every one of these adds to your load. <em>This works the other way round.</em></p>
 </div></section>
 
-<section class="alt" id="how"><div class="wrap">
+<section class="blush" id="how"><div class="wrap">
   <div class="kicker">Why they stop working</div>
-  <h2>Advice says “appreciate him more”. It doesn't tell you what to say.</h2>
+  <h2>Advice says “appreciate him more”. <em>It doesn't tell you what to say.</em></h2>
   <div class="ba">
     <div class="ba-x"><div class="t">What you usually hear</div><p>“Show him more appreciation.”</p></div>
-    <div class="ba-y"><div class="t">What the plan gives you</div><p>“I noticed you took the kids out this morning without me asking. Thank you. That felt really good.” <i>Then stop. No “but”.</i></p></div>
+    <div class="ba-y"><div class="t">What the plan gives you</div><p>“I noticed you took the kids out this morning without me asking. Thank you. That felt really good.”</p><i>Then stop. No “but”.</i></div>
   </div>
-  <p class="mid">The Magnetic Wife gives you the exact move for each day, in three steps we call <b>the Receive Shift</b>:</p>
+  <p class="mid">The Magnetic Wife gives you the exact move for each day, in three steps we call <b>the Receive Shift</b>. Each step is built on a published finding:</p>
   <ol class="steps">
-    <li><span>1</span><div><b>Hand back</b> <em>Week 1</em><p>Give back one thing he can own, like the Saturday plan, the car or the grill, and don't correct how he does it.</p></div></li>
-    <li><span>2</span><div><b>Light up</b> <em>Week 2</em><p>Notice out loud what he gets right, and turn toward his small bids: the joke, the “look at this”, the hand on your back.</p></div></li>
-    <li><span>3</span><div><b>Ask and receive</b> <em>Week 3</em><p>Say “I'd love…” instead of “Can you remember to…”. Then let him deliver, and say thank you without fixing it.</p></div></li>
+    <li><div class="sn">Week 1</div><h3>Hand <em>back</em></h3><p>Give back one thing he can own, like the Saturday plan, the car or the grill, and don't correct how he does it.</p><div class="sr"><b>Why:</b> carrying most of the household load is linked to lower desire for a partner <span>(Harris et al., 2022)</span>.</div></li>
+    <li><div class="sn">Week 2</div><h3>Light <em>up</em></h3><p>Notice out loud what he gets right, and respond with real enthusiasm when he shares something good.</p><div class="sr"><b>Why:</b> feeling appreciated makes partners more appreciative and committed in return <span>(Gordon et al., UC Berkeley, 2012)</span>, and enthusiastic responses to good news go with higher daily marital satisfaction <span>(Gable et al., UCLA, 2004)</span>.</div></li>
+    <li><div class="sn">Week 3</div><h3>Ask and <em>receive</em></h3><p>Say “I'd love…” instead of “Can you remember to…”, invite him to plan something new, then let him deliver.</p><div class="sr"><b>Why:</b> doing something new together raised couples' relationship quality, even in a 7-minute lab task <span>(Aron et al., Stony Brook, 2000)</span>.</div></li>
   </ol>
 </div></section>
 
 <section class="dark"><div class="wrap">
   <div class="kicker">Look inside</div>
-  <h2>Ever asked where he wants to go for dinner and heard “I don't mind, wherever you want”?</h2>
-  <p>So you pick. Again. And date night becomes one more thing you organized.</p>
-  <p><b>There's another way. Here's how Day 15 starts.</b></p>
+  <h2>Ever asked where he wants to go for dinner and heard <em>“I don't mind, wherever you want”?</em></h2>
+  <p class="big">So you pick. Again. And date night becomes one more thing you organized.</p>
+  <p class="big"><b>There's another way. Here's how Day 15 starts.</b></p>
   <div class="sample">
     <div class="kicker">Sample move · Day 15</div>
-    <h3>“Surprise me.”</h3>
+    <h3>“Surprise <em>me.</em>”</h3>
     <div class="st"><div class="t">1. Say this</div><p class="q">“I'd love it if you took me out on Friday. You pick the place. Surprise me.”</p><p>Then change the subject. Don't offer options.</p></div>
-    <p><b>Why it works:</b> you've asked for the feeling, not the logistics. Picking the place becomes his gift to you, not your task.</p>
+    <p class="why"><b>Why it works:</b> you've asked for the feeling, not the logistics. Picking the place becomes his gift to you, not your task, and a new place is exactly the kind of novelty that research links to a closer relationship.</p>
     <h4>But what if he says “Just tell me where”?</h4>
     <div class="st lock"><div class="t">2. If he hands it back</div><p class="q">The exact line that keeps it his, without a standoff.</p><span class="tag">In the guide</span></div>
     <div class="st lock"><div class="t">3. When Friday comes</div><p class="q">How to receive it, even if the place isn't what you'd have picked.</p><span class="tag">In the guide</span></div>
   </div>
-  <p class="covers">The other 20 days cover: handing back the plans · the weekend he runs · the compliment you used to deflect · what to say when he gets it “wrong” · asking for affection without hinting · the evening you stop being the one who remembers.</p>
+  <p class="covers">The other 20 days cover handing back the plans, the weekend he runs, the compliment you used to deflect, what to say when he gets it “wrong”, asking for affection without hinting, and the evening you stop being the one who remembers.</p>
   {cta("Show me the other 20 days")}
 </div></section>
 
 <section id="inside"><div class="wrap">
   <div class="kicker">What you get</div>
-  <h2>Everything you need to be pursued again</h2>
+  <h2>Everything you need to be <em>pursued again</em></h2>
   <div class="items">
-    <div class="item"><span>1</span><div><b>The Magnetic Wife Blueprint</b><p>Why the spark goes quiet, how Manager Mode creeps in, and the Receive Shift step by step, including what to do if nothing seems to change by week two.</p></div></div>
-    <div class="item"><span>2</span><div><b>The 21-Day Receive Shift Kit</b><p>One small move for each day, each under 10 minutes, with the exact words for handing back, appreciating, asking and receiving.</p></div></div>
-    <div class="item"><span>3</span><div><b>The Receiving Journal</b><p>Two minutes each night: what he did, what you let yourself receive, and what you'd love next. It's how you notice the change while it's happening.</p></div></div>
+    <div class="item"><span>I</span><h3>The Magnetic Wife <em>Blueprint</em></h3><p>Why the spark goes quiet, how Manager Mode creeps in, and the Receive Shift step by step, including what to do if nothing seems to change by week two.</p></div>
+    <div class="item"><span>II</span><h3>The 21-Day <em>Receive Shift Kit</em></h3><p>One small move for each day, each under 10 minutes, with the exact words for handing back, appreciating, asking and receiving.</p></div>
+    <div class="item"><span>III</span><h3>The Receiving <em>Journal</em></h3><p>Two minutes each night: what he did, what you let yourself receive, and what you'd love next. It's how you notice the change while it's happening.</p></div>
   </div>
   <p class="anchor">All three for <b>$27 once</b>, less than one dinner out.</p>
 </div></section>
 
-<section class="gold" id="guarantee"><div class="wrap c">
-  <div class="kicker">The guarantee</div>
-  <h2>Try it for 30 days, or get every cent back</h2>
-  <p>Do the 21 days. If you don't feel more pursued, email us within 30 days of buying and we'll refund you in full. No forms, and no questions.</p>
-  {cta("Get early access for $27")}
+<section class="beige" id="guarantee"><div class="wrap c">
+  <div class="seal">30-day<br><b>refund</b></div>
+  <h2>Try it for 30 days, <em>or every cent back</em></h2>
+  <p class="gp">Do the 21 days. If you don't feel more pursued, email us within 30 days of buying and we'll refund you in full. No forms, and no questions.</p>
+  {cta()}
 </div></section>
 
-<section><div class="wrap">
+<section class="dark" id="research"><div class="wrap">
   <div class="kicker">The research</div>
-  <h2>Built on what researchers at the Gottman Institute, UC Berkeley and Northwestern found</h2>
+  <h2>Built on what researchers <em>actually found</em></h2>
+  <p class="big">Every step of the plan maps to a published study. Here's the evidence, and what we did with it.</p>
   <div class="res">
-    <div class="r"><div class="u">The Gottman Institute</div><p class="f">Newlyweds followed for six years: couples who stayed married turned toward each other's small bids for connection <b>86%</b> of the time. Couples who divorced did it <b>33%</b> of the time.</p><p class="why">That's why the plan is built on small daily moments, not grand gestures.</p></div>
-    <div class="r"><div class="u">UC Berkeley</div><p class="f">People who felt appreciated by their partner appreciated them more in return, and appreciative partners were more committed and more likely to still be together nine months later <span class="cite">(Gordon et al., 2012)</span>.</p><p class="why">That's Week 2, Light up: appreciation that travels both ways.</p></div>
-    <div class="r"><div class="u">Northwestern University</div><p class="f">Three short writing exercises, 21 minutes in total over a year, stopped the usual decline in marital satisfaction among 120 couples <span class="cite">(Finkel et al., 2013)</span>.</p><p class="why">Small, structured steps can protect a marriage. You don't need months of sessions to start.</p></div>
+    <div class="r"><div class="u">The Gottman Institute</div><p class="f">Newlyweds followed for six years: couples who stayed married turned toward each other's small bids <b>86%</b> of the time, versus <b>33%</b> for couples who divorced.</p><p class="w">→ The plan is built on small daily moments, not grand gestures.</p></div>
+    <div class="r"><div class="u">Harvard</div><p class="f">Women in 35 couples did more of the cognitive work of running a home, especially anticipating needs and monitoring progress <span class="cite">(Daminger, 2019)</span>.</p><p class="w">→ We name it Manager Mode, so you can hand it back.</p></div>
+    <div class="r"><div class="u">Archives of Sexual Behavior</div><p class="f">Across 1,073 mothers, a larger share of household labor was linked to lower desire for their partner, partly through seeing him as a dependent <span class="cite">(Harris et al., 2022)</span>.</p><p class="w">→ Week 1, Hand back, starts by lightening your load.</p></div>
+    <div class="r"><div class="u">UC Berkeley</div><p class="f">People who felt appreciated grew more appreciative, and appreciative partners were more committed and more likely to stay together <span class="cite">(Gordon et al., 2012)</span>.</p><p class="w">→ Week 2, Light up, starts the appreciation loop.</p></div>
+    <div class="r"><div class="u">UCLA</div><p class="f">When partners respond to good news enthusiastically, couples report more intimacy and higher daily marital satisfaction <span class="cite">(Gable et al., 2004)</span>.</p><p class="w">→ Week 2 gives you the exact words for it.</p></div>
+    <div class="r"><div class="u">Stony Brook</div><p class="f">Couples who did a new, mildly exciting task together for 7 minutes rated their relationship higher afterwards than couples given a mundane task <span class="cite">(Aron et al., 2000)</span>.</p><p class="w">→ Week 3 invites him to plan something new.</p></div>
+    <div class="r"><div class="u">Northwestern</div><p class="f">Three 7-minute writing exercises, 21 minutes in total over a year, stopped the usual decline in marital satisfaction among 120 couples <span class="cite">(Finkel et al., 2013)</span>.</p><p class="w">→ Small, structured steps work. That's why each move takes about 10 minutes.</p></div>
   </div>
 </div></section>
 
-<section class="alt"><div class="wrap">
+<section class="blush"><div class="wrap">
   <div class="kicker">Compare</div>
-  <h2>You could spend months on this. Or 10 minutes a day for 21 days.</h2>
+  <h2>You could spend months on this. <em>Or 10 minutes a day for 21 days.</em></h2>
   <div class="tbl-wrap"><table class="cmp">
     <thead><tr><th></th><th>Marriage books</th><th>Couples counseling</th><th>Free advice online</th><th class="me">The Magnetic Wife</th></tr></thead>
     <tbody>
@@ -190,7 +219,7 @@ INDEX = f"""
       <tr><td>One small move a day, with an end date</td><td></td><td></td><td></td><td class="me">✓</td></tr>
       <tr><td>Works without him signing up</td><td>✓</td><td></td><td>✓</td><td class="me">✓</td></tr>
       <tr><td>About 10 minutes a day</td><td></td><td></td><td>Some</td><td class="me">✓</td></tr>
-      <tr><td>Desire-led, not submission or tricks</td><td>Some</td><td>✓</td><td>Some</td><td class="me">✓</td></tr>
+      <tr><td>Each step tied to a published study</td><td>Some</td><td>✓</td><td></td><td class="me">✓</td></tr>
       <tr><td>Price</td><td>$15–25</td><td>Often $100–250 a session</td><td>Free, but scattered</td><td class="me"><b>$27 once</b></td></tr>
     </tbody>
   </table></div>
@@ -198,37 +227,40 @@ INDEX = f"""
 </div></section>
 
 <section><div class="wrap">
-  <h2>Before you sign up</h2>
+  <div class="kicker">Questions</div>
+  <h2>Before you <em>sign up</em></h2>
   <details><summary>Is this manipulative?</summary><p>No. There are no tricks, triggers or secret phrases. It's about appreciating what's real, asking for what you want, and letting yourself receive it.</p></details>
   <details><summary>Isn't this just “surrender to your husband”?</summary><p>No. You keep your voice, your opinions and your career. You stop managing the parts of the marriage he can own, and you ask for more of what you'd love.</p></details>
+  <details><summary>Is this based on research or opinion?</summary><p>Each step maps to published research, named on this page, from the Gottman Institute, Harvard, UC Berkeley, UCLA, Stony Brook and Northwestern. Those studies didn't test this product. We built the daily moves on what they found.</p></details>
   <details><summary>Does he need to do anything, or read anything?</summary><p>No. The plan is for you. You're welcome to share it with him, and nothing in it is a secret.</p></details>
-  <details><summary>How much time does it take?</summary><p>About 10 minutes a day for 21 days, plus two minutes with the journal at night. Most moves take something off your plate rather than adding to it.</p></details>
+  <details><summary>How much time does it take?</summary><p>About 10 minutes a day for 21 days, plus two minutes with the journal at night. Most moves take something off your plate.</p></details>
   <details><summary>What if he doesn't notice?</summary><p>Some husbands respond within days, others take a couple of weeks. The Blueprint covers what to do if nothing seems to change by week two, and the 30-day refund covers you either way.</p></details>
   <details><summary>Who is it not for?</summary><p>If you're in crisis or thinking about separating, a couples counselor is the better first step. If you feel unsafe or controlled, please contact the National Domestic Violence Hotline: 1-800-799-7233 or thehotline.org.</p></details>
   <details><summary>Why can't I buy it today?</summary><p>It's being finished and launches in about 7 days. Leave your email and we'll send it to you on launch day at $27.</p></details>
 </div></section>
 
 <section class="dark final" id="offer"><div class="wrap c">
-  <h2>Friday can go differently</h2>
+  <div class="kicker">Early access</div>
+  <h2>Friday can go <em>differently</em></h2>
   <ul class="recap">
     <li>The Magnetic Wife Blueprint</li>
     <li>The 21-Day Receive Shift Kit</li>
     <li>The Receiving Journal</li>
   </ul>
   <div class="price" id="price">$27</div>
-  <p class="once">One payment. No subscription. Full refund within 30 days.</p>
-  {cta("Yes, I want early access")}
+  <p class="once">One payment · no subscription · full refund within 30 days</p>
+  {cta()}
   <p class="micro">Launching in about 7 days. Leave your email and we'll send it on launch day.</p>
 </div></section>
 
-<div class="sticky" id="sticky"><span>The Magnetic Wife · <b>$27</b></span><button class="btn sm" type="button" data-ea>Early access</button></div>
+<div class="sticky" id="sticky"><span>The Magnetic <i>Wife</i> · <b>$27</b></span><button class="btn sm" type="button" data-ea>Early access</button></div>
 
 <div class="modal" id="ea" role="dialog" aria-modal="true" aria-labelledby="ea-t" hidden>
   <div class="sheet">
     <button class="xbtn" type="button" data-close aria-label="Close">×</button>
     <div id="ea-form-wrap">
       <div class="kicker">Early access</div>
-      <h3 id="ea-t">{NAME} launches in about 7 days.</h3>
+      <h3 id="ea-t">{NAME} launches in about <em>7 days</em></h3>
       <p>Leave your email and we'll send it to you on launch day, at $27. There's no payment now, and you can unsubscribe at any time.</p>
       <form id="ea-form" novalidate>
         <label for="ea-email">Email address</label>
@@ -248,7 +280,7 @@ INDEX = f"""
     </div>
     <div id="ea-done" hidden>
       <div class="kicker">You're on the list</div>
-      <h3>Thank you. Watch your inbox.</h3>
+      <h3>Thank you. <em>Watch your inbox.</em></h3>
       <p>We'll email you the day {NAME} launches. Here's a free first move for tonight: tell him one thing he did today that you appreciated, out loud, with no “but” after it. Then just notice what happens.</p>
       <button class="btn ghost" type="button" data-close>Close</button>
     </div>
@@ -258,18 +290,20 @@ INDEX = f"""
 
 SITE_JS = """(function(){
   var V = {
-    a: ['Be his favorite person <mark>again</mark>', null],
-    b: ['Stop running the marriage. <mark>Start being romanced.</mark>', "A simple 21-day plan to step out of &ldquo;Manager Mode&rdquo;, so he plans, pursues and shows up. Built on research from the Gottman Institute, UC Berkeley and Northwestern. About 10 minutes a day."]
+    a: ['Be his favorite person <em>again</em>', null],
+    b: ['Stop running the marriage. <em>Start being romanced.</em>', "A simple 21-day plan to step out of &ldquo;Manager Mode&rdquo;, so he plans, pursues and shows up. Built on relationship research from Harvard, UC Berkeley, Northwestern and the Gottman Institute. <b>About 10 minutes a day.</b>"]
   };
   var q = new URLSearchParams(location.search), ac = (q.get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0);
   try { var v = V[ac], h1 = document.getElementById("hero-h1");
     if (v && h1){ h1.innerHTML = v[0]; if (v[1]){ var l = document.getElementById("hero-lead"); if (l) l.innerHTML = v[1]; } } } catch(e){}
   var C = window.MW || {}, P = {content_name:"The Magnetic Wife", content_ids:"magnetic-wife-v2", content_type:"product", value:C.value||27, currency:"USD"};
   function track(n, p, custom){ if (typeof fbq === "function") fbq(custom ? "trackCustom" : "track", n, p || {}); if (window.posthog && posthog.capture) posthog.capture(n, p || {}); }
-  function once(el, cb){ if (!el) return; if (!("IntersectionObserver" in window)) { cb(); return; } var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ cb(); io.disconnect(); } }); }, {threshold:0.5}); io.observe(el); }
+  function once(el, cb){ if (!el) return; if (!("IntersectionObserver" in window)) { cb(); return; } var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ cb(); io.disconnect(); } }); }, {threshold:0.3}); io.observe(el); }
+  function ph(n){ return function(){ if (window.posthog && posthog.capture) posthog.capture(n, P); }; }
   once(document.getElementById("inside"), function(){ track("ViewContent", P); });
-  once(document.getElementById("how"), function(){ if (window.posthog && posthog.capture) posthog.capture("ReachedMechanism", P); });
-  once(document.getElementById("price"), function(){ if (window.posthog && posthog.capture) posthog.capture("ReachedFinalOffer", P); });
+  once(document.getElementById("how"), ph("ReachedMechanism"));
+  once(document.getElementById("research"), ph("ReachedResearch"));
+  once(document.getElementById("price"), ph("ReachedFinalOffer"));
   var modal = document.getElementById("ea"), clicked = false, last = null;
   function open(btn){ last = btn; modal.hidden = false; document.body.classList.add("lock"); setTimeout(function(){ var i = document.getElementById("ea-email"); if (i) i.focus(); }, 30);
     if (!clicked){ clicked = true; track("ClickedEarlyAccess", Object.assign({button: (btn.textContent||"").trim()}, P), true); } }
@@ -297,131 +331,158 @@ SITE_JS = """(function(){
 })();"""
 
 CSS = """
-:root{--bg:#FFF8ED;--ink:#382923;--soft:#F7EBDD;--sand:#F0E1CE;--line:#EAD8C2;--mute:#7a6253;--coral:#E88770;--ct:#C25E47;--honey:#E8B65C;--peach:#F4C5A5;--dark:#2E211C}
+:root{--ivory:#FFF8ED;--blush:#F6EEE6;--beige:#E6D8C2;--ink:#1C1412;--text:#2B201C;--mute:#7a6253;--line:#E6D8C2;--accent:#D4553F;--accent2:#B8432F;--coral:#E8957F;--gold:#C9974F;
+--serif:"Playfair Display",Georgia,"Times New Roman",serif;--sans:"Albert Sans",system-ui,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.6}
+body{margin:0;font-family:var(--sans);color:var(--text);background:var(--ivory);font-size:17.5px;line-height:1.65}
 body.lock{overflow:hidden}
-.wrap{max-width:720px;margin:0 auto;padding:0 22px}.c{text-align:center}
-h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.5px}
-mark{background:var(--honey);color:var(--ink);padding:0 10px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.kicker{text-transform:uppercase;letter-spacing:1.6px;font-size:12.5px;font-weight:700;color:var(--ct);margin-bottom:10px}
-.topbar{display:block;background:var(--dark);color:#fff;text-align:center;font-size:14px;padding:10px 14px;text-decoration:none}
-.topbar b{color:var(--honey)}
-.hero{background:var(--bg);padding:34px 0 30px}
-.pre{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:20px;line-height:1.35;color:#5b463c;margin:6px 0 18px}
-.hero h1{font-size:44px;margin:0 0 18px}
-.lead{font-size:18px;color:#4d3b33;margin:0 auto 14px;max-width:600px}
-.trio{font-size:16px;margin:0 0 20px}
-.btn{display:inline-block;font:700 18px/1 Inter,sans-serif;background:var(--honey);color:var(--ink);border:0;border-radius:12px;padding:19px 30px;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 4px 0 #c8963f}
-.btn:hover{background:#efc06a}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #c8963f}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}.c{text-align:center}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;color:var(--ink);letter-spacing:-.3px}
+em{font-style:italic;color:var(--accent)}
+.kicker{text-transform:uppercase;letter-spacing:3.5px;font-size:12px;font-weight:600;color:var(--accent);margin-bottom:14px}
+.topbar{display:block;background:var(--ink);color:#F1E6D8;text-align:center;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:11px 14px;text-decoration:none}
+.topbar u{text-decoration-color:var(--gold);text-underline-offset:3px}
+.hero{padding:40px 0 34px;background:var(--ivory)}
+.pre{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.4;color:#5b463c;margin:0 auto 18px;max-width:560px}
+.hero h1{font-size:48px;line-height:1.02;margin:0 auto 26px;max-width:820px}
+.hero-grid{display:grid;gap:18px;align-items:center}
+.hero-img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+.lead{font-size:18.5px;margin:0 0 14px}
+.trio{font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:var(--mute);margin:0 0 14px}
+.price-line{margin:0 0 14px;font-size:15px;color:var(--mute)}.price-line b{font-family:var(--serif);font-size:30px;color:var(--ink);font-weight:500;margin-right:4px}
+.btn{display:block;width:100%;font:700 15px/1.2 var(--sans);letter-spacing:2.5px;text-transform:uppercase;background:var(--accent);color:#fff;border:0;border-radius:0;padding:21px 26px;cursor:pointer;text-align:center;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--accent2)}
 .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.btn.ghost{background:transparent;border:2px solid var(--ink);box-shadow:none;margin-top:6px}
-.micro{font-size:13.5px;color:var(--mute);margin:14px auto 0;max-width:460px}
-.hero-img{display:block;width:100%;max-width:660px;height:auto;margin:26px auto 6px}
-.cap{font-size:13px;color:var(--mute);margin:0}
-section{padding:56px 0}
-section.alt{background:var(--soft)}
-h2{font-size:32px;margin:0 0 14px}
-.sub{color:var(--mute);margin:0 0 22px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 22px}
-.sc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;font-weight:600;font-size:16px;line-height:1.4}
-.bold-line{margin:0;font-size:17px}
-.xs{display:grid;gap:10px;margin-top:20px}
-.x{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 46px;position:relative;font-size:16px;line-height:1.45}
-.x:before{content:"\\2715";position:absolute;left:16px;top:13px;color:var(--ct);font-weight:800}
-.ba{display:grid;gap:12px;margin:18px 0 22px}
-.ba>div{border-radius:14px;padding:16px 18px}
-.ba-x{background:#fff;border:1px dashed #cdb8a3}.ba-x p{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(122,98,83,.5)}
-.ba-y{background:#fff;border:2px solid var(--honey)}
-.ba .t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.3px;color:var(--mute)}
-.ba p{margin:6px 0 0;font-size:17px;font-weight:600}.ba i{font-weight:500;color:var(--mute);font-style:normal;display:block;margin-top:6px;font-size:15px}
-.mid{margin:0 0 14px}
-.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.steps li{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
-.steps li>span{flex:none;width:36px;height:36px;border-radius:50%;background:var(--coral);color:var(--ink);font:700 18px/36px "Space Grotesk",Inter,sans-serif;text-align:center}
-.steps b{font-family:"Space Grotesk",Inter,sans-serif;font-size:20px}.steps em{font-style:normal;font-size:13px;color:var(--mute);margin-left:6px}
-.steps p{margin:4px 0 0;font-size:15.5px}
-.dark{background:var(--dark);color:#f3e7dc}
-.dark h2{color:#fff}.dark .kicker{color:var(--peach)}
-.dark p{margin:0 0 12px}
-.sample{background:var(--bg);color:var(--ink);border-radius:18px;padding:22px 20px;margin:20px 0}
-.sample .kicker{color:var(--ct)}
-.sample h3{font-size:28px;margin:0 0 14px}
-.sample h4{font-size:19px;margin:18px 0 10px}
-.st{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;position:relative}
-.st .t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--mute)}
-.st .q{font-weight:700;font-size:17px;margin:6px 0 4px}
+.btn.ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink);margin-top:8px}
+.micro{font-size:13px;color:var(--mute);margin:12px 0 0}
+.strip{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;text-align:center}
+.strip-k{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:10px}
+.marks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.marks span{font-family:var(--serif);font-size:19px;color:#4a3a33;white-space:nowrap}
+section{padding:64px 0}
+section.blush{background:var(--blush)}section.beige{background:var(--beige)}
+h2{font-size:36px;margin:0 0 22px}
+.big{font-size:18.5px;margin:0 0 16px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}
+.sc{background:#fff;border:1px solid var(--line);padding:18px 16px;font-family:var(--serif);font-size:19px;line-height:1.3;color:var(--ink)}
+.sc span{display:block;font-family:var(--sans);font-size:11px;letter-spacing:2.5px;color:var(--gold);font-weight:700;margin-bottom:8px}
+.rn{border-left:3px solid var(--gold);background:#fff;padding:16px 18px}
+.rn-k{display:block;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:4px}
+.rn p{margin:0;font-size:16px}.rn-s{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.dark{background:var(--ink);color:#E9DCCB}
+.dark h2,.dark h3{color:#FFF8ED}.dark em{color:var(--coral)}
+.dark .kicker{color:var(--gold)}
+.facts{display:grid;gap:14px;margin:26px 0}
+.fact{border:1px solid #3d2f29;background:#241a17;padding:20px}
+.fact-n{font-family:var(--serif);font-size:44px;line-height:1;color:var(--coral);margin-bottom:8px}
+.fact p{margin:0 0 10px;font-size:16px}.fact span{font-size:12.5px;color:#a8917f;letter-spacing:.3px}
+.big.em{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.4;color:#FFF8ED;margin:0}
+.xs{display:grid;gap:0;margin-top:6px;border-top:1px solid var(--line)}
+.x{padding:16px 0 16px 38px;position:relative;font-size:16.5px;border-bottom:1px solid var(--line)}
+.x:before{content:"\\2715";position:absolute;left:6px;top:16px;color:var(--accent);font-weight:700}
+.turn{font-family:var(--serif);font-size:24px;line-height:1.3;margin:26px 0 0;color:var(--ink)}
+.ba{display:grid;gap:12px;margin:0 0 24px}
+.ba>div{padding:18px 20px;background:#fff}
+.ba-x{border:1px dashed #c9b49e}.ba-x p{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(122,98,83,.5)}
+.ba-y{border:1.5px solid var(--ink)}
+.ba .t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--mute)}
+.ba p{margin:8px 0 0;font-family:var(--serif);font-size:20px;line-height:1.35;color:var(--ink)}.ba i{display:block;margin-top:8px;font-size:14.5px;color:var(--mute)}
+.mid{margin:0 0 18px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{background:#fff;border:1px solid var(--line);padding:22px 20px}
+.sn{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.steps h3{font-size:30px;margin:4px 0 8px}
+.steps p{margin:0 0 12px;font-size:16px}
+.sr{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}.sr b{color:var(--ink)}.sr span{white-space:nowrap}
+.sample{background:var(--ivory);color:var(--text);padding:26px 22px;margin:24px 0}
+.sample .kicker{color:var(--accent)}
+.sample h3{font-size:34px;margin:0 0 16px;color:var(--ink)}.sample em{color:var(--accent)}
+.sample h4{font-size:21px;margin:20px 0 12px}
+.st{background:#fff;border:1px solid var(--line);padding:16px 18px;margin:0 0 12px;position:relative}
+.st .t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--mute)}
+.st .q{font-family:var(--serif);font-size:20px;line-height:1.35;margin:8px 0 6px;color:var(--ink)}
 .st p{margin:0;font-size:15.5px}
-.sample>p{font-size:15.5px;margin:0}
-.st.lock .q{filter:blur(0);color:#9c8576;font-weight:600}
-.tag{position:absolute;right:12px;top:12px;background:var(--honey);font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;text-transform:uppercase;letter-spacing:.8px}
-.covers{font-size:15px;color:#d9c8bb;margin:0 0 20px!important}
-.items{display:grid;gap:14px;margin-top:20px}
-.item{display:flex;gap:14px;border:1px solid var(--line);border-radius:14px;padding:18px}
-.item>span{flex:none;width:40px;height:40px;border-radius:10px;background:var(--sand);font:700 20px/40px "Space Grotesk",Inter,sans-serif;text-align:center;color:var(--ct)}
-.item b{font-family:"Space Grotesk",Inter,sans-serif;font-size:20px}.item p{margin:4px 0 0;font-size:15.5px}
-.anchor{margin:18px 0 0;font-size:17px}
-.gold{background:#FCEFD3}
-.gold p{max-width:560px;margin:0 auto 22px}
-.res{display:grid;gap:14px;margin-top:20px}
-.r{border:1px solid var(--line);border-top:4px solid var(--coral);border-radius:14px;padding:18px}
-.u{font:700 19px "Space Grotesk",Inter,sans-serif}
-.r .f{margin:8px 0;font-size:15.5px}.r .why{margin:0;font-size:14.5px;color:var(--mute)}
-.cite{color:var(--mute);font-size:13.5px}
-.tbl-wrap{overflow-x:auto;margin:20px -22px 24px;padding:0 22px}
-.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:620px;background:#fff;border-radius:14px;border:1px solid var(--line);font-size:14.5px}
-.cmp th,.cmp td{padding:12px 12px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
-.cmp th{font-size:13px;font-weight:700}.cmp td:first-child,.cmp th:first-child{text-align:left;font-weight:600}
-.cmp tr:last-child td{border-bottom:0}
-.cmp .me{background:#FCEFD3;font-weight:700}
-.cmp td.me{color:var(--ink);font-size:16px}
-details{border-top:1px solid var(--line);padding:16px 0}details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:700;list-style:none;font-size:16.5px}
+.st.lock .q{color:#a3907f;font-style:italic}
+.why{font-size:15.5px;margin:4px 0 0}
+.tag{display:inline-block;margin-top:8px;background:var(--ink);color:#F1E6D8;font-size:10px;font-weight:700;padding:5px 9px;text-transform:uppercase;letter-spacing:1.5px}
+.covers{font-size:15px;color:#b9a594;margin:0 0 24px}
+.items{display:grid;gap:14px;margin-top:4px}
+.item{background:#fff;border:1px solid var(--line);padding:24px 22px}
+.item>span{display:block;font-family:var(--serif);font-size:30px;color:var(--gold);line-height:1;margin-bottom:10px}
+.item h3{font-size:24px;margin:0 0 8px}.item p{margin:0;font-size:15.5px}
+.anchor{margin:22px 0 0;font-size:17px}
+.seal{width:120px;height:120px;border-radius:50%;border:1.5px solid var(--ink);margin:0 auto 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;line-height:1.3;outline:1px solid var(--ink);outline-offset:5px}
+.seal b{font-family:var(--serif);font-size:22px;letter-spacing:0;text-transform:none;font-weight:400;font-style:italic}
+.gp{max-width:560px;margin:0 auto 26px}
+.beige .btn{max-width:420px;margin:0 auto}
+.res{display:grid;gap:12px;margin-top:22px}
+.r{background:#241a17;border:1px solid #3d2f29;padding:20px}
+.u{font-family:var(--serif);font-size:22px;color:#FFF8ED}
+.r .f{margin:8px 0 10px;font-size:15.5px}.r .w{margin:0;font-size:14.5px;color:var(--gold)}
+.cite{color:#a8917f;font-size:13px;white-space:nowrap}
+.tbl-wrap{overflow-x:auto;margin:6px -22px 26px;padding:0 22px}
+.cmp{border-collapse:collapse;width:100%;min-width:640px;background:#fff;font-size:14.5px;border:1px solid var(--line)}
+.cmp th,.cmp td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.cmp th{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.cmp td:first-child,.cmp th:first-child{text-align:left}.cmp td:first-child{font-weight:600}
+.cmp .me{background:var(--ink);color:#FFF8ED}
+.cmp th.me{color:var(--gold)}.cmp td.me{font-size:16px;font-weight:700}
+.blush>.wrap>.btn{max-width:420px;margin:0 auto}
+details{border-top:1px solid var(--line);padding:18px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-family:var(--serif);list-style:none;font-size:20px;color:var(--ink)}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";float:right;color:var(--ct);font-weight:700}details[open] summary:after{content:"\\2013"}
-details p{margin:8px 0 0;font-size:15.5px}
-.final h2{font-size:38px}
-.recap{list-style:none;padding:0;margin:18px auto;max-width:360px;text-align:left}
-.recap li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid #4a3830}
-.recap li:before{content:"\\2713";position:absolute;left:4px;color:var(--honey);font-weight:800}
-.price{font:700 64px/1 "Space Grotesk",Inter,sans-serif;color:#fff;margin:10px 0 6px}
-.once{color:#d9c8bb}
-.final .micro{color:#bba696}
-.foot{background:var(--dark);color:#bba696;font-size:13px;padding:26px 0 100px;border-top:1px solid #4a3830}
-.foot b{color:#fff;font-family:"Space Grotesk",Inter,sans-serif;font-size:16px}.foot a{color:#f3e7dc}.foot p{margin:8px 0 0}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--dark);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:10px;transform:translateY(110%);transition:transform .25s;z-index:10;font-size:15px}
+summary:after{content:"+";float:right;color:var(--accent);font-family:var(--sans)}details[open] summary:after{content:"\\2013"}
+details p{margin:10px 0 0;font-size:16px}
+.final h2{font-size:42px}
+.recap{list-style:none;padding:0;margin:22px auto;max-width:360px;text-align:left}
+.recap li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid #3d2f29}
+.recap li:before{content:"\\2713";position:absolute;left:4px;color:var(--gold);font-weight:800}
+.price{font-family:var(--serif);font-size:76px;line-height:1;color:#FFF8ED;margin:14px 0 6px}
+.once{color:#b9a594;font-size:14px;letter-spacing:1px;text-transform:uppercase;margin:0 0 22px}
+.final .btn{max-width:440px;margin:0 auto}
+.final .micro{color:#a8917f}
+.foot{background:var(--ink);color:#a8917f;font-size:13px;padding:30px 0 100px;border-top:1px solid #3d2f29}
+.f-brand{font-family:var(--serif);font-size:22px;color:#FFF8ED}.f-brand i{color:var(--coral)}
+.foot a{color:#E9DCCB}.foot p{margin:10px 0 0}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#FFF8ED;display:flex;justify-content:space-between;align-items:center;padding:10px 14px 10px 18px;gap:10px;transform:translateY(110%);transition:transform .25s;z-index:10;font-family:var(--serif);font-size:17px}
+.sticky i{color:var(--coral)}.sticky b{font-weight:500}
 .sticky.on{transform:none}
-.btn.sm{font-size:15px;padding:12px 18px;box-shadow:none}
-.modal{position:fixed;inset:0;background:rgba(46,33,28,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.btn.sm{width:auto;font-size:12px;padding:13px 16px}
+.modal{position:fixed;inset:0;background:rgba(28,20,18,.65);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .modal[hidden]{display:none}
-.sheet{position:relative;background:var(--bg);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:28px 22px 26px;max-height:92vh;overflow:auto}
-.sheet h3{font-size:26px;margin:4px 0 10px}
-.sheet p{font-size:15px;color:#4d3b33;margin:0 0 16px}
-.sheet .btn{width:100%}
+.sheet{position:relative;background:var(--ivory);width:100%;max-width:520px;padding:30px 22px 26px;max-height:92vh;overflow:auto}
+.sheet h3{font-size:30px;margin:0 0 10px}
+.sheet p{font-size:15.5px;margin:0 0 16px}
 .xbtn{position:absolute;right:12px;top:10px;background:none;border:0;font-size:30px;line-height:1;color:var(--mute);cursor:pointer;padding:6px 10px}
-label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}label small{font-weight:400;color:var(--mute)}
-input,select{width:100%;font:16px Inter,sans-serif;padding:14px;border:1.5px solid #d9c6b2;border-radius:12px;background:#fff;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:700;letter-spacing:.5px;margin:14px 0 6px}label small{font-weight:400;color:var(--mute)}
+input,select{width:100%;font:16px var(--sans);padding:15px;border:1px solid #c9b49e;border-radius:0;background:#fff;color:var(--ink)}
 input:focus,select:focus{outline:none;border-color:var(--ink)}
-form .btn{margin-top:18px}
+form .btn{margin-top:20px}
 .err{color:#9b2c2c;font-size:14px;margin:8px 0 0}
-.simple{padding:40px 0}.simple h1{font-size:36px;margin-bottom:12px}.simple h2{font-family:Inter,sans-serif;font-weight:600;font-size:18px;margin:24px 0 6px}
+.simple{padding:40px 0}.simple h1{font-size:38px;margin-bottom:12px}.simple h2{font-family:var(--sans);font-weight:700;font-size:17px;margin:24px 0 6px}
 .meta{color:var(--mute);font-size:14px}
-section>.wrap>.btn{display:block;width:fit-content;margin:0 auto}
-.dark>.wrap>.btn{margin:0}
 @media(min-width:700px){
- .hero{padding:48px 0 36px}.hero h1{font-size:60px}.pre{font-size:22px}
- h2{font-size:40px}
+ .hero{padding:56px 0 46px}.hero h1{font-size:68px}.pre{font-size:22px}
+ h2{font-size:46px}
  .cards{grid-template-columns:repeat(4,1fr)}
- .ba{grid-template-columns:1fr 1fr}
- .res{grid-template-columns:repeat(3,1fr)}
- .items{grid-template-columns:repeat(3,1fr)}.item{flex-direction:column}
- .modal{align-items:center}.sheet{border-radius:20px}
+ .facts,.ba{grid-template-columns:1fr 1fr}
+ .res{grid-template-columns:1fr 1fr}
+ .items{grid-template-columns:repeat(3,1fr)}
+ .modal{align-items:center}
  .sticky{display:none}.foot{padding-bottom:40px}
- .tbl-wrap{margin:20px 0 26px;padding:0}
- .dark>.wrap>.btn{display:block;width:fit-content;margin:0 auto}
+ .tbl-wrap{margin:6px 0 30px;padding:0}
+ .dark>.wrap>.btn{max-width:420px;margin:0 auto}
 }
-@media(min-width:1000px){.wrap{max-width:980px}.dark .wrap,.gold .wrap,section:last-of-type .wrap{max-width:780px}.hero .wrap{max-width:860px}}
-@media(max-width:380px){.hero h1{font-size:38px}.cards{grid-template-columns:1fr}}
+@media(min-width:960px){
+ .wrap{max-width:1040px}
+ .hero-grid{grid-template-columns:1.1fr .9fr;gap:44px}
+ .hero-img{max-width:none}
+ .res{grid-template-columns:repeat(3,1fr)}.res .r:last-child{grid-column:span 3}
+ .steps{grid-template-columns:repeat(3,1fr)}
+ section .wrap>h2{max-width:860px}
+ .dark .big,.turn{max-width:820px}
+}
+@media(max-width:380px){.hero h1{font-size:40px}.cards{grid-template-columns:1fr}.price{font-size:64px}}
 """
 
 M = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
