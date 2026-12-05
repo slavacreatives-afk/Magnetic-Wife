@@ -30,3 +30,7 @@ Early-access page for the desire-led relaunch of The Magnetic Wife, live at `/ma
 - Build: `python3 mw/build.py` writes to `docs/magnetic-wife/`
 - Analytics: PostHog events tagged `offer: magnetic-wife-v2` (ViewContent, ClickedEarlyAccess, ReachedMechanism, Lead). Sign-ups are stored as PostHog persons with `top_wish` and `signup_angle`.
 - Ads link with `?utm_content=a` (His Favorite Person) or `?utm_content=b` (Do less, be cherished more); the page swaps its headline to match.
+
+## Apple Pay
+
+`docs/.well-known/apple-developer-merchantid-domain-association` is Whop's Apple Pay domain file (copied unchanged from whop.com). Keep it: Apple checks it to show Apple Pay in the embedded checkout. The build scripts don't touch it.
