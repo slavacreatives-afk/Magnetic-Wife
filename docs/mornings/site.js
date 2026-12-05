@@ -19,6 +19,11 @@
   document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", close); });
   modal.addEventListener("click", function(e){ if (e.target === modal) close(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !modal.hidden) close(); });
+  var sticky = document.getElementById("sticky"), hero = document.getElementById("top"), offer = document.getElementById("offer");
+  if (sticky && hero && "IntersectionObserver" in window){ var ho = false, oi = false; function upd(){ sticky.classList.toggle("on", ho && !oi); }
+    new IntersectionObserver(function(es){ ho = !es[0].isIntersecting; upd(); }).observe(hero);
+    if (offer) new IntersectionObserver(function(es){ oi = es[0].isIntersecting; upd(); }).observe(offer); }
+  once(document.getElementById("how"), function(){ if (window.posthog && posthog.capture) posthog.capture("ReachedMechanism", P); });
   var form = document.getElementById("ea-form"), sent = false;
   form.addEventListener("submit", function(e){
     e.preventDefault(); if (sent) return;

@@ -85,21 +85,110 @@ INDEX = f"""
     <li><b>The Picture of Done.</b> One photo of "ready for school" ends the "but I did it" argument.</li>
     <li><b>One graduation prize.</b> No sticker charts and no paying for chores. One reward on Day 21, and the habit stays.</li>
   </ul>
-  <div class="price-row" id="price"><div class="price">$27 <small>one time</small></div><div class="note">Printable PDF playbook · launches in about 7 days</div></div>
   {CTA}
-  <div class="trust">No payment today · we email you the day it launches</div>
+  <div class="trust">$27 one time · Printable PDF · Launches in about 7 days · No payment today</div>
 </div></header>
 
-<section class="how"><div class="wrap">
-  <h2>Why the chart on the fridge stopped working</h2>
-  <p>Most charts work for a week or two. Then the stickers stop, the reminding starts again, and you are back to being the family's memory. A chart shows tasks. It doesn't hand them over.</p>
+<section class="familiar"><div class="wrap">
+  <h2>Does any of this sound like your mornings?</h2>
+  <ul class="checks">
+    <li>Saying "shoes on" four times while the clock moves past 8:00.</li>
+    <li>A backpack on the hallway floor, last night's homework still inside.</li>
+    <li>"I forgot" for the same thing as yesterday, and the day before.</li>
+    <li>Doing it yourself because asking takes longer.</li>
+    <li>Snapping in the car, then feeling bad about it at drop-off.</li>
+    <li>A sticker chart still on the fridge, last sticker three weeks ago.</li>
+  </ul>
+  <p class="punch">You're not doing it wrong. <span>You're doing it all.</span> You've become the family's memory, and every routine only runs while you're reminding.</p>
+</div></section>
+
+<section class="tried"><div class="wrap">
+  <h2>What most parents try</h2>
+  <p class="sub">Each one makes sense. Each one stops working, usually within two weeks.</p>
+  <div class="fails">
+    <div class="fail"><b>Sticker and reward charts</b><p>Exciting for a week. Then the stickers lag, nobody checks, and the chart turns into wallpaper.</p><i>Result: back to reminding by week two.</i></div>
+    <div class="fail"><b>Paying for chores</b><p>It works until the question becomes "what will you pay me?" Now nothing happens without a price.</p><i>Result: you've taught a deal, not a habit.</i></div>
+    <div class="fail"><b>Reminding and nagging</b><p>Every reminder works for today and teaches them they don't need to remember tomorrow.</p><i>Result: their memory lives in your voice.</i></div>
+    <div class="fail"><b>Doing it yourself</b><p>Faster this morning. Slower every morning after, because they never get the reps.</p><i>Result: you carry the routine for years.</i></div>
+    <div class="fail"><b>Chore apps</b><p>Points and games on a screen, another subscription, and one more thing for you to manage.</p><i>Result: more screen time, same mornings.</i></div>
+  </div>
+  <p class="punch">A chart shows the tasks. <span>Nothing hands them over.</span></p>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+  <h2>The 21-Day Morning Handover</h2>
+  <p class="sub">Three simple shifts that move the routine from you to them, with a finish line.</p>
   <ol class="phases">
-    <li><span>Day 1</span><b>I do</b><em>You run the morning together and take the Picture of Done.</em></li>
-    <li><span>Days 2–5</span><b>We do</b><em>They lead, you coach. Scripts for the Day-3 pushback.</em></li>
-    <li><span>Days 6–21</span><b>You do</b><em>They run it. You check the photo, not the kid.</em></li>
+    <li><span>Day 1</span><b>I do</b><em>You run the morning together, step by step, and take the Picture of Done: what "ready for school" looks like in your house.</em></li>
+    <li><span>Days 2–5</span><b>We do</b><em>They lead, you coach from the side. Day 3 is when pushback peaks, so the playbook gives you the exact words for it.</em></li>
+    <li><span>Days 6–21</span><b>You do</b><em>They run it. You stop reminding and start checking the photo, not the kid.</em></li>
   </ol>
+  <div class="shifts">
+    <div><b>Why the photo matters</b><p>Most morning arguments are about what "done" means. A picture settles it before it starts, and a 6-year-old can check it alone.</p></div>
+    <div><b>Why one prize, not many</b><p>Ongoing rewards have to keep growing. One graduation prize on Day 21 marks the finish, and the routine becomes "just what we do."</p></div>
+    <div><b>Why 21 days</b><p>Long enough for the routine to stick, short enough that you can both see the end. Charts fail partly because they never finish.</p></div>
+  </div>
+</div></section>
+
+<section class="inside" id="inside"><div class="wrap">
+  <h2>What's inside</h2>
+  <div class="items">
+    <div class="item"><div class="num">01</div><div><h3>The Morning Handover Playbook <small>Printable PDF</small></h3><p>The 21 days, one page per phase: what you do, what you say, what to watch for. Plus how to adapt it for a 5-year-old versus a 10-year-old, and for siblings.</p></div></div>
+    <div class="item"><div class="num">02</div><div><h3>The Morning Kit <small>Printables</small></h3><p>Picture of Done card, step-by-step routine strips for the door or fridge, and a one-page 21-day tracker your kid ticks off.</p></div></div>
+    <div class="item"><div class="num">03</div><div><h3>Day-3 Pushback Scripts <small>Word for word</small></h3><p>What to say to "I don't want to", "you do it", stalling and tears, without bribes, threats or doing it for them.</p></div></div>
+    <div class="item"><div class="num">04</div><div><h3>Graduation Certificate <small>Printable</small></h3><p>For Day 21, with the one prize you choose together on Day 1.</p></div></div>
+  </div>
+</div></section>
+
+<section class="time"><div class="wrap">
+  <h2>What it takes from you</h2>
+  <div class="eq">
+    <div><b>20 min</b><span>to read tonight</span></div>
+    <div><b>~10 min</b><span>extra on Days 1–5</span></div>
+    <div><b>1 photo</b><span>check on Days 6–21</span></div>
+  </div>
+  <p>Most of the work is in the first five mornings. After that, your job is to look at the photo and say "nice."</p>
+</div></section>
+
+<section class="offer" id="offer"><div class="wrap">
+  <div class="box">
+    <div class="kicker">Early access</div>
+    <h2 class="bh">{NAME}</h2>
+    <ul class="stack">
+      <li>The Morning Handover Playbook</li>
+      <li>The Morning Kit (photo card, routine strips, 21-day tracker)</li>
+      <li>Day-3 Pushback Scripts</li>
+      <li>Graduation Certificate</li>
+    </ul>
+    <div class="price-row" id="price"><div class="price">$27 <small>one time</small></div><div class="note">Launches in about 7 days · 30-day refund once you buy</div></div>
+    {CTA}
+    <div class="trust">No payment today. Leave your email and we'll send it the day it launches.</div>
+  </div>
+</div></section>
+
+<section class="fit"><div class="wrap">
+  <div class="cols">
+    <div><h3>It's for you if</h3><ul><li>Your kid is roughly 5 to 10.</li><li>Mornings run on your reminders.</li><li>You've tried charts and they faded.</li><li>You can give the first five mornings a little extra time.</li></ul></div>
+    <div><h3>It's not for you if</h3><ul><li>You want an app that does it for you.</li><li>You're looking for help with a diagnosed condition. Talk to your child's doctor or a specialist first.</li><li>You want instant results with no effort on Days 1–5.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>How much time does it take each day?</summary><p>About 10 extra minutes on Days 1–5. From Day 6, a quick look at the photo.</p></details>
+  <details><summary>Does it work for a 5-year-old and a 10-year-old?</summary><p>Yes. The playbook shows how to simplify the steps for younger kids and give older ones more ownership.</p></details>
+  <details><summary>I have more than one kid.</summary><p>Run the handover for each child on the same 21 days, each with their own Picture of Done and tracker.</p></details>
+  <details><summary>We've tried everything. Why would this be different?</summary><p>Most systems add rewards or reminders. This one removes you from the routine step by step, with a clear finish line.</p></details>
+  <details><summary>Why can't I buy it today?</summary><p>It's in its final edit and launches in about 7 days. Leave your email and we'll send it the day it's ready.</p></details>
+  <details><summary>Is it only for mornings?</summary><p>It starts with mornings because that's where most of the stress is. The same three steps work for bedtime and tidying afterwards.</p></details>
+</div></section>
+
+<section class="last"><div class="wrap">
+  <p class="punch">You don't need a better chart. <span>You need a handover.</span></p>
   {CTA}
 </div></section>
+
+<div class="sticky" id="sticky"><span>Morning Handover · <b>$27</b></span><button class="btn sm" type="button" data-ea>Early access →</button></div>
 
 <div class="modal" id="ea" role="dialog" aria-modal="true" aria-labelledby="ea-t" hidden>
   <div class="sheet">
@@ -155,6 +244,11 @@ SITE_JS = """(function(){
   document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", close); });
   modal.addEventListener("click", function(e){ if (e.target === modal) close(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !modal.hidden) close(); });
+  var sticky = document.getElementById("sticky"), hero = document.getElementById("top"), offer = document.getElementById("offer");
+  if (sticky && hero && "IntersectionObserver" in window){ var ho = false, oi = false; function upd(){ sticky.classList.toggle("on", ho && !oi); }
+    new IntersectionObserver(function(es){ ho = !es[0].isIntersecting; upd(); }).observe(hero);
+    if (offer) new IntersectionObserver(function(es){ oi = es[0].isIntersecting; upd(); }).observe(offer); }
+  once(document.getElementById("how"), function(){ if (window.posthog && posthog.capture) posthog.capture("ReachedMechanism", P); });
   var form = document.getElementById("ea-form"), sent = false;
   form.addEventListener("submit", function(e){
     e.preventDefault(); if (sent) return;
@@ -194,8 +288,7 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-heigh
 .btn:hover{background:#000}.btn:focus-visible{outline:3px solid #b9b2a6;outline-offset:3px}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-top:10px}
 .trust{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
-.how{background:var(--soft);padding:48px 0}
-.how h2{font-size:34px;margin-bottom:14px}
+.how{background:var(--soft)}
 .phases{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}
 .phases li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:96px 1fr;column-gap:12px}
 .phases span{grid-row:span 2;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mute);font-weight:600;padding-top:6px}
@@ -216,6 +309,55 @@ form .btn{margin-top:18px}
 .meta{color:var(--mute);font-size:14px}
 .foot{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:24px 0 40px}
 .foot a{color:var(--ink)}.foot p{margin:6px 0 0}
+
+section{padding:52px 0}
+h2{font-size:36px;margin:0 0 16px}
+.sub{color:var(--mute);margin:-6px 0 22px}
+.punch{font-family:"Instrument Serif",Georgia,serif;font-size:28px;line-height:1.15;margin:22px 0 0}
+.punch span{font-style:italic;color:var(--mute)}
+.familiar{background:#fff}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{position:relative;padding:10px 0 10px 32px;border-top:1px solid var(--line);font-size:16px}
+.checks li:before{content:"\\2713";position:absolute;left:4px;top:9px;font-weight:700}
+.fails{display:grid;gap:14px}
+.fail{border-left:3px solid var(--ink);padding:2px 0 2px 16px}
+.fail b{display:block;font-size:17px}
+.fail b:before{content:"\\2715  ";color:var(--mute)}
+.fail p{margin:4px 0 0;font-size:15.5px;line-height:1.5}
+.fail i{display:block;margin-top:6px;font-size:14.5px;color:var(--mute)}
+.shifts{display:grid;gap:12px}
+.shifts div{border-top:1px solid #d8d2c7;padding-top:12px}
+.shifts b{display:block;font-size:16px}.shifts p{margin:4px 0 0;font-size:15.5px}
+.items .item{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.num{font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1;color:var(--mute);min-width:36px}
+.item h3{font-family:Inter,sans-serif;font-weight:600;font-size:18px;margin:0 0 4px}
+.item h3 small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:2px}
+.item p{margin:0;font-size:15.5px}
+.time{background:var(--dark);color:#fff}.time h2{color:#fff}
+.eq{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 18px}
+.eq div{border:1px solid #4a463f;border-radius:12px;padding:14px 10px;text-align:center}
+.eq b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;line-height:1.05}
+.eq span{font-size:12px;color:#bdb6aa;text-transform:uppercase;letter-spacing:1px}
+.time p{color:#ddd7cd;margin:0}
+.box{background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:26px 22px}
+.bh{font-size:32px;margin:6px 0 12px}
+.stack{list-style:none;padding:0;margin:0 0 18px}
+.stack li{padding:9px 0 9px 28px;border-bottom:1px solid var(--line);position:relative;font-size:15.5px}
+.stack li:before{content:"\\2713";position:absolute;left:2px;font-weight:700}
+.fit .cols{display:grid;gap:22px}
+.fit h3{font-family:Inter,sans-serif;font-weight:600;font-size:18px;margin:0 0 8px}
+.fit ul{margin:0;padding-left:20px}.fit li{margin:4px 0;font-size:15.5px}
+details{border-top:1px solid var(--line);padding:14px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;list-style:none;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--mute)}details[open] summary:after{content:"\\2013"}
+details p{margin:8px 0 0;font-size:15.5px}
+.last .punch{margin:0 0 20px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:10px;transform:translateY(110%);transition:transform .25s;z-index:10;font-size:15px}
+.sticky.on{transform:none}
+.btn.sm{width:auto;font-size:15px;padding:11px 16px;background:#fff;color:var(--ink)}
+.foot{padding-bottom:90px}
+@media(min-width:700px){.shifts,.fit .cols{grid-template-columns:repeat(3,1fr)}.fit .cols{grid-template-columns:1fr 1fr}.fails{grid-template-columns:1fr 1fr}.sticky{display:none}h2{font-size:42px}}
 @media(min-width:700px){.hero{padding:48px 0 64px}.hero h1{font-size:64px}.modal{align-items:center}.sheet{border-radius:18px}}
 @media(max-width:380px){.hero h1{font-size:40px}.price{font-size:46px}}
 """
