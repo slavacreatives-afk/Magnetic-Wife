@@ -90,17 +90,17 @@ URGENCY = (f'Founding price for the early-access list: <b>${PRICE}</b>. After la
            if LATER_PRICE else f'<b>${PRICE}</b> once.')
 
 INDEX = f"""
-<a class="topbar" href="#guarantee">Founding price $27 · <u>Pursued-Again Guarantee</u> · launching in about 7 days</a>
+<a class="topbar" href="#guarantee">Founding price $27 · <u>3-Day Test Drive</u> · launching in about 7 days</a>
 
 <header class="hero" id="top"><div class="wrap">
   <div class="kicker c">For wives who miss being pursued</div>
   <p class="pre c">You miss the texts at lunch. The Friday he planned. The way he used to reach for you first.</p>
   <h1 class="c" id="hero-h1">Be the reason he <em>hurries home</em></h1>
-  <p class="sub-h c" id="hero-lead">A 21-day plan, about 10 minutes a day. No hard talks, no “surrender”, and nothing he has to read.</p>
+  <p class="sub-h c" id="hero-lead">Your first shift in 3 days, the full change in 21. About 10 minutes a day, with no hard talks, no “surrender”, and nothing he has to read.</p>
   <div class="ve">
     <div><b>The outcome</b><span>He pursues, plans and reaches for you</span></div>
     <div><b>The odds</b><span>Every step built on 7 published studies</span></div>
-    <div><b>The time</b><span>21 days, one small move a day</span></div>
+    <div><b>The time</b><span>First shift in 3 days, full plan in 21</span></div>
     <div><b>The effort</b><span>About 10 minutes, and you do less</span></div>
   </div>
   <div class="hero-grid">
@@ -109,7 +109,7 @@ INDEX = f"""
       <p class="lead">The Magnetic Wife is a 21-day plan of small daily moves. They take the managing off your plate and make room for him to step up, so you get to feel cherished again.</p>
       <p class="price-line"><b>$27</b> founding price · 7 pieces · lifetime access</p>
       {cta()}
-      <p class="micro">✓ Pursued-Again Guarantee: feel it in 21 days, or every cent back · no payment today</p>
+      <p class="micro">✓ 3-Day Test Drive: if home doesn't feel different, every cent back · no payment today</p>
     </div>
   </div>
 </div></header>
@@ -164,7 +164,7 @@ INDEX = f"""
     <div class="ob"><p class="o">“I've already tried date nights and talks.”</p><p class="s"><b>Solved:</b> those add to your load. This plan removes load first, because carrying most of it is linked to lower desire <span class="cite">(Harris et al., 2022)</span>.</p></div>
     <div class="ob"><p class="o">“It sounds like submission.”</p><p class="s"><b>Solved:</b> it's the opposite. You ask for more, out loud, and keep your voice, your opinions and your career. No obeying, and no tricks.</p></div>
     <div class="ob"><p class="o">“I'll start strong and forget by day 4.”</p><p class="s"><b>Solved:</b> a short nudge email lands every morning for 21 days with that day's move, and the tracker shows your streak.</p></div>
-    <div class="ob"><p class="o">“What if he doesn't notice?”</p><p class="s"><b>Solved:</b> the If-He-Doesn't-Notice Plan covers week two, and the Pursued-Again Guarantee covers you either way.</p></div>
+    <div class="ob"><p class="o">“What if he doesn't notice?”</p><p class="s"><b>Solved:</b> the If-He-Doesn't-Notice Plan covers week two, and the 3-Day Test Drive covers you either way.</p></div>
   </div>
 </div></section>
 
@@ -176,6 +176,7 @@ INDEX = f"""
     <div class="ba-y"><div class="t">What the plan gives you</div><p>“I noticed you took the kids out this morning without me asking. Thank you. That felt really good.”</p><i>Then stop. No “but”.</i></div>
   </div>
   <p class="mid">The exact move for each day comes in three steps we call <b>the Receive Shift</b>. Each step is built on a published finding:</p>
+  <div class="qs"><b>Days 1–3: the Quick Start.</b> One move from each step, back to back, so you feel the shift in the first 3 days. Then weeks 1–3 take each step deeper.</div>
   <ol class="steps">
     <li><div class="sn">Week 1</div><h3>Hand <em>back</em></h3><p>Give back one thing he can own, like the Saturday plan, the car or the grill, and don't correct how he does it.</p><div class="sr"><b>Why:</b> carrying most of the household load is linked to lower desire for a partner <span>(Harris et al., 2022)</span>.</div></li>
     <li><div class="sn">Week 2</div><h3>Light <em>up</em></h3><p>Notice out loud what he gets right, and respond with real enthusiasm when he shares something good.</p><div class="sr"><b>Why:</b> appreciation travels both ways <span>(Gordon et al., UC Berkeley, 2012)</span>, and enthusiastic responses to good news go with higher daily marital satisfaction <span>(Gable et al., UCLA, 2004)</span>.</div></li>
@@ -205,7 +206,7 @@ INDEX = f"""
   <h2>Here's <em>everything</em> you get</h2>
   <div class="stack">
     <div class="sk"><div class="sk-h"><span class="sk-n">01</span><h3>The Magnetic Wife <em>Blueprint</em></h3><span class="sk-t">Core guide</span></div><p>Why the spark goes quiet, how Manager Mode creeps in, and the Receive Shift step by step.</p><p class="sv"><b>Solves:</b> not knowing what went wrong or where to start.</p></div>
-    <div class="sk"><div class="sk-h"><span class="sk-n">02</span><h3>The 21-Day <em>Receive Shift Kit</em></h3><span class="sk-t">Core printables</span></div><p>One small move for each day, each under 10 minutes, with the exact words for handing back, appreciating, asking and receiving.</p><p class="sv"><b>Solves:</b> “I know what to do, but not what to say.”</p></div>
+    <div class="sk"><div class="sk-h"><span class="sk-n">02</span><h3>The 21-Day <em>Receive Shift Kit</em></h3><span class="sk-t">Core printables</span></div><p>Starts with the 3-day Quick Start, then one small move for each day, each under 10 minutes, with the exact words for handing back, appreciating, asking and receiving.</p><p class="sv"><b>Solves:</b> “I know what to do, but not what to say.”</p></div>
     <div class="sk"><div class="sk-h"><span class="sk-n">03</span><h3>The Receiving <em>Journal</em></h3><span class="sk-t">Core printable</span></div><p>Two minutes each night: what he did, what you let yourself receive, and what you'd love next, plus a 21-day streak tracker.</p><p class="sv"><b>Solves:</b> missing the change while it's happening.</p></div>
     <div class="sk bonus"><div class="sk-h"><span class="sk-n">Bonus 1</span><h3>The 2-Minute <em>Hard-Week Versions</em></h3><span class="sk-t">Printable</span></div><p>A two-minute version of every daily move, for nights when you have nothing left.</p><p class="sv"><b>Solves:</b> “I don't have the energy this week.”</p></div>
     <div class="sk bonus"><div class="sk-h"><span class="sk-n">Bonus 2</span><h3>The Say-It-Instead <em>Cards</em></h3><span class="sk-t">Printable</span></div><p>30 everyday swaps, like “Did you remember to…?” becoming “I'd love it if…”. Keep them on the fridge or in your phone.</p><p class="sv"><b>Solves:</b> finding the right words in the moment.</p></div>
@@ -223,9 +224,9 @@ INDEX = f"""
 </div></section>
 
 <section class="beige" id="guarantee"><div class="wrap c">
-  <div class="seal">The<br><b>Pursued-Again</b><br>Guarantee</div>
-  <h2>Feel it in 21 days, <em>or every cent back</em></h2>
-  <p class="gp">Do the 21 days. If you don't feel more pursued, email us within 30 days of buying and we'll refund every cent. No forms, no questions, and you keep everything. The risk is all ours.</p>
+  <div class="seal">The<br><b>3-Day</b><br>Test Drive</div>
+  <h2>Feel the difference in 3 days, <em>or every cent back</em></h2>
+  <p class="gp">Do the first 3 days. If home doesn't feel different, send one email within 30 days of buying and we'll refund every cent. No forms, no questions, and you keep everything. The risk is all ours.</p>
   {cta()}
 </div></section>
 
@@ -271,7 +272,7 @@ INDEX = f"""
   <details><summary>Is this based on research or opinion?</summary><p>Each step maps to published research, named on this page, from the Gottman Institute, Harvard, UC Berkeley, UCLA, Stony Brook and Northwestern. Those studies didn't test this product. We built the daily moves on what they found.</p></details>
   <details><summary>Does he need to do anything, or read anything?</summary><p>No. The plan is for you. You're welcome to share it with him, and nothing in it is a secret.</p></details>
   <details><summary>How much time does it take?</summary><p>About 10 minutes a day for 21 days, plus two minutes with the journal at night. On hard days, the 2-minute versions keep you going.</p></details>
-  <details><summary>How does the guarantee work?</summary><p>Do the 21 days. If you don't feel more pursued, email us within 30 days of buying and we'll refund every cent, and you keep everything.</p></details>
+  <details><summary>How does the guarantee work?</summary><p>It's called the 3-Day Test Drive. Do the first 3 days. If home doesn't feel different, email us within 30 days of buying and we'll refund every cent, and you keep everything.</p></details>
   <details><summary>Will the price really go up?</summary><p>Yes. The $27 founding price is for the early-access list. After launch week, it goes to $37.</p></details>
   <details><summary>Who is it not for?</summary><p>If you're in crisis or thinking about separating, a couples counselor is the better first step. If you feel unsafe or controlled, please contact the National Domestic Violence Hotline: 1-800-799-7233 or thehotline.org.</p></details>
   <details><summary>Why can't I buy it today?</summary><p>It's being finished and launches in about 7 days. Leave your email and we'll send it to you on launch day at the $27 founding price.</p></details>
@@ -290,7 +291,7 @@ INDEX = f"""
     <li>Bonus: 21 Daily Nudge Emails</li>
   </ul>
   <div class="price" id="price">$27</div>
-  <p class="once">One payment · no subscription · Pursued-Again Guarantee</p>
+  <p class="once">One payment · no subscription · 3-Day Test Drive</p>
   {cta()}
   <p class="micro">{URGENCY} Launching in about 7 days, so leave your email and we'll send it on launch day.</p>
 </div></section>
@@ -363,7 +364,7 @@ EXTRA_CSS = """
 SITE_JS = """(function(){
   var V = {
     a: ['Be the reason he <em>hurries home</em>', null],
-    b: ['Stop running the marriage. <em>Start being romanced in 21 days.</em>', "Step out of &ldquo;Manager Mode&rdquo; in about 10 minutes a day, so he plans, pursues and shows up. No hard talks, no &ldquo;surrender&rdquo;, and nothing he has to read."]
+    b: ['Stop running the marriage. <em>Start being romanced.</em>', "Your first shift in 3 days, the full change in 21. Step out of &ldquo;Manager Mode&rdquo; in about 10 minutes a day, so he plans, pursues and shows up. No hard talks, no &ldquo;surrender&rdquo;, and nothing he has to read."]
   };
   var q = new URLSearchParams(location.search), ac = (q.get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0);
   try { var v = V[ac], h1 = document.getElementById("hero-h1");
@@ -559,7 +560,7 @@ form .btn{margin-top:20px}
 }
 @media(max-width:380px){.hero h1{font-size:40px}.cards{grid-template-columns:1fr}.price{font-size:64px}}
 """
-CSS += EXTRA_CSS
+CSS += EXTRA_CSS + ".qs{background:var(--ink);color:#F1E6D8;padding:14px 18px;margin:0 0 14px;font-size:15.5px}.qs b{color:var(--gold)}"
 
 M = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 PRIVACY = f"""<main class="simple"><div class="wrap"><h1>Privacy notice</h1>
@@ -587,8 +588,8 @@ write("config.js", CFG)
 (OUT / "img").mkdir(exist_ok=True)
 for f in (ROOT / "img").glob("*.webp"):
     shutil.copy(f, OUT / "img" / f.name)
-TITLE = f"{NAME} | Be his favorite person again"
-DESC = "A 21-day plan for wives who want to feel cherished and pursued again, by doing less, not more."
+TITLE = f"{NAME} | Be the reason he hurries home"
+DESC = "Your first shift in 3 days, the full change in 21: small daily moves for wives who want to feel pursued again, by doing less, not more."
 write("index.html", page(TITLE, DESC, INDEX, scripts=f'<script src="{BASE}/site.js?v={VERSION}"></script>'))
 write("privacy/index.html", page(f"Privacy | {NAME}", "Privacy notice", PRIVACY))
 print("built", OUT, "version", VERSION)

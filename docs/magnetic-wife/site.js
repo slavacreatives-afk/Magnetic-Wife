@@ -1,7 +1,7 @@
 (function(){
   var V = {
     a: ['Be the reason he <em>hurries home</em>', null],
-    b: ['Stop running the marriage. <em>Start being romanced in 21 days.</em>', "Step out of &ldquo;Manager Mode&rdquo; in about 10 minutes a day, so he plans, pursues and shows up. No hard talks, no &ldquo;surrender&rdquo;, and nothing he has to read."]
+    b: ['Stop running the marriage. <em>Start being romanced.</em>', "Your first shift in 3 days, the full change in 21. Step out of &ldquo;Manager Mode&rdquo; in about 10 minutes a day, so he plans, pursues and shows up. No hard talks, no &ldquo;surrender&rdquo;, and nothing he has to read."]
   };
   var q = new URLSearchParams(location.search), ac = (q.get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0);
   try { var v = V[ac], h1 = document.getElementById("hero-h1");

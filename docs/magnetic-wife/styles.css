@@ -180,3 +180,4 @@ form .btn{margin-top:20px}
 #inside>.wrap>.btn{max-width:440px;margin:0 auto}
 .seal{width:150px;height:150px}.seal b{font-size:19px}
 @media(min-width:700px){.ve{grid-template-columns:repeat(4,1fr)}.obs{grid-template-columns:1fr 1fr}}
+.qs{background:var(--ink);color:#F1E6D8;padding:14px 18px;margin:0 0 14px;font-size:15.5px}.qs b{color:var(--gold)}
