@@ -1,8 +1,8 @@
 (function(){
   var V = {
-    a: ['8:02. Shoes still off.', "You've said it four times.", "The 21-Day Morning Handover gets your kid running the morning on their own, without the reminders."],
-    b: ['Every chart we tried died by week 2.', 'This one has an end date.', "The 21-Day Morning Handover hands one routine over to your kid in 21 days, then it's theirs."],
-    c: ['&ldquo;It IS clean!&rdquo;', 'One photo ends the argument.', "The 21-Day Morning Handover uses one photo of &ldquo;done&rdquo; so there's nothing left to argue about."]
+    a: ['8:02. Shoes still off.', "You've said it four times.", "The 21-Day Morning Handover gets your child through the morning routine on their own, without the reminders."],
+    b: ['Every chart we tried died by week two.', 'This one has an end date.', "The 21-Day Morning Handover hands one routine over to your child in 21 days. After that, it's theirs."],
+    c: ['&lsquo;It IS clean!&rsquo;', 'One photo ends the argument.', "The 21-Day Morning Handover uses one photo of &lsquo;done&rsquo;, so there's nothing left to argue about."]
   };
   var q = new URLSearchParams(location.search), ac = (q.get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0);
   try { var v = V[ac], h1 = document.getElementById("hero-h1");
