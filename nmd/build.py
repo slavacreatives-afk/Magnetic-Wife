@@ -68,7 +68,7 @@ HELP = """<div class="help"><div class="help-l">If she is in danger</div>
 In the US, also report to the NCMEC CyberTipline (<a href="https://report.cybertip.org">report.cybertip.org</a>, 1-800-843-5678).
 In the UK, report to CEOP (<a href="https://www.ceop.police.uk">ceop.police.uk</a>). Elsewhere, contact your national child-protection hotline.</p></div>"""
 
-BUY = '<a class="btn" data-buy href="#offer">Get the Father\'s Playbook: $67 →</a>'
+BUY = '<a class="btn" data-buy href="#offer">Get the Father\'s Playbook: $37 →</a>'
 
 INDEX = f"""
 <header class="hero" id="top"><div class="wrap">
@@ -137,7 +137,7 @@ INDEX = f"""
     <div><b>52</b><span>weeks</span></div><i>=</i>
     <div><b>13 hrs</b><span>a year</span></div>
   </div>
-  <p>$67 once works out to about <strong>$1.29 a week</strong> for the first year. No subscription.</p>
+  <p>$37 once works out to about <strong>71 cents a week</strong> for the first year. No subscription.</p>
 </div></section>
 
 <section class="offer" id="offer"><div class="wrap">
@@ -150,9 +150,19 @@ INDEX = f"""
       <li><span>The Daughter's Self-Worth Journal</span><span>$23</span></li>
       <li class="total"><span>Total value</span><span><s>$97</s></span></li>
     </ul>
-    <div class="price">$67 <small>one time</small></div>
-    <div id="checkout">{BUY.replace('href="#offer"', 'href="#offer" id="buy-main"')}</div>
-    <div class="trust">Instant access on Whop · 30-day refund, no questions asked</div>
+    <div class="price">$37 <small>one time · tax included</small></div>
+    <div class="guarantee"><b>30-day money-back guarantee.</b> Read the Blueprint and try the first week. If it's not for you, email {EMAIL} within 30 days and you get every cent back. No questions, no forms.</div>
+    <div id="checkout">
+      <div id="whop-checkout"></div>
+      <div id="checkout-fallback"><a class="btn" data-checkout-link id="buy-main" href="#offer">Get the Father's Playbook: $37 →</a></div>
+      <p class="alt-pay" id="alt-pay" hidden><a data-checkout-link href="#offer">Prefer Apple Pay or PayPal? Pay on Whop's secure page →</a></p>
+    </div>
+    <ul class="assure">
+      <li><b>Secure checkout by Whop.</b> Your card details go to Whop, never to us.</li>
+      <li><b>Card, Apple Pay, Google Pay or PayPal</b>, where your device supports them.</li>
+      <li><b>Instant download.</b> 3 PDFs, one payment, no subscription.</li>
+      <li><b>Questions before you buy?</b> Email {EMAIL}.</li>
+    </ul>
   </div>
 </div></section>
 
@@ -171,7 +181,7 @@ INDEX = f"""
   {HELP}
 </div></section>
 
-<div class="sticky" id="sticky"><span>The Father's Playbook · <b>$67</b></span><a class="btn sm" data-buy href="#offer">Get it →</a></div>
+<div class="sticky" id="sticky"><span>The Father's Playbook · <b>$37</b></span><a class="btn sm" data-buy href="#offer">Get it →</a></div>
 """
 
 SITE_JS = """(function(){
@@ -183,18 +193,48 @@ SITE_JS = """(function(){
     if (v && h1){ h1.innerHTML = '<span class="lead-line">'+v[0]+'</span><br><span class="sub-line">'+v[1]+'</span>'; var l=document.getElementById("hero-lead"); if (l) l.innerHTML = v[2]; } } catch(e){}
   var C = window.NMD || {}, initiated = false, KEY = "nmd:checkout-started";
   function track(n, p){ if (typeof fbq === "function") fbq("track", n, p || {}); if (window.posthog && posthog.capture) posthog.capture(n, p || {}); }
-  function params(){ return {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||67, currency:"USD", num_items:1}; }
+  function params(){ return {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||37, currency:"USD", num_items:1}; }
   function withUtm(url){ try { var q = new URLSearchParams(location.search), u = new URL(url);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){ var v=q.get(k); if (v) u.searchParams.set(k,v); });
     return u.toString(); } catch(e){ return url; } }
+  function startCheckout(src){
+    if (initiated) return; initiated = true;
+    try { localStorage.setItem(KEY, String(Date.now())); } catch(e){}
+    var p = params(); p.checkout = src; track("InitiateCheckout", p);
+  }
+  /* Buy buttons scroll down to the checkout on this page. */
   document.querySelectorAll("a[data-buy]").forEach(function(a){
-    if (C.checkoutUrl) a.href = withUtm(C.checkoutUrl);
-    a.addEventListener("click", function(){
-      if (!C.checkoutUrl || initiated) return; initiated = true;
-      try { localStorage.setItem(KEY, String(Date.now())); } catch(e){}
-      track("InitiateCheckout", params());
-    });
+    a.addEventListener("click", function(){ if (window.posthog && posthog.capture) posthog.capture("ClickedBuy", params()); });
   });
+  /* Links that open Whop's own checkout page (fallback, and Apple Pay or PayPal until this domain is verified). */
+  document.querySelectorAll("a[data-checkout-link]").forEach(function(a){
+    if (C.checkoutUrl) a.href = withUtm(C.checkoutUrl);
+    a.addEventListener("click", function(){ if (C.checkoutUrl) startCheckout("whop-page"); });
+  });
+  /* Whop's checkout, embedded in the offer box. The fallback button stays until it has loaded. */
+  (function(){
+    var box = document.getElementById("whop-checkout"), fb = document.getElementById("checkout-fallback"), alt = document.getElementById("alt-pay");
+    if (!box || !C.plan || typeof window.WhopElements !== "function") return;
+    var q = new URLSearchParams(location.search);
+    try {
+      var co = window.WhopElements().checkout.create({
+        plan: C.plan,
+        metadata: {offer: "not-my-daughter", utm_content: q.get("utm_content") || "", utm_campaign: q.get("utm_campaign") || ""},
+        returnUrl: location.origin + "/thank-you/",
+        onComplete: function(c){
+          if (!c || c.result !== "payment") return;
+          try { localStorage.setItem(KEY, String(Date.now())); } catch(e){}
+          location.href = "/thank-you/?status=succeeded";
+        }
+      });
+      co.create("checkout", {
+        onReady: function(){ box.classList.add("on"); if (fb) fb.hidden = true; if (alt && !C.applePayOnPage) alt.hidden = false; if (window.posthog && posthog.capture) posthog.capture("CheckoutLoaded", params()); },
+        onError: function(e){ box.classList.remove("on"); if (fb) fb.hidden = false; if (alt) alt.hidden = true; if (window.posthog && posthog.capture) posthog.capture("CheckoutError", {message: e && e.message, code: e && e.code}); }
+      }).mount(box);
+      /* A tap inside the embedded checkout moves focus into its frame: count that as starting checkout. */
+      window.addEventListener("blur", function(){ setTimeout(function(){ var a = document.activeElement; if (a && a.tagName === "IFRAME" && box.contains(a)) startCheckout("embedded"); }, 0); });
+    } catch(e){}
+  })();
   function once(el, name, cb){ if (!el || !("IntersectionObserver" in window)) return; var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ cb(); io.disconnect(); } }); }, {threshold:0.3}); io.observe(el); }
   once(document.getElementById("numbers"), "v", function(){ track("ViewContent", params()); });
   once(document.getElementById("offer"), "o", function(){ if (window.posthog && posthog.capture) posthog.capture("ReachedOffer", params()); });
@@ -270,8 +310,15 @@ section{padding:56px 0}
 .stack li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:17px}
 .stack li.total{border:0;font-weight:700}.stack s{color:var(--grey)}
 .price{font-size:64px;font-weight:700;line-height:1;margin:8px 0 18px}.price small{font-size:18px;color:var(--grey);font-weight:500;text-transform:uppercase;letter-spacing:1px}
+.offer .price small{display:block;margin-top:8px;font-size:16px}
 #checkout .btn{display:block;width:100%}
 .offer .trust{color:var(--grey)}
+.guarantee{border:2px solid var(--ink);padding:14px 16px;margin:0 0 18px;font-size:16px;line-height:1.5;text-align:left}
+#whop-checkout{display:none;text-align:left}#whop-checkout.on{display:block;min-height:420px}
+.alt-pay{font-size:15px;margin:12px 0 0}.alt-pay a{color:var(--ink)}
+.assure{list-style:none;padding:0;margin:18px 0 0;text-align:left;font-size:15px;color:#444}
+.assure li{padding:8px 0 8px 26px;border-top:1px solid var(--line);position:relative}
+.assure li:before{content:"✓";position:absolute;left:4px;color:var(--red);font-weight:700}
 details{border-top:1px solid var(--line);padding:14px 0}details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-size:20px;text-transform:uppercase;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -295,11 +342,11 @@ details p{margin:10px 0 0;font-size:17px}
 PURCHASE_JS = """<script>
 (function(){
   var C = window.NMD || {}, q = new URLSearchParams(location.search);
-  var confirmed = q.get("payment") === "success" || q.has("receipt_id"), started = 0, done = false;
+  var confirmed = q.get("status") === "succeeded" || q.get("payment") === "success" || q.has("receipt_id"), started = 0, done = false;
   try { started = Number(localStorage.getItem("nmd:checkout-started")) || 0; done = sessionStorage.getItem("nmd:purchase") === "1"; } catch(e){}
   var recent = started && (Date.now() - started) < 2*60*60*1000;
   if (done || !(confirmed || recent)) return;
-  var p = {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||67, currency:"USD", num_items:1};
+  var p = {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||37, currency:"USD", num_items:1};
   if (typeof fbq === "function") fbq("track", "Purchase", p);
   if (window.posthog && posthog.capture) posthog.capture("Purchase", p);
   try { sessionStorage.setItem("nmd:purchase","1"); localStorage.removeItem("nmd:checkout-started"); } catch(e){}
@@ -328,7 +375,7 @@ def legal(title, intro, sections):
 
 TERMS = legal("Terms & Conditions", "The ground rules for using Protect Your Daughter Online and placing an order.", [
     ("Using Protect Your Daughter Online", [f"These Terms govern your use of the Protect Your Daughter Online website and digital guides (the \"Services\"). By using the Services or placing an order, you agree to these Terms. You can reach us at {M}. The Services are intended for adults."]),
-    ("Orders and payment", ["Prices are shown in <strong>USD</strong>. Payments are processed through <strong>Whop</strong>. Taxes are shown at checkout where required by law."]),
+    ("Orders and payment", ["Prices are shown in <strong>USD</strong>. Payments are processed through <strong>Whop</strong>. Prices include any sales tax or VAT."]),
     ("Refunds", [f"Our <a href=\"/refunds/\">Refund Policy</a> applies. You can request a full refund within 30 days of purchase by emailing {M}."]),
     ("Not professional advice", ["The Services are an educational parenting guide. They are not therapy, counselling, medical, legal or law-enforcement advice. If a child is in danger or being exploited, contact the police and the relevant child-protection organization immediately."]),
     ("Intellectual property", ["The guides are licensed to you for personal, non-commercial use. Please don't resell, share or republish them."]),
@@ -364,7 +411,7 @@ write("site.js", SITE_JS)
 write("config.js", cfg)
 TITLE = "Protect Your Daughter Online: The Father's Playbook"
 DESC = "A 15-minute-a-week system that makes you the person she tells first, before a stranger online gets the chance."
-write("index.html", page(TITLE, DESC, INDEX, scripts=f'<script src="/site.js?v={VERSION}"></script>'))
+write("index.html", page(TITLE, DESC, INDEX, scripts=f'<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>\n<script src="/site.js?v={VERSION}"></script>'))
 write("thank-you/index.html", page("Purchase confirmed | Protect Your Daughter Online", "Your purchase is confirmed.", THANKS, extra_head='<meta name="robots" content="noindex">', scripts=PURCHASE_JS))
 write("terms/index.html", page("Terms | Protect Your Daughter Online", "Terms & Conditions", TERMS))
 write("privacy/index.html", page("Privacy | Protect Your Daughter Online", "Privacy Notice", PRIVACY))

@@ -61,8 +61,15 @@ section{padding:56px 0}
 .stack li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:17px}
 .stack li.total{border:0;font-weight:700}.stack s{color:var(--grey)}
 .price{font-size:64px;font-weight:700;line-height:1;margin:8px 0 18px}.price small{font-size:18px;color:var(--grey);font-weight:500;text-transform:uppercase;letter-spacing:1px}
+.offer .price small{display:block;margin-top:8px;font-size:16px}
 #checkout .btn{display:block;width:100%}
 .offer .trust{color:var(--grey)}
+.guarantee{border:2px solid var(--ink);padding:14px 16px;margin:0 0 18px;font-size:16px;line-height:1.5;text-align:left}
+#whop-checkout{display:none;text-align:left}#whop-checkout.on{display:block;min-height:420px}
+.alt-pay{font-size:15px;margin:12px 0 0}.alt-pay a{color:var(--ink)}
+.assure{list-style:none;padding:0;margin:18px 0 0;text-align:left;font-size:15px;color:#444}
+.assure li{padding:8px 0 8px 26px;border-top:1px solid var(--line);position:relative}
+.assure li:before{content:"✓";position:absolute;left:4px;color:var(--red);font-weight:700}
 details{border-top:1px solid var(--line);padding:14px 0}details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-size:20px;text-transform:uppercase;list-style:none}
 summary::-webkit-details-marker{display:none}
