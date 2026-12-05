@@ -161,7 +161,6 @@ INDEX = f"""
       <li><b>Secure checkout by Whop.</b> Your card details go to Whop, never to us.</li>
       <li><b>Card, Apple Pay, Google Pay or PayPal</b>, where your device supports them.</li>
       <li><b>Instant download.</b> 3 PDFs, one payment, no subscription.</li>
-      <li><b>Questions before you buy?</b> Email {EMAIL}.</li>
     </ul>
   </div>
 </div></section>
