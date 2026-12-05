@@ -31,6 +31,6 @@ window.NMD = {
   xEvents: {
     PageView: "",
     InitiateCheckout: "",
-    Purchase: ""
+    Purchase: "tw-rm46c-rm47e"
   }
 };
