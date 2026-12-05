@@ -83,21 +83,33 @@ def note(src, text):
 
 MICRO = '<p class="micro">$27 once · no subscription · launching in about 7 days, no payment today</p>'
 
+PRICE = 27
+LATER_PRICE = 37  # founding price rises to this after launch week; set to None to hide the line
+
+URGENCY = (f'Founding price for the early-access list: <b>${PRICE}</b>. After launch week it goes to ${LATER_PRICE}.'
+           if LATER_PRICE else f'<b>${PRICE}</b> once.')
+
 INDEX = f"""
-<a class="topbar" href="#guarantee">Early access · $27 once · <u>full refund within 30 days</u></a>
+<a class="topbar" href="#guarantee">Founding price $27 · <u>Pursued-Again Guarantee</u> · launching in about 7 days</a>
 
 <header class="hero" id="top"><div class="wrap">
   <div class="kicker c">For wives who miss being pursued</div>
   <p class="pre c">You miss the texts at lunch. The Friday he planned. The way he used to reach for you first.</p>
-  <h1 class="c" id="hero-h1">Be his favorite person <em>again</em></h1>
+  <h1 class="c" id="hero-h1">Be his favorite person again <em>in 21 days</em></h1>
+  <p class="sub-h c" id="hero-lead">In about 10 minutes a day, with no hard talks, no “surrender”, and nothing he has to read.</p>
+  <div class="ve">
+    <div><b>The outcome</b><span>He pursues, plans and reaches for you</span></div>
+    <div><b>The odds</b><span>Every step built on 7 published studies</span></div>
+    <div><b>The time</b><span>21 days, one small move a day</span></div>
+    <div><b>The effort</b><span>About 10 minutes, and you do less</span></div>
+  </div>
   <div class="hero-grid">
     <img class="hero-img" src="{BASE}/img/mockup-v2.webp" srcset="{BASE}/img/mockup-v2-660.webp 660w, {BASE}/img/mockup-v2.webp 1320w" sizes="(max-width:900px) 100vw, 560px" width="660" height="480" alt="The Magnetic Wife Blueprint, the Receiving Journal, and a phone showing Day 15 of the plan">
     <div class="hero-copy">
-      <p class="lead" id="hero-lead">A simple 21-day plan of small daily moves, built on relationship research from Harvard, UC Berkeley, Northwestern and the Gottman Institute. <b>About 10 minutes a day.</b></p>
-      <p class="trio">No hard talks · No “surrender” · Nothing he has to read</p>
-      <p class="price-line"><b>$27</b> once · Instant access on launch day · Lifetime access</p>
+      <p class="lead">The Magnetic Wife is a 21-day plan of small daily moves. They take the managing off your plate and make room for him to step up, so you get to feel cherished again.</p>
+      <p class="price-line"><b>$27</b> founding price · 7 pieces · lifetime access</p>
       {cta()}
-      <p class="micro">✓ Full refund within 30 days · no payment today</p>
+      <p class="micro">✓ Pursued-Again Guarantee: feel it in 21 days, or every cent back · no payment today</p>
     </div>
   </div>
 </div></header>
@@ -108,7 +120,7 @@ INDEX = f"""
 </div></div>
 
 <section class="blush"><div class="wrap">
-  <div class="kicker">What you want</div>
+  <div class="kicker">The dream</div>
   <h2>It isn't the big gestures. It's the <em>small moments.</em></h2>
   <div class="cards">
     <div class="sc"><span>01</span>A text at lunch. Just because.</div>
@@ -120,7 +132,7 @@ INDEX = f"""
 </div></section>
 
 <section class="dark"><div class="wrap">
-  <div class="kicker">Why the spark goes quiet</div>
+  <div class="kicker">Why it went quiet</div>
   <h2>You haven't lost him. You got <em>promoted to manager.</em></h2>
   <p class="big">Somewhere between the kids' schedules and the shared calendar, you started running the marriage. You plan the dates, send the reminders and keep track of everything. It comes from love. But nobody feels romantic toward their project manager, and the research says so.</p>
   <div class="facts">
@@ -132,7 +144,7 @@ INDEX = f"""
 
 <section><div class="wrap">
   <div class="kicker">What most wives try</div>
-  <h2>The usual fixes feel good for a week. <em>Then you're planning again.</em></h2>
+  <h2>The usual fixes all <em>add to your load.</em></h2>
   <div class="xs">
     <div class="x"><b>More date nights.</b> Lovely evenings, but you're still the one booking the sitter.</div>
     <div class="x"><b>Having “the talk”.</b> It starts as a wish and lands as a list of complaints.</div>
@@ -140,29 +152,41 @@ INDEX = f"""
     <div class="x"><b>The “surrender” books.</b> Some of it rings true, but the tone feels decades old.</div>
     <div class="x"><b>Trying harder.</b> More planning, more doing. More managing.</div>
   </div>
-  <p class="turn">Every one of these adds to your load. <em>This works the other way round.</em></p>
+  <p class="turn">This works the other way round: <em>less managing, more receiving.</em></p>
 </div></section>
 
-<section class="blush" id="how"><div class="wrap">
-  <div class="kicker">Why they stop working</div>
-  <h2>Advice says “appreciate him more”. <em>It doesn't tell you what to say.</em></h2>
+<section class="blush" id="obstacles"><div class="wrap">
+  <div class="kicker">Every objection, answered</div>
+  <h2>Every reason it hasn't happened yet, <em>solved</em></h2>
+  <div class="obs">
+    <div class="ob"><p class="o">“I don't have time for another project.”</p><p class="s"><b>Solved:</b> each move takes about 10 minutes, and most take something off your plate. Hard week? Every day has a 2-minute version.</p></div>
+    <div class="ob"><p class="o">“He won't change, and he won't read a book.”</p><p class="s"><b>Solved:</b> he doesn't have to. Every move is yours. Feeling appreciated makes people more appreciative and committed in return <span class="cite">(Gordon et al., UC Berkeley, 2012)</span>.</p></div>
+    <div class="ob"><p class="o">“I've already tried date nights and talks.”</p><p class="s"><b>Solved:</b> those add to your load. This plan removes load first, because carrying most of it is linked to lower desire <span class="cite">(Harris et al., 2022)</span>.</p></div>
+    <div class="ob"><p class="o">“It sounds like submission.”</p><p class="s"><b>Solved:</b> it's the opposite. You ask for more, out loud, and keep your voice, your opinions and your career. No obeying, and no tricks.</p></div>
+    <div class="ob"><p class="o">“I'll start strong and forget by day 4.”</p><p class="s"><b>Solved:</b> a short nudge email lands every morning for 21 days with that day's move, and the tracker shows your streak.</p></div>
+    <div class="ob"><p class="o">“What if he doesn't notice?”</p><p class="s"><b>Solved:</b> the If-He-Doesn't-Notice Plan covers week two, and the Pursued-Again Guarantee covers you either way.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="kicker">The method</div>
+  <h2>Advice says “appreciate him more”. <em>We tell you what to say.</em></h2>
   <div class="ba">
     <div class="ba-x"><div class="t">What you usually hear</div><p>“Show him more appreciation.”</p></div>
     <div class="ba-y"><div class="t">What the plan gives you</div><p>“I noticed you took the kids out this morning without me asking. Thank you. That felt really good.”</p><i>Then stop. No “but”.</i></div>
   </div>
-  <p class="mid">The Magnetic Wife gives you the exact move for each day, in three steps we call <b>the Receive Shift</b>. Each step is built on a published finding:</p>
+  <p class="mid">The exact move for each day comes in three steps we call <b>the Receive Shift</b>. Each step is built on a published finding:</p>
   <ol class="steps">
     <li><div class="sn">Week 1</div><h3>Hand <em>back</em></h3><p>Give back one thing he can own, like the Saturday plan, the car or the grill, and don't correct how he does it.</p><div class="sr"><b>Why:</b> carrying most of the household load is linked to lower desire for a partner <span>(Harris et al., 2022)</span>.</div></li>
-    <li><div class="sn">Week 2</div><h3>Light <em>up</em></h3><p>Notice out loud what he gets right, and respond with real enthusiasm when he shares something good.</p><div class="sr"><b>Why:</b> feeling appreciated makes partners more appreciative and committed in return <span>(Gordon et al., UC Berkeley, 2012)</span>, and enthusiastic responses to good news go with higher daily marital satisfaction <span>(Gable et al., UCLA, 2004)</span>.</div></li>
+    <li><div class="sn">Week 2</div><h3>Light <em>up</em></h3><p>Notice out loud what he gets right, and respond with real enthusiasm when he shares something good.</p><div class="sr"><b>Why:</b> appreciation travels both ways <span>(Gordon et al., UC Berkeley, 2012)</span>, and enthusiastic responses to good news go with higher daily marital satisfaction <span>(Gable et al., UCLA, 2004)</span>.</div></li>
     <li><div class="sn">Week 3</div><h3>Ask and <em>receive</em></h3><p>Say “I'd love…” instead of “Can you remember to…”, invite him to plan something new, then let him deliver.</p><div class="sr"><b>Why:</b> doing something new together raised couples' relationship quality, even in a 7-minute lab task <span>(Aron et al., Stony Brook, 2000)</span>.</div></li>
   </ol>
 </div></section>
 
 <section class="dark"><div class="wrap">
-  <div class="kicker">Look inside</div>
+  <div class="kicker">Free sample: try it tonight</div>
   <h2>Ever asked where he wants to go for dinner and heard <em>“I don't mind, wherever you want”?</em></h2>
-  <p class="big">So you pick. Again. And date night becomes one more thing you organized.</p>
-  <p class="big"><b>There's another way. Here's how Day 15 starts.</b></p>
+  <p class="big">So you pick. Again. And date night becomes one more thing you organized. Here's how Day 15 starts. Use it this week, free.</p>
   <div class="sample">
     <div class="kicker">Sample move · Day 15</div>
     <h3>“Surprise <em>me.</em>”</h3>
@@ -172,38 +196,49 @@ INDEX = f"""
     <div class="st lock"><div class="t">2. If he hands it back</div><p class="q">The exact line that keeps it his, without a standoff.</p><span class="tag">In the guide</span></div>
     <div class="st lock"><div class="t">3. When Friday comes</div><p class="q">How to receive it, even if the place isn't what you'd have picked.</p><span class="tag">In the guide</span></div>
   </div>
-  <p class="covers">The other 20 days cover handing back the plans, the weekend he runs, the compliment you used to deflect, what to say when he gets it “wrong”, asking for affection without hinting, and the evening you stop being the one who remembers.</p>
+  <p class="covers">That's 1 day of 21. The others cover handing back the plans, the weekend he runs, the compliment you used to deflect, what to say when he gets it “wrong”, asking for affection without hinting, and the evening you stop being the one who remembers.</p>
   {cta("Show me the other 20 days")}
 </div></section>
 
 <section id="inside"><div class="wrap">
-  <div class="kicker">What you get</div>
-  <h2>Everything you need to be <em>pursued again</em></h2>
-  <div class="items">
-    <div class="item"><span>I</span><h3>The Magnetic Wife <em>Blueprint</em></h3><p>Why the spark goes quiet, how Manager Mode creeps in, and the Receive Shift step by step, including what to do if nothing seems to change by week two.</p></div>
-    <div class="item"><span>II</span><h3>The 21-Day <em>Receive Shift Kit</em></h3><p>One small move for each day, each under 10 minutes, with the exact words for handing back, appreciating, asking and receiving.</p></div>
-    <div class="item"><span>III</span><h3>The Receiving <em>Journal</em></h3><p>Two minutes each night: what he did, what you let yourself receive, and what you'd love next. It's how you notice the change while it's happening.</p></div>
+  <div class="kicker">The offer</div>
+  <h2>Here's <em>everything</em> you get</h2>
+  <div class="stack">
+    <div class="sk"><div class="sk-h"><span class="sk-n">01</span><h3>The Magnetic Wife <em>Blueprint</em></h3><span class="sk-t">Core guide</span></div><p>Why the spark goes quiet, how Manager Mode creeps in, and the Receive Shift step by step.</p><p class="sv"><b>Solves:</b> not knowing what went wrong or where to start.</p></div>
+    <div class="sk"><div class="sk-h"><span class="sk-n">02</span><h3>The 21-Day <em>Receive Shift Kit</em></h3><span class="sk-t">Core printables</span></div><p>One small move for each day, each under 10 minutes, with the exact words for handing back, appreciating, asking and receiving.</p><p class="sv"><b>Solves:</b> “I know what to do, but not what to say.”</p></div>
+    <div class="sk"><div class="sk-h"><span class="sk-n">03</span><h3>The Receiving <em>Journal</em></h3><span class="sk-t">Core printable</span></div><p>Two minutes each night: what he did, what you let yourself receive, and what you'd love next, plus a 21-day streak tracker.</p><p class="sv"><b>Solves:</b> missing the change while it's happening.</p></div>
+    <div class="sk bonus"><div class="sk-h"><span class="sk-n">Bonus 1</span><h3>The 2-Minute <em>Hard-Week Versions</em></h3><span class="sk-t">Printable</span></div><p>A two-minute version of every daily move, for nights when you have nothing left.</p><p class="sv"><b>Solves:</b> “I don't have the energy this week.”</p></div>
+    <div class="sk bonus"><div class="sk-h"><span class="sk-n">Bonus 2</span><h3>The Say-It-Instead <em>Cards</em></h3><span class="sk-t">Printable</span></div><p>30 everyday swaps, like “Did you remember to…?” becoming “I'd love it if…”. Keep them on the fridge or in your phone.</p><p class="sv"><b>Solves:</b> finding the right words in the moment.</p></div>
+    <div class="sk bonus"><div class="sk-h"><span class="sk-n">Bonus 3</span><h3>The If-He-Doesn't-Notice <em>Plan</em></h3><span class="sk-t">Guide</span></div><p>What to adjust in week two if nothing seems to be changing, and the signs of progress most wives miss.</p><p class="sv"><b>Solves:</b> the fear that it won't work for you.</p></div>
+    <div class="sk bonus"><div class="sk-h"><span class="sk-n">Bonus 4</span><h3>21 Daily <em>Nudge Emails</em></h3><span class="sk-t">Email</span></div><p>One short email each morning with that day's move, so you never have to remember where you are.</p><p class="sv"><b>Solves:</b> starting strong and forgetting by day 4.</p></div>
   </div>
-  <p class="anchor">All three for <b>$27 once</b>, less than one dinner out.</p>
+  <div class="total">
+    <div class="tl"><span>Everything above</span><b>7 pieces</b></div>
+    <div class="tl"><span>One couples counseling session</span><b>often $100–250</b></div>
+    <div class="tl"><span>One dinner out for two</span><b>more than $27</b></div>
+    <div class="tl me"><span>Your founding price</span><b>$27 once</b></div>
+  </div>
+  <p class="urg">{URGENCY}</p>
+  {cta("Yes, I want all 7 pieces")}
 </div></section>
 
 <section class="beige" id="guarantee"><div class="wrap c">
-  <div class="seal">30-day<br><b>refund</b></div>
-  <h2>Try it for 30 days, <em>or every cent back</em></h2>
-  <p class="gp">Do the 21 days. If you don't feel more pursued, email us within 30 days of buying and we'll refund you in full. No forms, and no questions.</p>
+  <div class="seal">The<br><b>Pursued-Again</b><br>Guarantee</div>
+  <h2>Feel it in 21 days, <em>or every cent back</em></h2>
+  <p class="gp">Do the 21 days. If you don't feel more pursued, email us within 30 days of buying and we'll refund every cent. No forms, no questions, and you keep everything. The risk is all ours.</p>
   {cta()}
 </div></section>
 
 <section class="dark" id="research"><div class="wrap">
   <div class="kicker">The research</div>
-  <h2>Built on what researchers <em>actually found</em></h2>
+  <h2>Why the odds are <em>on your side</em></h2>
   <p class="big">Every step of the plan maps to a published study. Here's the evidence, and what we did with it.</p>
   <div class="res">
     <div class="r"><div class="u">The Gottman Institute</div><p class="f">Newlyweds followed for six years: couples who stayed married turned toward each other's small bids <b>86%</b> of the time, versus <b>33%</b> for couples who divorced.</p><p class="w">→ The plan is built on small daily moments, not grand gestures.</p></div>
-    <div class="r"><div class="u">Harvard</div><p class="f">Women in 35 couples did more of the cognitive work of running a home, especially anticipating needs and monitoring progress <span class="cite">(Daminger, 2019)</span>.</p><p class="w">→ We name it Manager Mode, so you can hand it back.</p></div>
+    <div class="r"><div class="u">Harvard</div><p class="f">Women in 26 of 32 different-sex couples did more of the cognitive work of running a home, especially anticipating needs and monitoring progress <span class="cite">(Daminger, 2019)</span>.</p><p class="w">→ We call it Manager Mode, so you can hand it back.</p></div>
     <div class="r"><div class="u">Archives of Sexual Behavior</div><p class="f">Across 1,073 mothers, a larger share of household labor was linked to lower desire for their partner, partly through seeing him as a dependent <span class="cite">(Harris et al., 2022)</span>.</p><p class="w">→ Week 1, Hand back, starts by lightening your load.</p></div>
     <div class="r"><div class="u">UC Berkeley</div><p class="f">People who felt appreciated grew more appreciative, and appreciative partners were more committed and more likely to stay together <span class="cite">(Gordon et al., 2012)</span>.</p><p class="w">→ Week 2, Light up, starts the appreciation loop.</p></div>
-    <div class="r"><div class="u">UCLA</div><p class="f">When partners respond to good news enthusiastically, couples report more intimacy and higher daily marital satisfaction <span class="cite">(Gable et al., 2004)</span>.</p><p class="w">→ Week 2 gives you the exact words for it.</p></div>
+    <div class="r"><div class="u">UCLA</div><p class="f">When partners respond to good news enthusiastically, couples report more intimacy and higher daily marital satisfaction <span class="cite">(Gable et al., 2004)</span>.</p><p class="w">→ Week 2 gives you the exact words.</p></div>
     <div class="r"><div class="u">Stony Brook</div><p class="f">Couples who did a new, mildly exciting task together for 7 minutes rated their relationship higher afterwards than couples given a mundane task <span class="cite">(Aron et al., 2000)</span>.</p><p class="w">→ Week 3 invites him to plan something new.</p></div>
     <div class="r"><div class="u">Northwestern</div><p class="f">Three 7-minute writing exercises, 21 minutes in total over a year, stopped the usual decline in marital satisfaction among 120 couples <span class="cite">(Finkel et al., 2013)</span>.</p><p class="w">→ Small, structured steps work. That's why each move takes about 10 minutes.</p></div>
   </div>
@@ -211,7 +246,7 @@ INDEX = f"""
 
 <section class="blush"><div class="wrap">
   <div class="kicker">Compare</div>
-  <h2>You could spend months on this. <em>Or 10 minutes a day for 21 days.</em></h2>
+  <h2>More value, less time, <em>a fraction of the cost</em></h2>
   <div class="tbl-wrap"><table class="cmp">
     <thead><tr><th></th><th>Marriage books</th><th>Couples counseling</th><th>Free advice online</th><th class="me">The Magnetic Wife</th></tr></thead>
     <tbody>
@@ -219,11 +254,13 @@ INDEX = f"""
       <tr><td>One small move a day, with an end date</td><td></td><td></td><td></td><td class="me">✓</td></tr>
       <tr><td>Works without him signing up</td><td>✓</td><td></td><td>✓</td><td class="me">✓</td></tr>
       <tr><td>About 10 minutes a day</td><td></td><td></td><td>Some</td><td class="me">✓</td></tr>
+      <tr><td>Daily reminders so you don't drop off</td><td></td><td>Some</td><td></td><td class="me">✓</td></tr>
       <tr><td>Each step tied to a published study</td><td>Some</td><td>✓</td><td></td><td class="me">✓</td></tr>
+      <tr><td>Money back if it doesn't work</td><td></td><td></td><td></td><td class="me">✓</td></tr>
       <tr><td>Price</td><td>$15–25</td><td>Often $100–250 a session</td><td>Free, but scattered</td><td class="me"><b>$27 once</b></td></tr>
     </tbody>
   </table></div>
-  {cta("Get the plan for $27")}
+  {cta("Get all 7 pieces for $27")}
 </div></section>
 
 <section><div class="wrap">
@@ -233,24 +270,29 @@ INDEX = f"""
   <details><summary>Isn't this just “surrender to your husband”?</summary><p>No. You keep your voice, your opinions and your career. You stop managing the parts of the marriage he can own, and you ask for more of what you'd love.</p></details>
   <details><summary>Is this based on research or opinion?</summary><p>Each step maps to published research, named on this page, from the Gottman Institute, Harvard, UC Berkeley, UCLA, Stony Brook and Northwestern. Those studies didn't test this product. We built the daily moves on what they found.</p></details>
   <details><summary>Does he need to do anything, or read anything?</summary><p>No. The plan is for you. You're welcome to share it with him, and nothing in it is a secret.</p></details>
-  <details><summary>How much time does it take?</summary><p>About 10 minutes a day for 21 days, plus two minutes with the journal at night. Most moves take something off your plate.</p></details>
-  <details><summary>What if he doesn't notice?</summary><p>Some husbands respond within days, others take a couple of weeks. The Blueprint covers what to do if nothing seems to change by week two, and the 30-day refund covers you either way.</p></details>
+  <details><summary>How much time does it take?</summary><p>About 10 minutes a day for 21 days, plus two minutes with the journal at night. On hard days, the 2-minute versions keep you going.</p></details>
+  <details><summary>How does the guarantee work?</summary><p>Do the 21 days. If you don't feel more pursued, email us within 30 days of buying and we'll refund every cent, and you keep everything.</p></details>
+  <details><summary>Will the price really go up?</summary><p>Yes. The $27 founding price is for the early-access list. After launch week, it goes to $37.</p></details>
   <details><summary>Who is it not for?</summary><p>If you're in crisis or thinking about separating, a couples counselor is the better first step. If you feel unsafe or controlled, please contact the National Domestic Violence Hotline: 1-800-799-7233 or thehotline.org.</p></details>
-  <details><summary>Why can't I buy it today?</summary><p>It's being finished and launches in about 7 days. Leave your email and we'll send it to you on launch day at $27.</p></details>
+  <details><summary>Why can't I buy it today?</summary><p>It's being finished and launches in about 7 days. Leave your email and we'll send it to you on launch day at the $27 founding price.</p></details>
 </div></section>
 
 <section class="dark final" id="offer"><div class="wrap c">
-  <div class="kicker">Early access</div>
+  <div class="kicker">Founding price · early access</div>
   <h2>Friday can go <em>differently</em></h2>
   <ul class="recap">
     <li>The Magnetic Wife Blueprint</li>
     <li>The 21-Day Receive Shift Kit</li>
     <li>The Receiving Journal</li>
+    <li>Bonus: the 2-Minute Hard-Week Versions</li>
+    <li>Bonus: the Say-It-Instead Cards</li>
+    <li>Bonus: the If-He-Doesn't-Notice Plan</li>
+    <li>Bonus: 21 Daily Nudge Emails</li>
   </ul>
   <div class="price" id="price">$27</div>
-  <p class="once">One payment · no subscription · full refund within 30 days</p>
+  <p class="once">One payment · no subscription · Pursued-Again Guarantee</p>
   {cta()}
-  <p class="micro">Launching in about 7 days. Leave your email and we'll send it on launch day.</p>
+  <p class="micro">{URGENCY} Launching in about 7 days, so leave your email and we'll send it on launch day.</p>
 </div></section>
 
 <div class="sticky" id="sticky"><span>The Magnetic <i>Wife</i> · <b>$27</b></span><button class="btn sm" type="button" data-ea>Early access</button></div>
@@ -259,9 +301,9 @@ INDEX = f"""
   <div class="sheet">
     <button class="xbtn" type="button" data-close aria-label="Close">×</button>
     <div id="ea-form-wrap">
-      <div class="kicker">Early access</div>
+      <div class="kicker">Lock in the founding price</div>
       <h3 id="ea-t">{NAME} launches in about <em>7 days</em></h3>
-      <p>Leave your email and we'll send it to you on launch day, at $27. There's no payment now, and you can unsubscribe at any time.</p>
+      <p>Leave your email and we'll send it to you on launch day at the $27 founding price, with all 7 pieces. There's no payment now, and you can unsubscribe at any time.</p>
       <form id="ea-form" novalidate>
         <label for="ea-email">Email address</label>
         <input id="ea-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
@@ -275,12 +317,12 @@ INDEX = f"""
           <option>He tells me what he loves about me</option>
         </select>
         <p class="err" id="ea-err" hidden>Please enter a valid email address.</p>
-        <button class="btn" type="submit">Save my spot</button>
+        <button class="btn" type="submit">Lock in $27</button>
       </form>
     </div>
     <div id="ea-done" hidden>
       <div class="kicker">You're on the list</div>
-      <h3>Thank you. <em>Watch your inbox.</em></h3>
+      <h3>Your $27 founding price <em>is saved.</em></h3>
       <p>We'll email you the day {NAME} launches. Here's a free first move for tonight: tell him one thing he did today that you appreciated, out loud, with no “but” after it. Then just notice what happens.</p>
       <button class="btn ghost" type="button" data-close>Close</button>
     </div>
@@ -288,10 +330,40 @@ INDEX = f"""
 </div>
 """
 
+EXTRA_CSS = """
+.sub-h{font-size:19px;max-width:640px;margin:-10px auto 22px;color:#4d3b33}
+.ve{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 26px}
+.ve div{background:#fff;padding:12px 12px}
+.ve b{display:block;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.ve span{font-family:var(--serif);font-size:16px;line-height:1.3;color:var(--ink)}
+.obs{display:grid;gap:12px}
+.ob{background:#fff;border:1px solid var(--line);padding:18px 20px}
+.ob .o{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.3;color:var(--ink);margin:0 0 8px}
+.ob .s{margin:0;font-size:15.5px}.ob .s b{color:var(--accent)}
+.ob .cite{color:var(--mute)}
+.stack{border:1px solid var(--line);background:#fff}
+.sk{padding:20px;border-bottom:1px solid var(--line)}
+.sk.bonus{background:#FBF4EA}
+.sk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.sk-n{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:var(--gold);min-width:64px}
+.sk.bonus .sk-n{color:var(--accent)}
+.sk h3{font-size:23px;flex:1;min-width:220px}
+.sk-t{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.sk p{margin:8px 0 0;font-size:15.5px}.sv{font-size:14.5px!important;color:var(--mute)}.sv b{color:var(--ink)}
+.total{background:var(--ink);color:#E9DCCB;padding:6px 20px}
+.tl{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #3d2f29;font-size:15px}
+.tl b{font-family:var(--serif);font-weight:400;font-size:19px;color:#FFF8ED;white-space:nowrap}
+.tl.me{border-bottom:0}.tl.me span{color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700;align-self:center}.tl.me b{font-size:30px;color:var(--coral)}
+.urg{text-align:center;margin:20px 0;font-size:15.5px}
+#inside>.wrap>.btn{max-width:440px;margin:0 auto}
+.seal{width:150px;height:150px}.seal b{font-size:19px}
+@media(min-width:700px){.ve{grid-template-columns:repeat(4,1fr)}.obs{grid-template-columns:1fr 1fr}}
+"""
+
 SITE_JS = """(function(){
   var V = {
-    a: ['Be his favorite person <em>again</em>', null],
-    b: ['Stop running the marriage. <em>Start being romanced.</em>', "A simple 21-day plan to step out of &ldquo;Manager Mode&rdquo;, so he plans, pursues and shows up. Built on relationship research from Harvard, UC Berkeley, Northwestern and the Gottman Institute. <b>About 10 minutes a day.</b>"]
+    a: ['Be his favorite person again <em>in 21 days</em>', null],
+    b: ['Stop running the marriage. <em>Start being romanced in 21 days.</em>', "Step out of &ldquo;Manager Mode&rdquo; in about 10 minutes a day, so he plans, pursues and shows up. No hard talks, no &ldquo;surrender&rdquo;, and nothing he has to read."]
   };
   var q = new URLSearchParams(location.search), ac = (q.get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0);
   try { var v = V[ac], h1 = document.getElementById("hero-h1");
@@ -303,6 +375,8 @@ SITE_JS = """(function(){
   once(document.getElementById("inside"), function(){ track("ViewContent", P); });
   once(document.getElementById("how"), ph("ReachedMechanism"));
   once(document.getElementById("research"), ph("ReachedResearch"));
+  once(document.getElementById("obstacles"), ph("ReachedObjections"));
+  once(document.getElementById("guarantee"), ph("ReachedGuarantee"));
   once(document.getElementById("price"), ph("ReachedFinalOffer"));
   var modal = document.getElementById("ea"), clicked = false, last = null;
   function open(btn){ last = btn; modal.hidden = false; document.body.classList.add("lock"); setTimeout(function(){ var i = document.getElementById("ea-email"); if (i) i.focus(); }, 30);
@@ -484,6 +558,7 @@ form .btn{margin-top:20px}
 }
 @media(max-width:380px){.hero h1{font-size:40px}.cards{grid-template-columns:1fr}.price{font-size:64px}}
 """
+CSS += EXTRA_CSS
 
 M = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 PRIVACY = f"""<main class="simple"><div class="wrap"><h1>Privacy notice</h1>

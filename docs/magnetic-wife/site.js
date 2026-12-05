@@ -1,7 +1,7 @@
 (function(){
   var V = {
-    a: ['Be his favorite person <em>again</em>', null],
-    b: ['Stop running the marriage. <em>Start being romanced.</em>', "A simple 21-day plan to step out of &ldquo;Manager Mode&rdquo;, so he plans, pursues and shows up. Built on relationship research from Harvard, UC Berkeley, Northwestern and the Gottman Institute. <b>About 10 minutes a day.</b>"]
+    a: ['Be his favorite person again <em>in 21 days</em>', null],
+    b: ['Stop running the marriage. <em>Start being romanced in 21 days.</em>', "Step out of &ldquo;Manager Mode&rdquo; in about 10 minutes a day, so he plans, pursues and shows up. No hard talks, no &ldquo;surrender&rdquo;, and nothing he has to read."]
   };
   var q = new URLSearchParams(location.search), ac = (q.get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0);
   try { var v = V[ac], h1 = document.getElementById("hero-h1");
@@ -13,6 +13,8 @@
   once(document.getElementById("inside"), function(){ track("ViewContent", P); });
   once(document.getElementById("how"), ph("ReachedMechanism"));
   once(document.getElementById("research"), ph("ReachedResearch"));
+  once(document.getElementById("obstacles"), ph("ReachedObjections"));
+  once(document.getElementById("guarantee"), ph("ReachedGuarantee"));
   once(document.getElementById("price"), ph("ReachedFinalOffer"));
   var modal = document.getElementById("ea"), clicked = false, last = null;
   function open(btn){ last = btn; modal.hidden = false; document.body.classList.add("lock"); setTimeout(function(){ var i = document.getElementById("ea-email"); if (i) i.focus(); }, 30);
