@@ -13,7 +13,7 @@ window.NMD = {
 
   /* Set to true once happyspousehappyhouse.love is verified for Apple Pay in Whop:
      hides the "Pay on Whop's page" link under the embedded checkout. */
-  applePayOnPage: false,
+  applePayOnPage: true,
 
   /* Price used for tracking events (USD). */
   value: 67,
