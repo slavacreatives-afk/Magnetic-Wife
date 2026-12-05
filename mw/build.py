@@ -56,7 +56,7 @@ def page(title, desc, body, scripts=""):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://happyspousehappyhouse.love{BASE}/img/hero.webp">
+<meta property="og:image" content="https://happyspousehappyhouse.love{BASE}/img/mockup-v2.webp">
 {FONTS}
 <link rel="stylesheet" href="{BASE}/styles.css?v={v}">
 <script src="{BASE}/config.js?v={v}"></script>
@@ -91,7 +91,7 @@ INDEX = f"""
   <p class="pre c">You miss the texts at lunch. The Friday he planned. The way he used to reach for you first.</p>
   <h1 class="c" id="hero-h1">Be his favorite person <em>again</em></h1>
   <div class="hero-grid">
-    <img class="hero-img" src="{BASE}/img/hero.webp" srcset="{BASE}/img/hero-660.webp 660w, {BASE}/img/hero.webp 1320w" sizes="(max-width:900px) 100vw, 560px" width="660" height="480" alt="The Magnetic Wife Blueprint, the Receiving Journal, and a phone showing Day 15 of the plan">
+    <img class="hero-img" src="{BASE}/img/mockup-v2.webp" srcset="{BASE}/img/mockup-v2-660.webp 660w, {BASE}/img/mockup-v2.webp 1320w" sizes="(max-width:900px) 100vw, 560px" width="660" height="480" alt="The Magnetic Wife Blueprint, the Receiving Journal, and a phone showing Day 15 of the plan">
     <div class="hero-copy">
       <p class="lead" id="hero-lead">A simple 21-day plan of small daily moves, built on relationship research from Harvard, UC Berkeley, Northwestern and the Gottman Institute. <b>About 10 minutes a day.</b></p>
       <p class="trio">No hard talks · No “surrender” · Nothing he has to read</p>
