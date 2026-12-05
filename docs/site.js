@@ -6,7 +6,8 @@
   try { var ac = (new URLSearchParams(location.search).get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0), v = V[ac], h1 = document.getElementById("hero-h1");
     if (v && h1){ h1.innerHTML = '<span class="lead-line">'+v[0]+'</span><br><span class="sub-line">'+v[1]+'</span>'; var l=document.getElementById("hero-lead"); if (l) l.innerHTML = v[2]; } } catch(e){}
   var C = window.NMD || {}, initiated = false, KEY = "nmd:checkout-started";
-  function track(n, p){ if (typeof fbq === "function") fbq("track", n, p || {}); if (window.posthog && posthog.capture) posthog.capture(n, p || {}); }
+  function track(n, p){ if (typeof fbq === "function") fbq("track", n, p || {}); if (window.posthog && posthog.capture) posthog.capture(n, p || {});
+    var x = C.xEvents || {}; if (x[n] && typeof twq === "function") twq("event", x[n], {value: (p || {}).value, currency: (p || {}).currency}); }
   function params(){ return {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||67, currency:"USD", num_items:1}; }
   function withUtm(url){ try { var q = new URLSearchParams(location.search), u = new URL(url);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){ var v=q.get(k); if (v) u.searchParams.set(k,v); });

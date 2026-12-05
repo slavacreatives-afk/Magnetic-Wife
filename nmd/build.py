@@ -37,6 +37,17 @@ src="https://www.facebook.com/tr?id={_PID}&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->""")
 
+_XID = (_re.search(r'xPixelId:\s*"([A-Za-z0-9]*)"', (ROOT / "config.js").read_text()) or [None, ""])[1]
+XPIXEL = ("" if not _XID else f"""<!-- X conversion tracking base code -->
+<script>
+!function(e,t,n,s,u,a){{e.twq||(s=e.twq=function(){{s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+}},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}}(window,document,'script');
+twq('config','{_XID}');
+(function(){{ var x = (window.NMD && window.NMD.xEvents) || {{}}; if (x.PageView) twq('event', x.PageView, {{}}); }})();
+</script>
+<!-- End X conversion tracking base code -->""")
+
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">'
 
 
@@ -51,6 +62,7 @@ def page(title, desc, body, extra_head="", scripts=""):
 <link rel="stylesheet" href="/styles.css?v={v}">
 <script src="/config.js?v={v}"></script>
 {PIXEL}
+{XPIXEL}
 {POSTHOG}
 {extra_head}
 </head><body>
@@ -191,7 +203,8 @@ SITE_JS = """(function(){
   try { var ac = (new URLSearchParams(location.search).get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0), v = V[ac], h1 = document.getElementById("hero-h1");
     if (v && h1){ h1.innerHTML = '<span class="lead-line">'+v[0]+'</span><br><span class="sub-line">'+v[1]+'</span>'; var l=document.getElementById("hero-lead"); if (l) l.innerHTML = v[2]; } } catch(e){}
   var C = window.NMD || {}, initiated = false, KEY = "nmd:checkout-started";
-  function track(n, p){ if (typeof fbq === "function") fbq("track", n, p || {}); if (window.posthog && posthog.capture) posthog.capture(n, p || {}); }
+  function track(n, p){ if (typeof fbq === "function") fbq("track", n, p || {}); if (window.posthog && posthog.capture) posthog.capture(n, p || {});
+    var x = C.xEvents || {}; if (x[n] && typeof twq === "function") twq("event", x[n], {value: (p || {}).value, currency: (p || {}).currency}); }
   function params(){ return {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||67, currency:"USD", num_items:1}; }
   function withUtm(url){ try { var q = new URLSearchParams(location.search), u = new URL(url);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){ var v=q.get(k); if (v) u.searchParams.set(k,v); });
@@ -348,6 +361,8 @@ PURCHASE_JS = """<script>
   var p = {content_name:"Protect Your Daughter Online", content_ids:"not-my-daughter", content_type:"product", value:C.value||67, currency:"USD", num_items:1};
   if (typeof fbq === "function") fbq("track", "Purchase", p);
   if (window.posthog && posthog.capture) posthog.capture("Purchase", p);
+  var x = C.xEvents || {}, rid = q.get("receipt_id") || q.get("payment") || "";
+  if (x.Purchase && typeof twq === "function") twq("event", x.Purchase, {value: p.value, currency: p.currency, conversion_id: rid && rid !== "success" ? rid : undefined});
   try { sessionStorage.setItem("nmd:purchase","1"); localStorage.removeItem("nmd:checkout-started"); } catch(e){}
 })();
 </script>"""

@@ -20,5 +20,17 @@ window.NMD = {
 
   /* Meta Pixel for this offer. Use a separate pixel from The Magnetic Wife
      so the two audiences don't mix. Leave empty to switch the pixel off. */
-  pixelId: "1771040215025448"
+  pixelId: "1771040215025448",
+
+  /* X (Twitter) pixel for this offer, from X Ads Manager > Events manager.
+     Leave empty to switch it off. */
+  xPixelId: "rm46c",
+
+  /* X event IDs (tw-rm46c-xxxxx) from Events manager, one per event.
+     An empty one isn't sent to X. */
+  xEvents: {
+    PageView: "",
+    InitiateCheckout: "",
+    Purchase: ""
+  }
 };
