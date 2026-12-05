@@ -30,7 +30,7 @@ window.NMD = {
      An empty one isn't sent to X. */
   xEvents: {
     PageView: "",
-    InitiateCheckout: "",
+    InitiateCheckout: "tw-rm46c-rm47m",
     Purchase: "tw-rm46c-rm47e"
   }
 };
