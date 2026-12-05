@@ -56,7 +56,7 @@ def page(title, desc, body, scripts=""):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://happyspousehappyhouse.love{BASE}/img/mockup-v2.webp">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/c79a4609-7928-443b-a8cc-d0af11cc3db3.webp">
 {FONTS}
 <link rel="stylesheet" href="{BASE}/styles.css?v={v}">
 <script src="{BASE}/config.js?v={v}"></script>
@@ -104,7 +104,7 @@ INDEX = f"""
     <div><b>The effort</b><span>About 10 minutes, and you do less</span></div>
   </div>
   <div class="hero-grid">
-    <img class="hero-img" src="{BASE}/img/mockup-v2.webp" srcset="{BASE}/img/mockup-v2-660.webp 660w, {BASE}/img/mockup-v2.webp 1320w" sizes="(max-width:900px) 100vw, 560px" width="660" height="480" alt="The Magnetic Wife Blueprint, the Receiving Journal, and a phone showing Day 15 of the plan">
+    <img class="hero-img photo" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/c79a4609-7928-443b-a8cc-d0af11cc3db3.webp" width="1168" height="880" fetchpriority="high" alt="The Magnetic Wife book, Day 15 card and phone on a breakfast table with coffee and a rose">
     <div class="hero-copy">
       <p class="lead">The Magnetic Wife is a 21-day plan of small daily moves. They take the managing off your plate and make room for him to step up, so you get to feel cherished again.</p>
       <p class="price-line"><b>$27</b> founding price · 7 pieces · lifetime access</p>
@@ -421,6 +421,7 @@ em{font-style:italic;color:var(--accent)}
 .hero h1{font-size:48px;line-height:1.02;margin:0 auto 26px;max-width:820px}
 .hero-grid{display:grid;gap:18px;align-items:center}
 .hero-img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+.hero-img.photo{box-shadow:0 24px 50px rgba(28,20,18,.18)}
 .lead{font-size:18.5px;margin:0 0 14px}
 .trio{font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:var(--mute);margin:0 0 14px}
 .price-line{margin:0 0 14px;font-size:15px;color:var(--mute)}.price-line b{font-family:var(--serif);font-size:30px;color:var(--ink);font-weight:500;margin-right:4px}
