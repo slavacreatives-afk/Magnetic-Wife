@@ -76,7 +76,7 @@ def page(title, desc, body, scripts="", extra_head=""):
 CTA = '<button class="btn" type="button" data-ea>Get early access at $27 →</button>'
 
 INDEX = f"""
-<header class="hero" id="top"><div class="wrap">
+<header class="hero" id="top"><div class="wrap hero-grid"><div class="hero-copy">
   <div class="kicker">For parents of kids aged 5–10</div>
   <h1 id="hero-h1"><span class="l1">Mornings without repeating yourself.</span> <span class="l2">In 21 days.</span></h1>
   <p class="lead" id="hero-lead">{NAME} hands the morning routine over to your kid, step by step, until they run it on their own.</p>
@@ -87,6 +87,17 @@ INDEX = f"""
   </ul>
   {CTA}
   <div class="trust">$27 one time · Printable PDF · Launches in about 7 days · No payment today</div>
+</div>
+<aside class="tracker" aria-label="Example 21-day tracker">
+  <div class="t-head"><span>My Morning Handover</span><small>21-day tracker</small></div>
+  <div class="t-phase"><b>I do</b><i>Day 1</i></div>
+  <div class="t-row"><span class="d done">1</span></div>
+  <div class="t-phase"><b>We do</b><i>Days 2–5</i></div>
+  <div class="t-row"><span class="d done">2</span><span class="d done">3</span><span class="d done">4</span><span class="d done">5</span></div>
+  <div class="t-phase"><b>You do</b><i>Days 6–21</i></div>
+  <div class="t-row wrapr"><span class="d done">6</span><span class="d done">7</span><span class="d now">8</span><span class="d">9</span><span class="d">10</span><span class="d">11</span><span class="d">12</span><span class="d">13</span><span class="d">14</span><span class="d">15</span><span class="d">16</span><span class="d">17</span><span class="d">18</span><span class="d">19</span><span class="d">20</span><span class="d grad">21</span></div>
+  <div class="t-done"><div class="ph">Picture of Done</div><ul><li>Dressed</li><li>Teeth brushed</li><li>Shoes on</li><li>Backpack by the door</li></ul></div>
+</aside>
 </div></header>
 
 <section class="familiar"><div class="wrap">
@@ -358,6 +369,37 @@ details p{margin:8px 0 0;font-size:15.5px}
 .btn.sm{width:auto;font-size:15px;padding:11px 16px;background:#fff;color:var(--ink)}
 .foot{padding-bottom:90px}
 @media(min-width:700px){.shifts,.fit .cols{grid-template-columns:repeat(3,1fr)}.fit .cols{grid-template-columns:1fr 1fr}.fails{grid-template-columns:1fr 1fr}.sticky{display:none}h2{font-size:42px}}
+
+.tracker{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;box-shadow:0 18px 40px rgba(30,28,25,.08);margin-top:30px}
+.t-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:8px}
+.t-head span{font-family:"Instrument Serif",Georgia,serif;font-size:24px;line-height:1.1}.t-head small{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:1.2px}
+.t-phase{display:flex;gap:8px;align-items:baseline;margin:12px 0 6px}.t-phase b{font-size:14px}.t-phase i{font-style:normal;font-size:12px;color:var(--mute)}
+.t-row{display:flex;gap:7px;flex-wrap:wrap}
+.d{width:32px;height:32px;border-radius:50%;border:1.5px solid #cfc8bc;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;color:var(--mute)}
+.d.done{background:var(--ink);border-color:var(--ink);color:#fff}
+.d.now{border:2px solid var(--ink);color:var(--ink)}
+.d.grad{border-style:dashed;border-color:var(--ink);color:var(--ink)}
+.t-done{margin-top:16px;background:var(--soft);border-radius:12px;padding:12px 14px}
+.t-done .ph{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.t-done ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+.t-done li{font-size:14px;padding-left:20px;position:relative}.t-done li:before{content:"\\2713";position:absolute;left:0;font-weight:700}
+@media(min-width:900px){
+ .wrap{max-width:1080px}
+ .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+ .tracker{margin-top:0}
+ .hero .btn{max-width:420px}.hero .trust{text-align:left}
+ .familiar .wrap,.faq .wrap,.last .wrap{max-width:760px}
+ .checks{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+ .fails{grid-template-columns:repeat(3,1fr);gap:22px}
+ .phases{grid-template-columns:repeat(3,1fr)}
+ .phases li{grid-template-columns:1fr}.phases span{grid-row:auto;padding:0 0 6px}
+ .how > .wrap > .btn,.last .btn{max-width:420px}
+ .items{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+ .time .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:20px 48px;align-items:center}.time h2{grid-row:span 2;margin:0}.time .eq{margin:0}
+ .offer .wrap{max-width:620px}
+ .fit .wrap{max-width:860px}
+ .punch{font-size:34px}
+}
 @media(min-width:700px){.hero{padding:48px 0 64px}.hero h1{font-size:64px}.modal{align-items:center}.sheet{border-radius:18px}}
 @media(max-width:380px){.hero h1{font-size:40px}.price{font-size:46px}}
 """
