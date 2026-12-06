@@ -24,13 +24,13 @@ window.NMD = {
 
   /* X (Twitter) pixel for this offer, from X Ads Manager > Events manager.
      Leave empty to switch it off. */
-  xPixelId: "rm46c",
+  xPixelId: "rm49g",
 
-  /* X event IDs (tw-rm46c-xxxxx) from Events manager, one per event.
+  /* X event IDs (tw-rm49g-xxxxx) from Events manager, one per event.
      An empty one isn't sent to X. */
   xEvents: {
     PageView: "",
-    InitiateCheckout: "tw-rm46c-rm47m",
-    Purchase: "tw-rm46c-rm47e"
+    InitiateCheckout: "",
+    Purchase: "tw-rm49g-rm49z"
   }
 };
