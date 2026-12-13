@@ -97,7 +97,6 @@ INDEX = f"""
   <p class="pre c">You miss the texts at lunch. The Friday he planned. The way he used to reach for you first.</p>
   <h1 class="c" id="hero-h1">Be the wife he <em>can&rsquo;t stop spoiling</em></h1>
   <p class="hero-promise c">He books the table, picks the gift and remembers every date. All you do is say yes.</p>
-  <p class="sub-h c" id="hero-lead">Your first shift in 3 days, the full change in 21. About 10 minutes a day, with no hard talks, no “surrender”, and nothing he has to read.</p>
   <div class="ve">
     <div><b>The outcome</b><span>He pursues, plans and reaches for you</span></div>
     <div><b>The odds</b><span>Every step built on 7 published studies</span></div>
