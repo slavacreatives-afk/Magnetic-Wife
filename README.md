@@ -34,3 +34,11 @@ Early-access page for the desire-led relaunch of The Magnetic Wife, live at `/ma
 ## Apple Pay
 
 `docs/.well-known/apple-developer-merchantid-domain-association` is Whop's Apple Pay domain file (copied unchanged from whop.com). Keep it: Apple checks it to show Apple Pay in the embedded checkout. The build scripts don't touch it.
+
+## The Magnetic Wife, variant B (Not My Daughter layout)
+
+Same offer, sign-up and hero as `/magnetic-wife/`, laid out like the Not My Daughter page (stats, mistakes, logic, system, math, offer box, FAQ). Live at `/magnetic-wife-b/`.
+
+- Source: `mw/variant_b.py` (body and styles), hooked into `mw/build.py`
+- Build: `MW_VARIANT=b MW_BASE=/magnetic-wife-b python3 mw/build.py`
+- Analytics: same PostHog events, plus `page_variant: b`

@@ -587,6 +587,17 @@ form .btn{margin-top:20px}
 """
 CSS += EXTRA_CSS + ".qs{background:var(--ink);color:#F1E6D8;padding:14px 18px;margin:0 0 14px;font-size:15.5px}.qs b{color:var(--gold)}"
 
+# Variant B: the same offer laid out like the Not My Daughter page (MW_VARIANT=b).
+if os.environ.get("MW_VARIANT") == "b":
+    import sys
+    sys.path.insert(0, str(ROOT))
+    import variant_b
+    _hero = INDEX[INDEX.index('<header class="hero"'):INDEX.index('  <div class="scene-cta">')]
+    _tail = INDEX[INDEX.index('<div class="sticky"'):]
+    INDEX = variant_b.body(_hero, cta, _tail, BASE)
+    CSS += variant_b.CSS
+    POSTHOG = POSTHOG.replace("posthog.register({offer:'magnetic-wife-v2'});", "posthog.register({offer:'magnetic-wife-v2',page_variant:'b'});")
+
 M = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 PRIVACY = f"""<main class="simple"><div class="wrap"><h1>Privacy notice</h1>
 <p>What we collect on this page, why, and your choices.</p><p class="meta">Last updated December 5, 2026 · Questions? {M}</p>
