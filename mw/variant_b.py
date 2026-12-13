@@ -13,7 +13,7 @@ IMG = {
 def body(hero, cta, tail, base):
     def C(text="Get The Magnetic Wife: $27"):
         return f'<a class="btn" data-buy href="#checkout">{text}</a>'
-    tail = tail.replace('<button class="btn sm" type="button" data-ea>Early access</button>', '<a class="btn sm" data-buy href="#checkout">Get it</a>')
+    tail = tail.replace('<div class="sticky" id="sticky"><span>The Magnetic <i>Wife</i> · <b>$27</b></span><button class="btn sm" type="button" data-ea>Early access</button></div>', '<div class="sticky" id="sticky"><span class="st-t"><b>Feel chosen again</b><small>$27 · instant access</small></span><a class="btn sm" data-buy href="#checkout">Get it</a></div>')
     I = IMG
 
     def pic(key, alt, line, dark=False):
@@ -164,7 +164,12 @@ CSS = """
 .b-story{padding:clamp(34px,10vw,64px) 0 clamp(40px,11vw,70px)}
 .b-pic{margin-bottom:clamp(24px,7vw,40px)}
 .btn{min-height:52px}
-.sticky{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.sticky{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:8px 8px 8px 20px;border-radius:999px;background:rgba(255,248,237,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(212,85,63,.18);box-shadow:0 14px 34px rgba(56,41,35,.22);color:var(--ink);transform:translateY(calc(100% + 30px))}
+.sticky.on{transform:none}
+.st-t{display:flex;flex-direction:column;line-height:1.15}
+.st-t b{font-family:var(--serif);font-weight:800;font-size:17px;color:var(--ink)}
+.st-t small{font-family:var(--sans);font-size:12.5px;color:var(--mute);margin-top:3px;letter-spacing:.2px}
+.sticky .btn.sm{border-radius:999px;min-height:0;padding:13px 22px;font-size:13px;letter-spacing:2px;box-shadow:0 8px 18px rgba(212,85,63,.35)}
 
 /* Smoother rhythm */
 .b-story{padding:clamp(30px,8vw,56px) 0 clamp(34px,9vw,60px)}
