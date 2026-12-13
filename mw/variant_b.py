@@ -9,75 +9,74 @@ def body(hero, cta, tail, base):
 {hero}
   <div class="b-cta">{C()}</div>
   <div class="b-trust">Early access · 7 pieces · 3-Day Test Drive</div>
-  <div class="b-cred">Built on published research from the Gottman Institute, Harvard, UC Berkeley, UCLA, Stony Brook and Northwestern</div>
 </div></header>
 
 <section class="b-sec"><div class="wrap">
-  <h2 class="b-h">What the research says about <span>the spark</span></h2>
-  <div class="b-stats">
-    <div class="b-stat"><b>86%</b><p>of the time, couples who stayed married turned toward each other's small bids for connection. Couples who divorced: 33%.</p><cite>The Gottman Institute, six-year study of newlyweds</cite></div>
-    <div class="b-stat"><b>26 of 32</b><p>couples: the woman carried more of the invisible work of running the home, anticipating needs and keeping track.</p><cite>Daminger, Harvard, 2019</cite></div>
-    <div class="b-stat"><b>1,073</b><p>mothers studied: carrying most of the household load was linked to lower desire for their partner.</p><cite>Harris et al., Archives of Sexual Behavior, 2022</cite></div>
-    <div class="b-stat"><b>21 min</b><p>of small exercises over a year stopped the usual decline in marital satisfaction in 120 couples.</p><cite>Finkel et al., Northwestern, 2013</cite></div>
+  <h2 class="b-h">Remember how it <span>used to feel?</span></h2>
+  <div class="b-moments">
+    <div class="b-mo">Your phone lighting up at lunch. Just him, just because.</div>
+    <div class="b-mo">Getting ready on a Friday with no idea where he's taking you, and loving that you don't know.</div>
+    <div class="b-mo">Him reaching for your hand across the table. Looking at you like you were the only one in the room.</div>
+    <div class="b-mo">Not having to ask. Not having to hint. Just being <em>chosen.</em></div>
   </div>
+  <p class="b-punch">That woman didn't disappear.<br><span>She just got buried under the to-do list.</span></p>
 </div></section>
 
 <section class="b-sec b-tried"><div class="wrap">
-  <h2 class="b-h">What most wives <span>try</span></h2>
-  <p class="b-sub">Each one makes sense. Each one adds to your load, and none of them gets him planning again.</p>
-  <div class="b-fails">
-    <div class="b-fail"><b>More date nights</b><p>Lovely evenings, but you're still the one booking the table and the sitter.</p><i>Result: one more thing on your list.</i></div>
-    <div class="b-fail"><b>Having “the talk”</b><p>It starts as a wish and lands as a list of complaints. He gets defensive, you feel unheard.</p><i>Result: you both brace for the next one.</i></div>
-    <div class="b-fail"><b>Dropping hints</b><p>They feel safe. Most men miss them completely.</p><i>Result: you feel invisible, he has no idea.</i></div>
-    <div class="b-fail"><b>The “surrender” books</b><p>Some of it rings true, but the tone feels decades old and asks you to shrink.</p><i>Result: you close the book halfway.</i></div>
-    <div class="b-fail"><b>Trying harder</b><p>More planning, more organizing, more reminding. More managing.</p><i>Result: the less room he has to step up.</i></div>
-  </div>
-  <p class="b-punch">All five ask you to do more.<br><span>This works the other way round: less managing, more receiving.</span></p>
-</div></section>
-
-<section class="b-sec b-soft"><div class="wrap">
-  <h2 class="b-h">The <span>logic</span></h2>
-  <ol class="b-steps">
-    <li><strong>He didn't stop caring.</strong> Somewhere along the way, you started <span class="b-hl">running the marriage</span>: the plans, the reminders, the calendar.</li>
-    <li><strong>Nobody feels romantic toward their project manager.</strong> Carrying most of the load is linked to <span class="b-hl">lower desire</span>, on both sides.</li>
-    <li><strong>When you hand some of it back and receive what he does,</strong> he gets <span class="b-hl">room to lead and to court you</span> again.</li>
-    <li><strong>Small daily moments beat grand gestures.</strong> Couples who last turn toward each other's small bids <span class="b-hl">86% of the time</span>.</li>
-  </ol>
-  <p class="b-punch">You don't need to try harder. <span>You need to manage less.</span></p>
+  <h2 class="b-h">And now <span>it's you</span></h2>
+  <p class="b-big">You plan the dates. You buy the gifts, including the ones from him. You remember the birthdays, the appointments, the anniversary. You're the one who keeps it all running.</p>
+  <p class="b-big">And somewhere in all of that, you stopped feeling like his wife and started feeling like <b>his manager.</b></p>
+  <p class="b-big">You love him. He loves you. But lying next to him some nights, you wonder when you last felt <em>wanted.</em></p>
+  <div class="b-quote">“I don't need a grand gesture. I just want him to think of me without being reminded.”</div>
 </div></section>
 
 <section class="b-sec"><div class="wrap">
-  <h2 class="b-h">The <span>system</span></h2>
-  <p class="b-sub">Three core pieces, four bonuses. One habit: about 10 minutes a day for 21 days.</p>
-  <div class="b-items">
-    <div class="b-item"><div class="b-num">01</div><div>
-      <h3>The Magnetic Wife Blueprint <small>Core guide</small></h3>
-      <p>Why the spark goes quiet, how Manager Mode creeps in, and the 3-step Receive Shift: Hand back, Light up, Ask and receive.</p></div></div>
-    <div class="b-item"><div class="b-num">02</div><div>
-      <h3>The 21-Day Receive Shift Kit <small>Printables</small></h3>
-      <p>A 3-day Quick Start, then one move a day, each under 10 minutes, with the exact words for handing back, appreciating, asking and receiving.</p></div></div>
-    <div class="b-item"><div class="b-num">03</div><div>
-      <h3>The Receiving Journal <small>Printable</small></h3>
-      <p>Two minutes a night: what he did, what you let yourself receive, and what you'd love next, plus a 21-day streak tracker.</p></div></div>
-    <div class="b-item b-bonus"><div class="b-num">+4</div><div>
-      <h3>Bonuses <small>Included</small></h3>
-      <p>2-Minute Hard-Week Versions · Say-It-Instead Cards · the If-He-Doesn't-Notice Plan · 21 Daily Nudge Emails.</p></div></div>
+  <h2 class="b-h">You've tried <span>so hard</span></h2>
+  <p class="b-sub">And every time, it ended up feeling the same.</p>
+  <div class="b-fails">
+    <div class="b-fail"><b>You planned the date night</b><p>It was lovely. But you booked it, you arranged the sitter, you reminded him.</p><i>You still felt like the organizer, not the woman being taken out.</i></div>
+    <div class="b-fail"><b>You had “the talk”</b><p>You meant it as a wish. It came out as a complaint. He went quiet.</p><i>You felt more alone than before.</i></div>
+    <div class="b-fail"><b>You dropped hints</b><p>The jewelry ad. The restaurant you mentioned twice. He missed every one.</p><i>You felt invisible.</i></div>
+    <div class="b-fail"><b>You tried harder</b><p>More effort, more planning, more doing it all yourself.</p><i>And the more you did, the less room he had to step up.</i></div>
   </div>
+  <p class="b-punch">It was never about trying harder.<br><span>It's about letting him back in.</span></p>
 </div></section>
 
-<section class="b-sec b-math"><div class="wrap">
-  <h2 class="b-h">The <span>math</span></h2>
-  <div class="b-eq">
-    <div><b>10 min</b><span>a day</span></div><i>×</i>
-    <div><b>21</b><span>days</span></div><i>=</i>
-    <div><b>3.5 hrs</b><span>in total</span></div>
+<section class="b-sec b-soft"><div class="wrap">
+  <h2 class="b-h">Now imagine <span>three weeks from now</span></h2>
+  <ol class="b-future">
+    <li><span class="b-day">Day 3</span><p>He offers to handle Saturday. You let him. And you notice how light you feel.</p></li>
+    <li><span class="b-day">Day 9</span><p>A text in the middle of the afternoon: “Thinking about you.” You read it twice.</p></li>
+    <li><span class="b-day">Day 15</span><p>“Don't plan anything Friday.” You don't. And you spend the whole week wondering where he's taking you.</p></li>
+    <li><span class="b-day">Day 21</span><p>He remembers something you mentioned once, weeks ago. You never reminded him. <b>You just said yes.</b></p></li>
+  </ol>
+  <p class="b-punch">This isn't about changing him.<br><span>It's about giving him room to be the man who chose you.</span></p>
+</div></section>
+
+<section class="b-sec"><div class="wrap">
+  <h2 class="b-h">How it <span>works</span></h2>
+  <p class="b-sub">Small moves, about 10 minutes a day, for 21 days. He doesn't have to read anything or know anything.</p>
+  <div class="b-items">
+    <div class="b-item"><div class="b-num">01</div><div>
+      <h3>Hand it back <small>Week 1</small></h3>
+      <p>Give him back one thing he can own, and let him do it his way. Feel the weight lift off your shoulders.</p></div></div>
+    <div class="b-item"><div class="b-num">02</div><div>
+      <h3>Light him up <small>Week 2</small></h3>
+      <p>Notice what he gets right, out loud. Watch him stand a little taller, and come back for more.</p></div></div>
+    <div class="b-item"><div class="b-num">03</div><div>
+      <h3>Ask and receive <small>Week 3</small></h3>
+      <p>Say “I'd love…” instead of “Can you remember to…”. Then let yourself be spoiled, without saying “you didn't have to”.</p></div></div>
+    <div class="b-item b-bonus"><div class="b-num">+4</div><div>
+      <h3>Everything you need <small>Included</small></h3>
+      <p>The exact words for every day, a 2-minute version for hard days, a plan if he doesn't notice at first, and a short nudge in your inbox every morning.</p></div></div>
   </div>
-  <p>$27 once works out to about <strong>$1.29 a day</strong> for the 21 days. Less than one dinner out. No subscription.</p>
+  <p class="b-proof">Every step is built on published research from the Gottman Institute, Harvard, UC Berkeley, UCLA, Stony Brook and Northwestern.</p>
 </div></section>
 
 <section class="b-sec" id="b-offer"><div class="wrap">
   <div class="b-box">
     <div class="b-kick">The Magnetic Wife · founding price</div>
+    <p class="b-boxh">Feel chosen again. For less than a dinner out.</p>
     <img class="b-mock" src="{base}/img/mockup-v2-660.webp" srcset="{base}/img/mockup-v2-660.webp 660w, {base}/img/mockup-v2.webp 1320w" sizes="(max-width:700px) 100vw, 480px" alt="The Magnetic Wife bundle" width="660" height="480" loading="lazy">
     <ul class="b-stack">
       <li><span>The Magnetic Wife Blueprint</span><span>✓</span></li>
@@ -98,16 +97,16 @@ def body(hero, cta, tail, base):
 </div></section>
 
 <section class="b-sec"><div class="wrap">
-  <h2 class="b-h">Straight <span>answers</span></h2>
-  <details><summary>Is this manipulative?</summary><p>No. There are no tricks or secret phrases. It's about appreciating what's real, asking for what you want, and letting yourself receive it.</p></details>
-  <details><summary>Isn't this just “surrender to your husband”?</summary><p>No. You keep your voice, your opinions and your career. You stop managing the parts he can own, and you ask for more of what you'd love.</p></details>
-  <details><summary>Does he need to read or do anything?</summary><p>No. Every move is yours. Feeling appreciated makes people more appreciative and committed in return (Gordon et al., UC Berkeley, 2012).</p></details>
-  <details><summary>How much time does it take?</summary><p>About 10 minutes a day for 21 days, plus two minutes with the journal at night. Hard day? Every move has a 2-minute version.</p></details>
-  <details><summary>Why can't I buy it today?</summary><p>It launches in about 7 days. Leave your email and we'll send it on launch day at the $27 founding price. After launch week it goes to $37.</p></details>
+  <h2 class="b-h">What you might be <span>wondering</span></h2>
+  <details><summary>“What if it's too late for us?”</summary><p>If there's still love there, it isn't too late. The plan is built so you feel the first shift within 3 days, and if you don't, you get every cent back.</p></details>
+  <details><summary>“Does this mean I have to shrink myself?”</summary><p>No. You keep your voice, your opinions and your career. You simply stop carrying the parts he can carry, and you ask for what you'd love.</p></details>
+  <details><summary>“He won't read a book. Will this still work?”</summary><p>He doesn't need to. Every move is yours, and none of it is a secret or a trick.</p></details>
+  <details><summary>“I'm already exhausted. I can't take on another project.”</summary><p>That's exactly why it's built this way. About 10 minutes a day, and most moves take something off your plate. Hard week? Every day has a 2-minute version.</p></details>
+  <details><summary>“Why can't I buy it today?”</summary><p>It launches in about 7 days. Leave your email and it's yours on launch day at the $27 founding price.</p></details>
 </div></section>
 
 <section class="b-sec b-last"><div class="wrap">
-  <p class="b-punch">You can't nag him into romance.<br><span>You can make room for him to spoil you.</span></p>
+  <p class="b-punch">You deserve to be the one who's taken care of.<br><span>Let this be the last year you plan your own romance.</span></p>
   {C()}
   <div class="b-help"><div class="b-help-l">If you feel unsafe</div><p>This guide isn't for relationships with control or abuse. Please contact the National Domestic Violence Hotline: 1-800-799-7233 or <a href="https://www.thehotline.org">thehotline.org</a>.</p></div>
 </div></section>
@@ -145,6 +144,18 @@ CSS = """
 .b-steps li:before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .b-hl{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='10' viewBox='0 0 140 10'%3E%3Cpath d='M0 5.3 C 30 4.7, 55 5.9, 80 5.2 S 120 4.8, 140 5.3' fill='none' stroke='%23D4553F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left bottom/140px 10px;padding-bottom:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .b-items{border-top:1px solid var(--line)}
+.b-moments{display:grid;gap:12px;margin-bottom:22px}
+.b-mo{background:#fff;border-radius:14px;padding:18px 20px;font-family:var(--serif);font-size:20px;line-height:1.35;color:var(--ink);box-shadow:0 8px 24px rgba(56,41,35,.08);border-left:5px solid var(--coral)}
+.b-big{font-family:var(--serif);font-size:21px;line-height:1.5;color:var(--ink);margin:0 0 16px}
+.b-big b{color:var(--accent)}
+.b-quote{margin:26px 0 0;background:var(--ink);color:#FFF8ED;border-radius:14px;padding:22px 22px;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.4}
+.b-future{list-style:none;padding:0;margin:0 0 8px;border-left:3px solid var(--accent);margin-left:8px}
+.b-future li{position:relative;padding:0 0 22px 24px}
+.b-future li:before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #F0E1CE}
+.b-day{display:block;font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:4px}
+.b-future p{margin:0;font-family:var(--serif);font-size:20px;line-height:1.4;color:var(--ink)}
+.b-proof{margin:18px 0 0;font-size:14px;color:var(--mute);padding-left:12px;border-left:3px solid var(--gold)}
+.b-boxh{font-family:var(--serif);font-weight:800;font-size:26px;line-height:1.2;margin:8px 0 0;color:var(--ink)}
 .b-item{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
 .b-num{flex:none;width:52px;height:52px;border-radius:12px;background:var(--ink);color:#fff;font-family:var(--serif);font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
 .b-bonus .b-num{background:var(--gold)}

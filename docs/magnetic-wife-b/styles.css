@@ -226,6 +226,18 @@ form .btn{margin-top:20px}
 .b-steps li:before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .b-hl{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='10' viewBox='0 0 140 10'%3E%3Cpath d='M0 5.3 C 30 4.7, 55 5.9, 80 5.2 S 120 4.8, 140 5.3' fill='none' stroke='%23D4553F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left bottom/140px 10px;padding-bottom:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .b-items{border-top:1px solid var(--line)}
+.b-moments{display:grid;gap:12px;margin-bottom:22px}
+.b-mo{background:#fff;border-radius:14px;padding:18px 20px;font-family:var(--serif);font-size:20px;line-height:1.35;color:var(--ink);box-shadow:0 8px 24px rgba(56,41,35,.08);border-left:5px solid var(--coral)}
+.b-big{font-family:var(--serif);font-size:21px;line-height:1.5;color:var(--ink);margin:0 0 16px}
+.b-big b{color:var(--accent)}
+.b-quote{margin:26px 0 0;background:var(--ink);color:#FFF8ED;border-radius:14px;padding:22px 22px;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.4}
+.b-future{list-style:none;padding:0;margin:0 0 8px;border-left:3px solid var(--accent);margin-left:8px}
+.b-future li{position:relative;padding:0 0 22px 24px}
+.b-future li:before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #F0E1CE}
+.b-day{display:block;font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:4px}
+.b-future p{margin:0;font-family:var(--serif);font-size:20px;line-height:1.4;color:var(--ink)}
+.b-proof{margin:18px 0 0;font-size:14px;color:var(--mute);padding-left:12px;border-left:3px solid var(--gold)}
+.b-boxh{font-family:var(--serif);font-weight:800;font-size:26px;line-height:1.2;margin:8px 0 0;color:var(--ink)}
 .b-item{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
 .b-num{flex:none;width:52px;height:52px;border-radius:12px;background:var(--ink);color:#fff;font-family:var(--serif);font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
 .b-bonus .b-num{background:var(--gold)}
