@@ -436,10 +436,11 @@ em{font-style:italic;color:var(--accent)}
 .msg .who{display:block;font-size:11.5px;font-weight:700;letter-spacing:.4px;color:var(--accent);margin-bottom:2px}
 .msg:nth-child(1){animation-delay:.6s}.msg:nth-child(2){animation-delay:1.6s}.msg:nth-child(3){animation-delay:2.6s}
 @keyframes pop{to{opacity:1;transform:none}}
-.hero h1 .ul{background:linear-gradient(currentColor,currentColor) left bottom/0% 5px no-repeat;padding-bottom:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:ul .7s ease-out 4.1s forwards}
-.hero h1 .ul2{white-space:nowrap;animation-delay:4.9s}
-@keyframes ul{to{background-size:100% 5px}}
-@media (prefers-reduced-motion:reduce){.hero h1 .ul{animation:none;background-size:100% 5px}}
+.hero h1 .ul{position:relative;display:inline-block;z-index:0;padding:0 .12em}
+.hero h1 .ul::before{content:'';position:absolute;z-index:-1;left:-.08em;right:-.08em;top:.08em;bottom:-.02em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M8 30 C60 12 140 18 210 14 C280 10 350 8 394 22 C398 40 392 58 396 74 C340 92 260 86 190 90 C120 94 50 92 6 80 C2 62 10 46 8 30 Z'/%3E%3Cpath fill='%23ffffff' opacity='.6' d='M20 14 C120 4 260 2 380 10 L382 16 C260 10 120 12 22 22 Z'/%3E%3Cpath fill='%23ffffff' opacity='.6' d='M14 86 C120 98 280 96 388 84 L386 92 C280 102 120 104 16 94 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 4px 10px rgba(120,70,50,.18));clip-path:inset(0 100% 0 0);animation:brush .6s cubic-bezier(.6,0,.3,1) 4.1s forwards}
+.hero h1 .ul2{white-space:nowrap}.hero h1 .ul2::before{animation-delay:4.8s}
+@keyframes brush{to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.hero h1 .ul::before{animation:none;clip-path:none}}
 .scene-cta{max-width:560px;margin:6px auto 30px}.scene-cta .btn{border-radius:999px;box-shadow:0 12px 26px rgba(212,85,63,.35)}
 @media (prefers-reduced-motion:reduce){.msg{animation:none;opacity:1;transform:none}}
 .hero-grid{display:grid;gap:18px;align-items:center}
