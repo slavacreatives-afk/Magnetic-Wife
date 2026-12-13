@@ -91,7 +91,6 @@ URGENCY = (f'Founding price for the early-access list: <b>${PRICE}</b>. After la
            if LATER_PRICE else f'<b>${PRICE}</b> once.')
 
 INDEX = f"""
-<a class="topbar" href="#guarantee">Founding price $27 · <u>3-Day Test Drive</u> · launching in about 7 days</a>
 
 <header class="hero" id="top"><div class="wrap">
   <figure class="scene">
@@ -102,7 +101,7 @@ INDEX = f"""
       <div class="msg"><span class="who">Him ❤️</span>Don&rsquo;t plan anything Saturday. I&rsquo;ve got it.</div>
     </div>
   </figure>
-  <h1 class="c" id="hero-h1">Be the wife he <em>can&rsquo;t stop spoiling</em></h1>
+  <h1 class="c" id="hero-h1">Be The Wife He <em>Can&rsquo;t Stop Spoiling</em></h1>
   <p class="hero-promise c">He books the table, picks the gift and remembers every date. All you do is say yes.</p>
   <div class="scene-cta">{cta()}</div>
   <div class="ve">
@@ -372,7 +371,7 @@ EXTRA_CSS = """
 
 SITE_JS = """(function(){
   var V = {
-    a: ['Be the wife he <em>can&rsquo;t stop spoiling</em>', null],
+    a: ['Be The Wife He <em>Can&rsquo;t Stop Spoiling</em>', null],
     b: ['Stop running the marriage. <em>Start being romanced.</em>', "Your first shift in 3 days, the full change in 21. Step out of &ldquo;Manager Mode&rdquo; in about 10 minutes a day, so he plans, pursues and shows up. No hard talks, no &ldquo;surrender&rdquo;, and nothing he has to read."]
   };
   var q = new URLSearchParams(location.search), ac = (q.get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0);
@@ -607,7 +606,7 @@ write("config.js", CFG)
 (OUT / "img").mkdir(exist_ok=True)
 for f in (ROOT / "img").glob("*.webp"):
     shutil.copy(f, OUT / "img" / f.name)
-TITLE = f"{NAME} | Be the wife he can't stop spoiling"
+TITLE = f"{NAME} | Be The Wife He Can't Stop Spoiling"
 DESC = "Your first shift in 3 days, the full change in 21: small daily moves for wives who want to feel pursued again, by doing less, not more."
 write("index.html", page(TITLE, DESC, INDEX, scripts=f'<script src="{BASE}/site.js?v={VERSION}"></script>'))
 write("privacy/index.html", page(f"Privacy | {NAME}", "Privacy notice", PRIVACY))
