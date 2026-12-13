@@ -47,7 +47,7 @@ src="https://www.facebook.com/tr?id={PID}&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->""")
 
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Allura&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,800;0,900;1,400;1,500;1,800;1,900&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
 
 
 def page(title, desc, body, scripts=""):
@@ -94,9 +94,6 @@ INDEX = f"""
 <a class="topbar" href="#guarantee">Founding price $27 · <u>3-Day Test Drive</u> · launching in about 7 days</a>
 
 <header class="hero" id="top"><div class="wrap">
-  <p class="pre c">You miss the surprise date night he planned. The flowers for no reason. The way he used to reach for you first.</p>
-  <h1 class="c" id="hero-h1">Be the wife he <em>can&rsquo;t stop spoiling</em></h1>
-  <p class="hero-promise c">He books the table, picks the gift and remembers every date. All you do is say yes.</p>
   <figure class="scene">
     <img class="scene-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/hf_20261213_221412_dceccc55-0d16-4db6-aa81-1ba458110aef.png" width="1080" height="1350" fetchpriority="high" alt="A candlelit table for two with a rose, a small gift and a card that says For you">
     <div class="msgs" aria-label="Messages from him">
@@ -105,6 +102,8 @@ INDEX = f"""
       <div class="msg"><span class="who">Him ❤️</span>Don&rsquo;t plan anything Saturday. I&rsquo;ve got it.</div>
     </div>
   </figure>
+  <h1 class="c" id="hero-h1">Be the wife he <em>can&rsquo;t stop spoiling</em></h1>
+  <p class="hero-promise c">He books the table, picks the gift and remembers every date. All you do is say yes.</p>
   <div class="scene-cta">{cta()}</div>
   <div class="ve">
     <div><b>The outcome</b><span>He pursues, plans and reaches for you</span></div>
@@ -427,18 +426,18 @@ em{font-style:italic;color:var(--accent)}
 .kicker{text-transform:uppercase;letter-spacing:3.5px;font-size:12px;font-weight:600;color:var(--accent);margin-bottom:14px}
 .topbar{display:block;background:var(--ink);color:#F1E6D8;text-align:center;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:11px 14px;text-decoration:none}
 .topbar u{text-decoration-color:var(--gold);text-underline-offset:3px}
-.hero{padding:40px 0 34px;background:var(--ivory)}
+.hero{padding:18px 0 34px;background:var(--ivory)}
 .pre{font-family:var(--serif);font-style:normal;font-size:20px;line-height:1.45;color:#fff;background:#6B4A3C;border-radius:6px;padding:16px 24px;margin:0 auto 22px;max-width:600px}
-.hero h1{font-family:"Cormorant Garamond",var(--serif);font-weight:600;font-size:52px;line-height:1.02;margin:0 auto 18px;max-width:820px;letter-spacing:-.5px}
-.hero h1 em{display:block;font-family:"Allura",cursive;font-style:normal;font-weight:400;font-size:1.45em;line-height:.95;color:var(--accent);letter-spacing:0;margin-top:2px}
-.scene{position:relative;margin:4px auto 30px;max-width:560px;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(28,20,18,.22);background:#3a2620}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:46px;line-height:1.02;margin:6px auto 14px;max-width:820px;letter-spacing:-1px}
+.hero h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:800;color:var(--accent);letter-spacing:-.5px}
+.scene{position:relative;margin:0 auto 28px;max-width:560px;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(28,20,18,.22);background:#3a2620}
 .scene-img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .msgs{position:absolute;left:14px;right:14px;bottom:16px;display:flex;flex-direction:column;gap:9px;align-items:flex-start}
 .msg{max-width:82%;background:rgba(255,255,255,.94);color:#1c1412;font:500 16px/1.35 var(--sans);padding:10px 14px 11px;border-radius:18px 18px 18px 5px;box-shadow:0 8px 22px rgba(0,0,0,.18);opacity:0;transform:translateY(12px) scale(.96);animation:pop .5s cubic-bezier(.2,.8,.2,1.2) forwards;text-align:left}
 .msg .who{display:block;font-size:11.5px;font-weight:700;letter-spacing:.4px;color:var(--accent);margin-bottom:2px}
 .msg:nth-child(1){animation-delay:.6s}.msg:nth-child(2){animation-delay:1.6s}.msg:nth-child(3){animation-delay:2.6s}
 @keyframes pop{to{opacity:1;transform:none}}
-.scene-cta{max-width:560px;margin:-12px auto 28px}.scene-cta .btn{border-radius:999px;box-shadow:0 12px 26px rgba(212,85,63,.35)}
+.scene-cta{max-width:560px;margin:6px auto 30px}.scene-cta .btn{border-radius:999px;box-shadow:0 12px 26px rgba(212,85,63,.35)}
 @media (prefers-reduced-motion:reduce){.msg{animation:none;opacity:1;transform:none}}
 .hero-grid{display:grid;gap:18px;align-items:center}
 .hero-img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
@@ -558,7 +557,7 @@ form .btn{margin-top:20px}
 .simple{padding:40px 0}.simple h1{font-size:38px;margin-bottom:12px}.simple h2{font-family:var(--sans);font-weight:700;font-size:17px;margin:24px 0 6px}
 .meta{color:var(--mute);font-size:14px}
 @media(min-width:700px){
- .hero{padding:56px 0 46px}.hero h1{font-size:72px}.pre{font-size:22px}
+ .hero{padding:40px 0 46px}.hero h1{font-size:68px}.pre{font-size:22px}
  h2{font-size:46px}
  .cards{grid-template-columns:repeat(4,1fr)}
  .facts,.ba{grid-template-columns:1fr 1fr}
