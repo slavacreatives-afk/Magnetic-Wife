@@ -101,7 +101,7 @@ INDEX = f"""
       <div class="msg"><span class="who">Him ❤️</span>Don&rsquo;t plan anything Saturday. I&rsquo;ve got it.</div>
     </div>
   </figure>
-  <h1 class="c" id="hero-h1">Be The Wife He <em><span class="ul">Can&rsquo;t Stop Spoiling</span></em></h1>
+  <h1 class="c" id="hero-h1">Be The Wife He <em><span class="ul">Can&rsquo;t</span> <span class="ul ul2">Stop Spoiling</span></em></h1>
   <p class="hero-promise c">He books the table, picks the gift and remembers every date. All you do is say yes.</p>
   <div class="scene-cta">{cta()}</div>
   <div class="ve">
@@ -371,7 +371,7 @@ EXTRA_CSS = """
 
 SITE_JS = """(function(){
   var V = {
-    a: ['Be The Wife He <em><span class="ul">Can&rsquo;t Stop Spoiling</span></em>', null],
+    a: ['Be The Wife He <em><span class="ul">Can&rsquo;t</span> <span class="ul ul2">Stop Spoiling</span></em>', null],
     b: ['Stop running the marriage. <em>Start being romanced.</em>', "Your first shift in 3 days, the full change in 21. Step out of &ldquo;Manager Mode&rdquo; in about 10 minutes a day, so he plans, pursues and shows up. No hard talks, no &ldquo;surrender&rdquo;, and nothing he has to read."]
   };
   var q = new URLSearchParams(location.search), ac = (q.get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0);
@@ -437,6 +437,7 @@ em{font-style:italic;color:var(--accent)}
 .msg:nth-child(1){animation-delay:.6s}.msg:nth-child(2){animation-delay:1.6s}.msg:nth-child(3){animation-delay:2.6s}
 @keyframes pop{to{opacity:1;transform:none}}
 .hero h1 .ul{background:linear-gradient(currentColor,currentColor) left bottom/0% 5px no-repeat;padding-bottom:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:ul .7s ease-out 4.1s forwards}
+.hero h1 .ul2{white-space:nowrap;animation-delay:4.9s}
 @keyframes ul{to{background-size:100% 5px}}
 @media (prefers-reduced-motion:reduce){.hero h1 .ul{animation:none;background-size:100% 5px}}
 .scene-cta{max-width:560px;margin:6px auto 30px}.scene-cta .btn{border-radius:999px;box-shadow:0 12px 26px rgba(212,85,63,.35)}
