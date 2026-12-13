@@ -93,7 +93,6 @@ INDEX = f"""
 <a class="topbar" href="#guarantee">Founding price $27 · <u>3-Day Test Drive</u> · launching in about 7 days</a>
 
 <header class="hero" id="top"><div class="wrap">
-  <div class="kicker c">For wives who miss being pursued</div>
   <p class="pre c">You miss the surprise date night he planned. The flowers for no reason. The way he used to reach for you first.</p>
   <h1 class="c" id="hero-h1">Be the wife he <em>can&rsquo;t stop spoiling</em></h1>
   <p class="hero-promise c">He books the table, picks the gift and remembers every date. All you do is say yes.</p>
