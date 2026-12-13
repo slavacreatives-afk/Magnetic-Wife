@@ -5,8 +5,8 @@
 <meta property="og:title" content="The Magnetic Wife | Be The Wife He Can't Stop Spoiling"><meta property="og:description" content="Your first shift in 3 days, the full change in 21: small daily moves for wives who want to feel pursued again, by doing less, not more.">
 <meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/c79a4609-7928-443b-a8cc-d0af11cc3db3.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,800;0,900;1,400;1,500;1,800;1,900&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/magnetic-wife/styles.css?v=e303d5a4">
-<script src="/magnetic-wife/config.js?v=e303d5a4"></script>
+<link rel="stylesheet" href="/magnetic-wife/styles.css?v=7a9d9efa">
+<script src="/magnetic-wife/config.js?v=7a9d9efa"></script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -152,13 +152,14 @@ function start(src){if(started)return;started=true;var p=Object.assign({checkout
 function withUtm(url){try{var q=new URLSearchParams(location.search),u=new URL(url);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){var v=q.get(k);if(v)u.searchParams.set(k,v)});return u.toString()}catch(e){return url}}
 document.querySelectorAll("a[data-buy]").forEach(function(a){a.addEventListener("click",function(){ph("ClickedBuy")})});
 document.querySelectorAll("a[data-checkout-link]").forEach(function(a){if(C.checkoutUrl)a.href=withUtm(C.checkoutUrl);a.addEventListener("click",function(){start("whop-page")})});
-var box=document.getElementById("whop-checkout"),fb=document.getElementById("checkout-fallback");
-if(box&&C.plan&&typeof window.WhopElements==="function"){var q=new URLSearchParams(location.search);try{
+var box=document.getElementById("whop-checkout"),fb=document.getElementById("checkout-fallback"),tries=0;
+function mount(){if(!box||!C.plan)return;if(typeof window.WhopElements!=="function"){if(++tries<60)setTimeout(mount,100);return}var q=new URLSearchParams(location.search);try{
 var co=window.WhopElements().checkout.create({plan:C.plan,metadata:{offer:"magnetic-wife",utm_content:q.get("utm_content")||"",utm_campaign:q.get("utm_campaign")||""},returnUrl:location.origin+"/magnetic-wife/thank-you/",
 onComplete:function(c){if(!c||c.result!=="payment")return;location.href="/magnetic-wife/thank-you/?status=succeeded"}});
 co.create("checkout",{onReady:function(){box.classList.add("on");if(fb)fb.hidden=true;ph("CheckoutLoaded")},onError:function(e){box.classList.remove("on");if(fb)fb.hidden=false;ph("CheckoutError",{message:e&&e.message})}}).mount(box);
 window.addEventListener("blur",function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==="IFRAME"&&box.contains(a))start("embedded")},0)});
 }catch(e){}}
+mount();
 var ck=document.getElementById("checkout");if(ck&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){ph("ReachedCheckout");if(typeof fbq==="function")fbq("track","ViewContent",P);io.disconnect()}},{threshold:.2});io.observe(ck)}
 })();</script>
 
@@ -168,5 +169,5 @@ var ck=document.getElementById("checkout");if(ck&&"IntersectionObserver" in wind
 <p><a href="mailto:slavacreatives@gmail.com">slavacreatives@gmail.com</a> · <a href="/magnetic-wife/privacy/">Privacy</a> · © 2026</p>
 </div></footer>
 <script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
-<script src="/magnetic-wife/site.js?v=e303d5a4"></script>
+<script src="/magnetic-wife/site.js?v=7a9d9efa"></script>
 </body></html>

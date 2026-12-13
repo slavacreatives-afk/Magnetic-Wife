@@ -97,13 +97,14 @@ function start(src){{if(started)return;started=true;var p=Object.assign({{checko
 function withUtm(url){{try{{var q=new URLSearchParams(location.search),u=new URL(url);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){{var v=q.get(k);if(v)u.searchParams.set(k,v)}});return u.toString()}}catch(e){{return url}}}}
 document.querySelectorAll("a[data-buy]").forEach(function(a){{a.addEventListener("click",function(){{ph("ClickedBuy")}})}});
 document.querySelectorAll("a[data-checkout-link]").forEach(function(a){{if(C.checkoutUrl)a.href=withUtm(C.checkoutUrl);a.addEventListener("click",function(){{start("whop-page")}})}});
-var box=document.getElementById("whop-checkout"),fb=document.getElementById("checkout-fallback");
-if(box&&C.plan&&typeof window.WhopElements==="function"){{var q=new URLSearchParams(location.search);try{{
+var box=document.getElementById("whop-checkout"),fb=document.getElementById("checkout-fallback"),tries=0;
+function mount(){{if(!box||!C.plan)return;if(typeof window.WhopElements!=="function"){{if(++tries<60)setTimeout(mount,100);return}}var q=new URLSearchParams(location.search);try{{
 var co=window.WhopElements().checkout.create({{plan:C.plan,metadata:{{offer:"magnetic-wife",utm_content:q.get("utm_content")||"",utm_campaign:q.get("utm_campaign")||""}},returnUrl:location.origin+"{base}/thank-you/",
 onComplete:function(c){{if(!c||c.result!=="payment")return;location.href="{base}/thank-you/?status=succeeded"}}}});
 co.create("checkout",{{onReady:function(){{box.classList.add("on");if(fb)fb.hidden=true;ph("CheckoutLoaded")}},onError:function(e){{box.classList.remove("on");if(fb)fb.hidden=false;ph("CheckoutError",{{message:e&&e.message}})}}}}).mount(box);
 window.addEventListener("blur",function(){{setTimeout(function(){{var a=document.activeElement;if(a&&a.tagName==="IFRAME"&&box.contains(a))start("embedded")}},0)}});
 }}catch(e){{}}}}
+mount();
 var ck=document.getElementById("checkout");if(ck&&"IntersectionObserver" in window){{var io=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{ph("ReachedCheckout");if(typeof fbq==="function")fbq("track","ViewContent",P);io.disconnect()}}}},{{threshold:.2}});io.observe(ck)}}
 }})();</script>
 """
