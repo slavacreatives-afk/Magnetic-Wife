@@ -16,7 +16,7 @@ def body(hero, cta, tail, base):
 
     def pic(key, alt, line, dark=False):
         cls = "b-pic dark" if dark else "b-pic"
-        return f'''<figure class="{cls} b-r"><img src="{I[key]}" alt="{alt}" loading="lazy" width="1080" height="1350"><figcaption>{line}</figcaption></figure>'''
+        return f'''<figure class="{cls} b-r"><img src="{I[key]}" alt="{alt}" loading="lazy" decoding="async" width="1080" height="1350"><figcaption>{line}</figcaption></figure>'''
 
     return f"""
 {hero}
@@ -77,7 +77,7 @@ def body(hero, cta, tail, base):
   <p class="b-soft-q b-r">Too late for you two? If there's still love there, it isn't.<br>Too tired for one more thing? Most moves take something <em>off</em> your plate.<br>Worried you'll have to shrink yourself? You keep your voice. You just stop carrying it all.</p>
 </div></section>
 
-<script>(function(){{var els=document.querySelectorAll(".b-r");if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){{els.forEach(function(e){{e.classList.add("in")}});return}}var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add("in");io.unobserve(e.target)}}}})}},{{rootMargin:"0px 0px -12% 0px"}});els.forEach(function(e){{io.observe(e)}});}})();</script>
+<script>(function(){{var els=document.querySelectorAll(".b-r");if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){{els.forEach(function(e){{e.classList.add("in")}});return}}var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add("in");io.unobserve(e.target)}}}})}},{{rootMargin:"0px 0px -4% 0px"}});els.forEach(function(e){{io.observe(e)}});var off=document.getElementById("b-offer");if(off){{new IntersectionObserver(function(es){{document.body.classList.toggle("at-offer",es[0].isIntersecting)}}).observe(off)}}}})();</script>
 
 {tail}
 """
@@ -111,7 +111,7 @@ CSS = """
 .b-promise{font-family:var(--serif);font-style:italic;font-size:19px;color:#4d3b33;margin:16px 0 0}
 .b-soft-q{font-family:var(--serif);font-size:18px;line-height:1.7;color:#5b463c;margin:40px 0 0}
 .b-soft-q em{color:var(--accent)}
-.b-r{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.b-r{opacity:0;transform:translateY(10px);transition:opacity .45s ease-out,transform .45s ease-out}
 .b-r.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.b-r{opacity:1;transform:none;transition:none}}
 
@@ -132,6 +132,24 @@ CSS = """
 .b-pic{margin-bottom:clamp(24px,7vw,40px)}
 .btn{min-height:52px}
 .sticky{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+
+/* Smoother rhythm */
+.b-story{padding:clamp(30px,8vw,56px) 0 clamp(34px,9vw,60px)}
+.b-big{margin-top:clamp(20px,5vw,28px)}
+.b-close .b-big+.b-line{margin-top:16px}
+.b-price{margin-top:clamp(24px,6vw,34px)}
+.b-price small{text-wrap:balance;line-height:1.5}
+.b-close .btn,.b-cta .btn{letter-spacing:1.6px;text-wrap:balance}
+body.at-offer .sticky{transform:translateY(110%)!important}
+html{scroll-behavior:auto}
 @media (orientation:landscape) and (max-height:560px){.scene-img,.b-pic img{max-height:88svh}.b-pic figcaption{font-size:28px}}
 @media (min-width:1100px){.b-story .wrap{max-width:680px}}
+
+/* One alignment throughout: centered, like the hero */
+.b-story{text-align:center}
+.b-line,.b-days p,.b-promise,.b-soft-q{margin-left:auto;margin-right:auto}
+.b-big{margin-left:auto;margin-right:auto;max-width:18em}
+.b-close .b-big{margin-bottom:18px}
+.b-price small{text-wrap:balance}
+.b-soft-q,.b-promise,.b-line,.b-days p{text-wrap:balance}
 """
