@@ -588,7 +588,7 @@ form .btn{margin-top:20px}
 CSS += EXTRA_CSS + ".qs{background:var(--ink);color:#F1E6D8;padding:14px 18px;margin:0 0 14px;font-size:15.5px}.qs b{color:var(--gold)}"
 
 # Variant B: the same offer laid out like the Not My Daughter page (MW_VARIANT=b).
-if os.environ.get("MW_VARIANT") == "b":
+if os.environ.get("MW_VARIANT", "b") == "b":
     import sys
     sys.path.insert(0, str(ROOT))
     import variant_b
