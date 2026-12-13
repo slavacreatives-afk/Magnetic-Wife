@@ -428,7 +428,7 @@ em{font-style:italic;color:var(--accent)}
 .hero{padding:18px 0 34px;background:var(--ivory)}
 .pre{font-family:var(--serif);font-style:normal;font-size:20px;line-height:1.45;color:#fff;background:#6B4A3C;border-radius:6px;padding:16px 24px;margin:0 auto 22px;max-width:600px}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:46px;line-height:1.02;margin:6px auto 14px;max-width:820px;letter-spacing:-1px}
-.hero h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:800;color:var(--accent);letter-spacing:-.5px}
+.hero h1 em{display:block;font-family:var(--serif);font-style:normal;font-weight:900;color:var(--accent);letter-spacing:-.5px}
 .scene{position:relative;margin:0 auto 28px;max-width:560px;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(28,20,18,.22);background:#3a2620}
 .scene-img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .msgs{position:absolute;left:14px;right:14px;bottom:16px;display:flex;flex-direction:column;gap:9px;align-items:flex-start}
