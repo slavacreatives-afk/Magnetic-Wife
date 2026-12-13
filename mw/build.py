@@ -94,7 +94,7 @@ INDEX = f"""
 
 <header class="hero" id="top"><div class="wrap">
   <div class="kicker c">For wives who miss being pursued</div>
-  <p class="pre c">You miss the texts at lunch. The Friday he planned. The way he used to reach for you first.</p>
+  <p class="pre c">You miss the surprise date night he planned. The Friday he planned. The way he used to reach for you first.</p>
   <h1 class="c" id="hero-h1">Be the wife he <em>can&rsquo;t stop spoiling</em></h1>
   <p class="hero-promise c">He books the table, picks the gift and remembers every date. All you do is say yes.</p>
   <div class="ve">
@@ -419,7 +419,7 @@ em{font-style:italic;color:var(--accent)}
 .topbar{display:block;background:var(--ink);color:#F1E6D8;text-align:center;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:11px 14px;text-decoration:none}
 .topbar u{text-decoration-color:var(--gold);text-underline-offset:3px}
 .hero{padding:40px 0 34px;background:var(--ivory)}
-.pre{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.4;color:#5b463c;margin:0 auto 18px;max-width:560px}
+.pre{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.45;color:#fff;background:var(--ink);border-radius:6px;padding:16px 24px;margin:0 auto 22px;max-width:600px}
 .hero h1{font-size:48px;line-height:1.02;margin:0 auto 26px;max-width:820px}
 .hero-grid{display:grid;gap:18px;align-items:center}
 .hero-img{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
