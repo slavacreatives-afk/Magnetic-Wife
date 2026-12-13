@@ -95,7 +95,8 @@ INDEX = f"""
 <header class="hero" id="top"><div class="wrap">
   <div class="kicker c">For wives who miss being pursued</div>
   <p class="pre c">You miss the texts at lunch. The Friday he planned. The way he used to reach for you first.</p>
-  <h1 class="c" id="hero-h1">Be the reason he <em>hurries home</em></h1>
+  <h1 class="c" id="hero-h1">Be the wife he <em>can&rsquo;t stop spoiling</em></h1>
+  <p class="hero-promise c">He books the table, picks the gift and remembers every date. All you do is say yes.</p>
   <p class="sub-h c" id="hero-lead">Your first shift in 3 days, the full change in 21. About 10 minutes a day, with no hard talks, no “surrender”, and nothing he has to read.</p>
   <div class="ve">
     <div><b>The outcome</b><span>He pursues, plans and reaches for you</span></div>
@@ -332,7 +333,8 @@ INDEX = f"""
 """
 
 EXTRA_CSS = """
-.sub-h{font-size:19px;max-width:640px;margin:-10px auto 22px;color:#4d3b33}
+.hero-promise{font-family:var(--serif);font-size:23px;line-height:1.4;color:#2a1d18;max-width:620px;margin:-4px auto 22px}
+.sub-h{font-size:19px;max-width:640px;margin:0 auto 22px;color:#4d3b33}
 .ve{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 26px}
 .ve div{background:#fff;padding:12px 12px}
 .ve b{display:block;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
@@ -363,7 +365,7 @@ EXTRA_CSS = """
 
 SITE_JS = """(function(){
   var V = {
-    a: ['Be the reason he <em>hurries home</em>', null],
+    a: ['Be the wife he <em>can&rsquo;t stop spoiling</em>', null],
     b: ['Stop running the marriage. <em>Start being romanced.</em>', "Your first shift in 3 days, the full change in 21. Step out of &ldquo;Manager Mode&rdquo; in about 10 minutes a day, so he plans, pursues and shows up. No hard talks, no &ldquo;surrender&rdquo;, and nothing he has to read."]
   };
   var q = new URLSearchParams(location.search), ac = (q.get("utm_content")||"").toLowerCase().replace(/^ad[-_ ]?/,"").charAt(0);
@@ -588,7 +590,7 @@ write("config.js", CFG)
 (OUT / "img").mkdir(exist_ok=True)
 for f in (ROOT / "img").glob("*.webp"):
     shutil.copy(f, OUT / "img" / f.name)
-TITLE = f"{NAME} | Be the reason he hurries home"
+TITLE = f"{NAME} | Be the wife he can't stop spoiling"
 DESC = "Your first shift in 3 days, the full change in 21: small daily moves for wives who want to feel pursued again, by doing less, not more."
 write("index.html", page(TITLE, DESC, INDEX, scripts=f'<script src="{BASE}/site.js?v={VERSION}"></script>'))
 write("privacy/index.html", page(f"Privacy | {NAME}", "Privacy notice", PRIVACY))
