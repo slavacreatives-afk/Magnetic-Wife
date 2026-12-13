@@ -11,7 +11,9 @@ IMG = {
 
 
 def body(hero, cta, tail, base):
-    C = cta
+    def C(text="Get The Magnetic Wife: $27"):
+        return f'<a class="btn" data-buy href="#checkout">{text}</a>'
+    tail = tail.replace('<button class="btn sm" type="button" data-ea>Early access</button>', '<a class="btn sm" data-buy href="#checkout">Get it</a>')
     I = IMG
 
     def pic(key, alt, line, dark=False):
@@ -21,7 +23,7 @@ def body(hero, cta, tail, base):
     return f"""
 {hero}
   <div class="b-cta">{C()}</div>
-  <div class="b-trust">No payment today · 3-Day Test Drive</div>
+  <div class="b-trust">Instant access · Apple Pay &amp; Google Pay · 3-Day Test Drive</div>
 </div></header>
 
 <section class="b-story"><div class="wrap">
@@ -68,11 +70,20 @@ def body(hero, cta, tail, base):
   <p class="b-big b-r">This isn't about changing him.<em class="b-2">It's about giving him room to be the man who chose you.</em></p>
 </div></section>
 
-<section class="b-story b-close" id="b-offer"><div class="wrap">
+<section class="b-story b-close" id="offer"><div class="wrap">
   <p class="b-big b-r">You deserve to be the one<em class="b-2">who's taken care of.</em></p>
   <p class="b-line b-r">Let this be the last year you plan your own romance.</p>
-  <div class="b-price b-r">$27 <small>founding price · goes to $37 after launch week</small></div>
-  {C("Yes, I want to feel chosen again")}
+  <div class="b-price b-r">$27 <small>one time · founding price · instant access</small></div>
+  <div class="b-pay" id="checkout">
+    <div class="b-pay-h">Secure checkout</div>
+    <div id="whop-checkout"></div>
+    <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get The Magnetic Wife: $27</a></div>
+    <ul class="b-assure">
+      <li>Apple Pay, Google Pay, card or PayPal</li>
+      <li>Secure checkout by Whop. Your card details never touch our site</li>
+      <li>Instant access to all 7 pieces, one payment, no subscription</li>
+    </ul>
+  </div>
   <p class="b-promise">Try the first 3 days. If home doesn't feel different, you get every cent back. No questions.</p>
   <p class="b-soft-q b-r">Too late for you two? If there's still love there, it isn't.<br>Too tired for one more thing? Most moves take something <em>off</em> your plate.<br>Worried you'll have to shrink yourself? You keep your voice. You just stop carrying it all.</p>
 </div></section>
@@ -80,6 +91,21 @@ def body(hero, cta, tail, base):
 <script>(function(){{var els=document.querySelectorAll(".b-r");if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){{els.forEach(function(e){{e.classList.add("in")}});return}}var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add("in");io.unobserve(e.target)}}}})}},{{rootMargin:"0px 0px -4% 0px"}});els.forEach(function(e){{io.observe(e)}});var off=document.getElementById("b-offer");if(off){{new IntersectionObserver(function(es){{document.body.classList.toggle("at-offer",es[0].isIntersecting)}}).observe(off)}}}})();</script>
 
 {tail}
+<script>(function(){{var C=window.MW||{{}},P={{content_name:"The Magnetic Wife",content_ids:"magnetic-wife-v2",content_type:"product",value:C.value||27,currency:"USD",num_items:1}},started=false;
+function ph(n,p){{if(window.posthog&&posthog.capture)posthog.capture(n,p||P)}}
+function start(src){{if(started)return;started=true;var p=Object.assign({{checkout:src}},P);if(typeof fbq==="function")fbq("track","InitiateCheckout",p);ph("InitiateCheckout",p)}}
+function withUtm(url){{try{{var q=new URLSearchParams(location.search),u=new URL(url);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){{var v=q.get(k);if(v)u.searchParams.set(k,v)}});return u.toString()}}catch(e){{return url}}}}
+document.querySelectorAll("a[data-buy]").forEach(function(a){{a.addEventListener("click",function(){{ph("ClickedBuy")}})}});
+document.querySelectorAll("a[data-checkout-link]").forEach(function(a){{if(C.checkoutUrl)a.href=withUtm(C.checkoutUrl);a.addEventListener("click",function(){{start("whop-page")}})}});
+var box=document.getElementById("whop-checkout"),fb=document.getElementById("checkout-fallback");
+if(box&&C.plan&&typeof window.WhopElements==="function"){{var q=new URLSearchParams(location.search);try{{
+var co=window.WhopElements().checkout.create({{plan:C.plan,metadata:{{offer:"magnetic-wife",utm_content:q.get("utm_content")||"",utm_campaign:q.get("utm_campaign")||""}},returnUrl:location.origin+"{base}/thank-you/",
+onComplete:function(c){{if(!c||c.result!=="payment")return;location.href="{base}/thank-you/?status=succeeded"}}}});
+co.create("checkout",{{onReady:function(){{box.classList.add("on");if(fb)fb.hidden=true;ph("CheckoutLoaded")}},onError:function(e){{box.classList.remove("on");if(fb)fb.hidden=false;ph("CheckoutError",{{message:e&&e.message}})}}}}).mount(box);
+window.addEventListener("blur",function(){{setTimeout(function(){{var a=document.activeElement;if(a&&a.tagName==="IFRAME"&&box.contains(a))start("embedded")}},0)}});
+}}catch(e){{}}}}
+var ck=document.getElementById("checkout");if(ck&&"IntersectionObserver" in window){{var io=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{ph("ReachedCheckout");if(typeof fbq==="function")fbq("track","ViewContent",P);io.disconnect()}}}},{{threshold:.2}});io.observe(ck)}}
+}})();</script>
 """
 
 
@@ -107,7 +133,13 @@ CSS = """
 .b-close .b-big{margin-top:0}
 .b-price{font-family:var(--serif);font-weight:900;font-size:64px;line-height:1;margin:34px 0 18px;color:var(--ink)}
 .b-price small{display:block;margin-top:10px;font-family:var(--sans);font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:1px}
-.b-close .btn{border-radius:999px;box-shadow:0 12px 26px rgba(212,85,63,.35)}
+.b-close .btn{border-radius:999px;box-shadow:0 12px 26px rgba(212,85,63,.35);display:block;width:100%}
+.b-pay{background:#fff;border-radius:18px;padding:22px 18px 16px;box-shadow:0 20px 50px rgba(56,41,35,.12);text-align:left;margin:6px auto 0;max-width:560px}
+.b-pay-h{font-size:12.5px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--accent);text-align:center;margin-bottom:12px}
+#whop-checkout{display:none}#whop-checkout.on{display:block;min-height:420px}
+.b-assure{list-style:none;padding:0;margin:16px 0 0;font-size:14.5px;color:#4d3b33}
+.b-assure li{padding:8px 0 8px 26px;border-top:1px solid var(--line);position:relative}
+.b-assure li:before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
 .b-promise{font-family:var(--serif);font-style:italic;font-size:19px;color:#4d3b33;margin:16px 0 0}
 .b-soft-q{font-family:var(--serif);font-size:18px;line-height:1.7;color:#5b463c;margin:40px 0 0}
 .b-soft-q em{color:var(--accent)}
@@ -153,3 +185,18 @@ html{scroll-behavior:auto}
 .b-price small{text-wrap:balance}
 .b-soft-q,.b-promise,.b-line,.b-days p{text-wrap:balance}
 """
+
+
+def thanks(base, email):
+    return f"""<main class="simple"><div class="wrap c">
+<div class="kicker">Payment complete</div>
+<h1>Welcome. <em>Your 21 days start tonight.</em></h1>
+<p>Whop has emailed you a receipt and a link to your purchase. Open it to download all 7 pieces of The Magnetic Wife. Start with the Blueprint, then do Day 1 of the Quick Start this evening.</p>
+<p>Can't find the email? Check your spam folder, or log in at whop.com with the email you paid with. Any problem at all, write to <a href="mailto:{email}">{email}</a> and we'll sort it out.</p>
+</div></main>"""
+
+
+PURCHASE_JS = """<script>(function(){var C=window.MW||{},q=new URLSearchParams(location.search),K="mw:purchase-tracked";
+if(q.get("status")&&q.get("status")!=="succeeded")return;try{if(sessionStorage.getItem(K))return;sessionStorage.setItem(K,"1")}catch(e){}
+var p={content_name:"The Magnetic Wife",content_ids:"magnetic-wife-v2",content_type:"product",value:C.value||27,currency:"USD",num_items:1};
+if(typeof fbq==="function")fbq("track","Purchase",p);if(window.posthog&&posthog.capture)posthog.capture("Purchase",p);})();</script>"""

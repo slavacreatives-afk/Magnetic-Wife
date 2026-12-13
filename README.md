@@ -44,3 +44,5 @@ Same offer, sign-up and hero as `/magnetic-wife/`, laid out like the Not My Daug
 - Analytics: same PostHog events, plus `page_variant: b`
 
 **Update (Dec 14):** the story-led variant B is now the main page at `/magnetic-wife/` (and still at `/magnetic-wife-b/`). `python3 mw/build.py` builds B by default. The previous layout is kept at `/magnetic-wife-a/`; rebuild it with `MW_VARIANT=a MW_BASE=/magnetic-wife-a python3 mw/build.py`.
+
+**Checkout (Dec 14):** the story page sells The Magnetic Wife at $27 with Whop's embedded checkout (plan `plan_WF1A3HvacAifX`, set in `mw/config.js`), with Apple Pay and Google Pay. After payment buyers land on `/magnetic-wife/thank-you/`, which sends the Purchase event to Meta and PostHog.

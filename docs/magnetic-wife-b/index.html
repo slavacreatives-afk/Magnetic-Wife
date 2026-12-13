@@ -5,8 +5,8 @@
 <meta property="og:title" content="The Magnetic Wife | Be The Wife He Can't Stop Spoiling"><meta property="og:description" content="Your first shift in 3 days, the full change in 21: small daily moves for wives who want to feel pursued again, by doing less, not more.">
 <meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/c79a4609-7928-443b-a8cc-d0af11cc3db3.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,800;0,900;1,400;1,500;1,800;1,900&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/magnetic-wife-b/styles.css?v=479b399c">
-<script src="/magnetic-wife-b/config.js?v=479b399c"></script>
+<link rel="stylesheet" href="/magnetic-wife-b/styles.css?v=dd366e63">
+<script src="/magnetic-wife-b/config.js?v=dd366e63"></script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -44,8 +44,8 @@ posthog.register({offer:'magnetic-wife-v2',page_variant:'b'});
   <p class="hero-promise c">He books the table, picks the gift and remembers every date. All you do is say yes.</p>
   <script>(function(){var h=document.getElementById("hero-h1");if(!h)return;function go(){h.classList.add("go");window.removeEventListener("scroll",f)}function f(){if(h.getBoundingClientRect().top<window.innerHeight*.75)go()}var sc=document.querySelector(".scene");function g(){if(window.scrollY>30&&sc){sc.classList.add("go");window.removeEventListener("scroll",g)}}window.addEventListener("scroll",g,{passive:true});window.addEventListener("scroll",f,{passive:true});var m=document.querySelectorAll(".msg"),last=m[m.length-1];if(last)last.addEventListener("animationend",go);setTimeout(go,2500);})();</script>
 
-  <div class="b-cta"><button class="btn" type="button" data-ea>Yes, I want early access</button></div>
-  <div class="b-trust">No payment today · 3-Day Test Drive</div>
+  <div class="b-cta"><a class="btn" data-buy href="#checkout">Get The Magnetic Wife: $27</a></div>
+  <div class="b-trust">Instant access · Apple Pay &amp; Google Pay · 3-Day Test Drive</div>
 </div></header>
 
 <section class="b-story"><div class="wrap">
@@ -92,18 +92,27 @@ posthog.register({offer:'magnetic-wife-v2',page_variant:'b'});
   <p class="b-big b-r">This isn't about changing him.<em class="b-2">It's about giving him room to be the man who chose you.</em></p>
 </div></section>
 
-<section class="b-story b-close" id="b-offer"><div class="wrap">
+<section class="b-story b-close" id="offer"><div class="wrap">
   <p class="b-big b-r">You deserve to be the one<em class="b-2">who's taken care of.</em></p>
   <p class="b-line b-r">Let this be the last year you plan your own romance.</p>
-  <div class="b-price b-r">$27 <small>founding price · goes to $37 after launch week</small></div>
-  <button class="btn" type="button" data-ea>Yes, I want to feel chosen again</button>
+  <div class="b-price b-r">$27 <small>one time · founding price · instant access</small></div>
+  <div class="b-pay" id="checkout">
+    <div class="b-pay-h">Secure checkout</div>
+    <div id="whop-checkout"></div>
+    <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get The Magnetic Wife: $27</a></div>
+    <ul class="b-assure">
+      <li>Apple Pay, Google Pay, card or PayPal</li>
+      <li>Secure checkout by Whop. Your card details never touch our site</li>
+      <li>Instant access to all 7 pieces, one payment, no subscription</li>
+    </ul>
+  </div>
   <p class="b-promise">Try the first 3 days. If home doesn't feel different, you get every cent back. No questions.</p>
   <p class="b-soft-q b-r">Too late for you two? If there's still love there, it isn't.<br>Too tired for one more thing? Most moves take something <em>off</em> your plate.<br>Worried you'll have to shrink yourself? You keep your voice. You just stop carrying it all.</p>
 </div></section>
 
 <script>(function(){var els=document.querySelectorAll(".b-r");if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){els.forEach(function(e){e.classList.add("in")});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -4% 0px"});els.forEach(function(e){io.observe(e)});var off=document.getElementById("b-offer");if(off){new IntersectionObserver(function(es){document.body.classList.toggle("at-offer",es[0].isIntersecting)}).observe(off)}})();</script>
 
-<div class="sticky" id="sticky"><span>The Magnetic <i>Wife</i> · <b>$27</b></span><button class="btn sm" type="button" data-ea>Early access</button></div>
+<div class="sticky" id="sticky"><span>The Magnetic <i>Wife</i> · <b>$27</b></span><a class="btn sm" data-buy href="#checkout">Get it</a></div>
 
 <div class="modal" id="ea" role="dialog" aria-modal="true" aria-labelledby="ea-t" hidden>
   <div class="sheet">
@@ -137,11 +146,27 @@ posthog.register({offer:'magnetic-wife-v2',page_variant:'b'});
   </div>
 </div>
 
+<script>(function(){var C=window.MW||{},P={content_name:"The Magnetic Wife",content_ids:"magnetic-wife-v2",content_type:"product",value:C.value||27,currency:"USD",num_items:1},started=false;
+function ph(n,p){if(window.posthog&&posthog.capture)posthog.capture(n,p||P)}
+function start(src){if(started)return;started=true;var p=Object.assign({checkout:src},P);if(typeof fbq==="function")fbq("track","InitiateCheckout",p);ph("InitiateCheckout",p)}
+function withUtm(url){try{var q=new URLSearchParams(location.search),u=new URL(url);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){var v=q.get(k);if(v)u.searchParams.set(k,v)});return u.toString()}catch(e){return url}}
+document.querySelectorAll("a[data-buy]").forEach(function(a){a.addEventListener("click",function(){ph("ClickedBuy")})});
+document.querySelectorAll("a[data-checkout-link]").forEach(function(a){if(C.checkoutUrl)a.href=withUtm(C.checkoutUrl);a.addEventListener("click",function(){start("whop-page")})});
+var box=document.getElementById("whop-checkout"),fb=document.getElementById("checkout-fallback");
+if(box&&C.plan&&typeof window.WhopElements==="function"){var q=new URLSearchParams(location.search);try{
+var co=window.WhopElements().checkout.create({plan:C.plan,metadata:{offer:"magnetic-wife",utm_content:q.get("utm_content")||"",utm_campaign:q.get("utm_campaign")||""},returnUrl:location.origin+"/magnetic-wife-b/thank-you/",
+onComplete:function(c){if(!c||c.result!=="payment")return;location.href="/magnetic-wife-b/thank-you/?status=succeeded"}});
+co.create("checkout",{onReady:function(){box.classList.add("on");if(fb)fb.hidden=true;ph("CheckoutLoaded")},onError:function(e){box.classList.remove("on");if(fb)fb.hidden=false;ph("CheckoutError",{message:e&&e.message})}}).mount(box);
+window.addEventListener("blur",function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==="IFRAME"&&box.contains(a))start("embedded")},0)});
+}catch(e){}}
+var ck=document.getElementById("checkout");if(ck&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){ph("ReachedCheckout");if(typeof fbq==="function")fbq("track","ViewContent",P);io.disconnect()}},{threshold:.2});io.observe(ck)}
+})();</script>
 
 <footer class="foot"><div class="wrap">
 <div class="f-brand">The Magnetic <i>Wife</i></div>
 <p>This is a relationship guide, not therapy or counseling. Every marriage is different, and results vary. Research findings are summarized from the published studies named on this page, which did not test this product. If you feel unsafe or controlled in your relationship, please contact the National Domestic Violence Hotline: 1-800-799-7233 or thehotline.org.</p>
 <p><a href="mailto:slavacreatives@gmail.com">slavacreatives@gmail.com</a> · <a href="/magnetic-wife-b/privacy/">Privacy</a> · © 2026</p>
 </div></footer>
-<script src="/magnetic-wife-b/site.js?v=479b399c"></script>
+<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
+<script src="/magnetic-wife-b/site.js?v=dd366e63"></script>
 </body></html>

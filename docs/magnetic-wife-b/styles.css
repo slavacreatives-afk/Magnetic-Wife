@@ -221,7 +221,13 @@ form .btn{margin-top:20px}
 .b-close .b-big{margin-top:0}
 .b-price{font-family:var(--serif);font-weight:900;font-size:64px;line-height:1;margin:34px 0 18px;color:var(--ink)}
 .b-price small{display:block;margin-top:10px;font-family:var(--sans);font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:1px}
-.b-close .btn{border-radius:999px;box-shadow:0 12px 26px rgba(212,85,63,.35)}
+.b-close .btn{border-radius:999px;box-shadow:0 12px 26px rgba(212,85,63,.35);display:block;width:100%}
+.b-pay{background:#fff;border-radius:18px;padding:22px 18px 16px;box-shadow:0 20px 50px rgba(56,41,35,.12);text-align:left;margin:6px auto 0;max-width:560px}
+.b-pay-h{font-size:12.5px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--accent);text-align:center;margin-bottom:12px}
+#whop-checkout{display:none}#whop-checkout.on{display:block;min-height:420px}
+.b-assure{list-style:none;padding:0;margin:16px 0 0;font-size:14.5px;color:#4d3b33}
+.b-assure li{padding:8px 0 8px 26px;border-top:1px solid var(--line);position:relative}
+.b-assure li:before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
 .b-promise{font-family:var(--serif);font-style:italic;font-size:19px;color:#4d3b33;margin:16px 0 0}
 .b-soft-q{font-family:var(--serif);font-size:18px;line-height:1.7;color:#5b463c;margin:40px 0 0}
 .b-soft-q em{color:var(--accent)}
