@@ -208,7 +208,7 @@ form .btn{margin-top:20px}
 .b-pic figcaption em{font-style:italic;font-weight:500;color:#F4C5A5}
 .b-line{font-family:var(--serif);font-size:23px;line-height:1.45;color:var(--ink);margin:0 0 18px}
 .b-big{font-family:var(--serif);font-weight:800;font-size:31px;line-height:1.22;color:var(--ink);margin:30px 0 0}
-.b-big em{font-style:italic;font-weight:600;color:var(--accent)}
+.b-big em{font-style:italic;font-weight:600;color:var(--accent)}.b-big em.b-2{display:block;margin-top:.45em}
 .b-night{background:var(--ink)}
 .b-night .b-line,.b-night .b-big{color:#F1E6D8}
 .b-night .b-big em{color:#F4C5A5}

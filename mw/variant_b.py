@@ -29,7 +29,7 @@ def body(hero, cta, tail, base):
   <p class="b-line b-r">The texts at lunch.</p>
   <p class="b-line b-r">The Friday he planned.</p>
   <p class="b-line b-r">The way he looked at you across the table, like you were the only one in the room.</p>
-  <p class="b-big b-r">You didn't have to ask.<br><em>You were simply chosen.</em></p>
+  <p class="b-big b-r">You didn't have to ask.<em class="b-2">You were simply chosen.</em></p>
 </div></section>
 
 <section class="b-story b-night"><div class="wrap">
@@ -47,7 +47,7 @@ def body(hero, cta, tail, base):
   <p class="b-line b-r">You planned the date night, and still felt like the organizer.</p>
   <p class="b-line b-r">You had the talk, and felt more alone than before.</p>
   <p class="b-line b-r">You dropped the hints, and he missed every one.</p>
-  <p class="b-big b-r">It was never about trying harder.<br><em>It's about letting him back in.</em></p>
+  <p class="b-big b-r">It was never about trying harder.<em class="b-2">It's about letting him back in.</em></p>
 </div></section>
 
 <section class="b-story b-blush"><div class="wrap">
@@ -65,11 +65,11 @@ def body(hero, cta, tail, base):
   <p class="b-line b-r">The Magnetic Wife is 21 days of tiny moves, about 10 minutes each.</p>
   <p class="b-line b-r">You hand a little back. You let him in. You let yourself receive.</p>
   <p class="b-line b-r">He doesn't need to read a thing. He'll just feel it.</p>
-  <p class="b-big b-r">This isn't about changing him.<br><em>It's about giving him room to be the man who chose you.</em></p>
+  <p class="b-big b-r">This isn't about changing him.<em class="b-2">It's about giving him room to be the man who chose you.</em></p>
 </div></section>
 
 <section class="b-story b-close" id="b-offer"><div class="wrap">
-  <p class="b-big b-r">You deserve to be the one<br><em>who's taken care of.</em></p>
+  <p class="b-big b-r">You deserve to be the one<em class="b-2">who's taken care of.</em></p>
   <p class="b-line b-r">Let this be the last year you plan your own romance.</p>
   <div class="b-price b-r">$27 <small>founding price · goes to $37 after launch week</small></div>
   {C("Yes, I want to feel chosen again")}
@@ -94,7 +94,7 @@ CSS = """
 .b-pic figcaption em{font-style:italic;font-weight:500;color:#F4C5A5}
 .b-line{font-family:var(--serif);font-size:23px;line-height:1.45;color:var(--ink);margin:0 0 18px}
 .b-big{font-family:var(--serif);font-weight:800;font-size:31px;line-height:1.22;color:var(--ink);margin:30px 0 0}
-.b-big em{font-style:italic;font-weight:600;color:var(--accent)}
+.b-big em{font-style:italic;font-weight:600;color:var(--accent)}.b-big em.b-2{display:block;margin-top:.45em}
 .b-night{background:var(--ink)}
 .b-night .b-line,.b-night .b-big{color:#F1E6D8}
 .b-night .b-big em{color:#F4C5A5}
