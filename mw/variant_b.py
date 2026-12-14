@@ -76,15 +76,21 @@ def body(hero, cta, tail, base):
   <div class="b-price b-r">$27 <small>one time · founding price · instant access</small></div>
   <div class="b-pay" id="checkout">
     <div class="b-pay-h">Secure checkout</div>
+    <p class="b-pay-t">Tonight could be <em>Day 1.</em></p>
+    <ul class="b-pay-get">
+      <li>Every move for 21 days, word for word</li>
+      <li>A 2-minute version for the hard days</li>
+      <li>A plan if he doesn't notice at first</li>
+    </ul>
     <div id="whop-checkout"></div>
     <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get The Magnetic Wife: $27</a></div>
+    <div class="b-seal"><b>3-Day Test Drive</b><span>Do the first 3 days. If home doesn't feel different, email us and get every cent back. You keep everything.</span></div>
     <ul class="b-assure">
-      <li>Apple Pay, Google Pay, card or PayPal</li>
-      <li>Secure checkout by Whop. Your card details never touch our site</li>
-      <li>Instant access to all 7 pieces, one payment, no subscription</li>
+      <li><b>Just for you.</b> It arrives in your inbox. He never has to see it or know.</li>
+      <li><b>Instant access</b> to all 7 pieces. One payment, no subscription.</li>
+      <li><b>Secure checkout by Whop.</b> Apple Pay, Google Pay, card or PayPal.</li>
     </ul>
   </div>
-  <p class="b-promise">Try the first 3 days. If home doesn't feel different, you get every cent back. No questions.</p>
   <p class="b-soft-q b-r">Too late for you two? If there's still love there, it isn't.<br>Too tired for one more thing? Most moves take something <em>off</em> your plate.<br>Worried you'll have to shrink yourself? You keep your voice. You just stop carrying it all.</p>
 </div></section>
 
@@ -138,6 +144,15 @@ CSS = """
 .b-pay{background:#fff;border-radius:18px;padding:22px 18px 16px;box-shadow:0 20px 50px rgba(56,41,35,.12);text-align:left;margin:6px auto 0;max-width:560px}
 .b-pay-h{font-size:12.5px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--accent);text-align:center;margin-bottom:12px}
 #whop-checkout{display:none}#whop-checkout.on{display:block;min-height:420px}
+.b-pay-t{font-family:var(--serif);font-weight:800;font-size:clamp(24px,6.6vw,30px);line-height:1.15;text-align:center;margin:0 0 12px;color:var(--ink)}
+.b-pay-t em{font-style:italic;font-weight:600;color:var(--accent)}
+.b-pay-get{list-style:none;padding:0;margin:0 auto 18px;max-width:22em;font-family:var(--serif);font-size:17px;line-height:1.4;color:var(--ink)}
+.b-pay-get li{padding:4px 0 4px 26px;position:relative}
+.b-pay-get li:before{content:"♥";position:absolute;left:2px;color:var(--accent);font-size:14px;top:6px}
+.b-seal{margin:18px 0 0;background:#FFF8ED;border:2px dashed var(--gold);border-radius:14px;padding:14px 16px;text-align:center}
+.b-seal b{display:block;font-family:var(--serif);font-weight:800;font-size:19px;color:var(--ink);margin-bottom:4px}
+.b-seal span{font-size:14.5px;line-height:1.45;color:#4d3b33}
+.b-assure b{color:var(--ink)}
 .b-assure{list-style:none;padding:0;margin:16px 0 0;font-size:14.5px;color:#4d3b33}
 .b-assure li{padding:8px 0 8px 26px;border-top:1px solid var(--line);position:relative}
 .b-assure li:before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
