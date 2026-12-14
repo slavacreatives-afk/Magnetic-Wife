@@ -105,7 +105,7 @@ function withUtm(url){{try{{var q=new URLSearchParams(location.search),u=new URL
 document.querySelectorAll("a[data-buy]").forEach(function(a){{a.addEventListener("click",function(){{ph("ClickedBuy")}})}});
 document.querySelectorAll("a[data-checkout-link]").forEach(function(a){{if(C.checkoutUrl)a.href=withUtm(C.checkoutUrl);a.addEventListener("click",function(){{start("whop-page")}})}});
 var box=document.getElementById("whop-checkout"),fb=document.getElementById("checkout-fallback"),tries=0;
-function mount(){{if(!box||!C.plan)return;if(typeof window.WhopElements!=="function"){{if(++tries<60)setTimeout(mount,100);return}}var q=new URLSearchParams(location.search);try{{
+function mount(){{if(!box||!C.plan)return;if(typeof window.WhopElements!=="function"){{if(++tries<250)setTimeout(mount,tries<50?100:200);else if(fb)fb.style.display="";return}}var q=new URLSearchParams(location.search);try{{
 var co=window.WhopElements().checkout.create({{plan:C.plan,metadata:{{offer:"magnetic-wife",utm_content:q.get("utm_content")||"",utm_campaign:q.get("utm_campaign")||""}},returnUrl:location.origin+"{base}/thank-you/",
 onComplete:function(c){{if(!c||c.result!=="payment")return;try{{sessionStorage.setItem("mw:paid","1")}}catch(e){{}}location.href="{base}/thank-you/?status=succeeded"}}}});
 co.create("checkout",{{onReady:function(){{box.classList.add("on");if(fb)fb.hidden=true;ph("CheckoutLoaded")}},onError:function(e){{box.classList.remove("on");if(fb)fb.hidden=false;ph("CheckoutError",{{message:e&&e.message}})}}}}).mount(box);

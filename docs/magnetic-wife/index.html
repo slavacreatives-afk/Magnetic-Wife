@@ -5,8 +5,8 @@
 <meta property="og:title" content="The Magnetic Wife | Be The Wife He Can't Stop Spoiling"><meta property="og:description" content="Your first shift in 3 days, the full change in 21: small daily moves for wives who want to feel pursued again, by doing less, not more.">
 <meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/c79a4609-7928-443b-a8cc-d0af11cc3db3.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,800;0,900;1,400;1,500;1,800;1,900&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/magnetic-wife/styles.css?v=b7cacb51">
-<script src="/magnetic-wife/config.js?v=b7cacb51"></script>
+<link rel="stylesheet" href="/magnetic-wife/styles.css?v=a9e0cdeb">
+<script src="/magnetic-wife/config.js?v=a9e0cdeb"></script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -169,7 +169,7 @@ function withUtm(url){try{var q=new URLSearchParams(location.search),u=new URL(u
 document.querySelectorAll("a[data-buy]").forEach(function(a){a.addEventListener("click",function(){ph("ClickedBuy")})});
 document.querySelectorAll("a[data-checkout-link]").forEach(function(a){if(C.checkoutUrl)a.href=withUtm(C.checkoutUrl);a.addEventListener("click",function(){start("whop-page")})});
 var box=document.getElementById("whop-checkout"),fb=document.getElementById("checkout-fallback"),tries=0;
-function mount(){if(!box||!C.plan)return;if(typeof window.WhopElements!=="function"){if(++tries<60)setTimeout(mount,100);return}var q=new URLSearchParams(location.search);try{
+function mount(){if(!box||!C.plan)return;if(typeof window.WhopElements!=="function"){if(++tries<250)setTimeout(mount,tries<50?100:200);else if(fb)fb.style.display="";return}var q=new URLSearchParams(location.search);try{
 var co=window.WhopElements().checkout.create({plan:C.plan,metadata:{offer:"magnetic-wife",utm_content:q.get("utm_content")||"",utm_campaign:q.get("utm_campaign")||""},returnUrl:location.origin+"/magnetic-wife/thank-you/",
 onComplete:function(c){if(!c||c.result!=="payment")return;try{sessionStorage.setItem("mw:paid","1")}catch(e){}location.href="/magnetic-wife/thank-you/?status=succeeded"}});
 co.create("checkout",{onReady:function(){box.classList.add("on");if(fb)fb.hidden=true;ph("CheckoutLoaded")},onError:function(e){box.classList.remove("on");if(fb)fb.hidden=false;ph("CheckoutError",{message:e&&e.message})}}).mount(box);
@@ -184,6 +184,6 @@ var ck=document.getElementById("checkout");if(ck&&"IntersectionObserver" in wind
 <p>This is a relationship guide, not therapy or counseling. Every marriage is different, and results vary. Research findings are summarized from the published studies named on this page, which did not test this product. If you feel unsafe or controlled in your relationship, please contact the National Domestic Violence Hotline: 1-800-799-7233 or thehotline.org.</p>
 <p><a href="mailto:slavacreatives@gmail.com">slavacreatives@gmail.com</a> · <a href="/magnetic-wife/privacy/">Privacy</a> · © 2026</p>
 </div></footer>
-<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
-<script src="/magnetic-wife/site.js?v=b7cacb51"></script>
+<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements defer></script>
+<script src="/magnetic-wife/site.js?v=a9e0cdeb"></script>
 </body></html>

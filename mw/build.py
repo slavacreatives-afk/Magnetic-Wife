@@ -631,7 +631,7 @@ for f in (ROOT / "img").glob("*.webp"):
 TITLE = f"{NAME} | Be The Wife He Can't Stop Spoiling"
 DESC = "Your first shift in 3 days, the full change in 21: small daily moves for wives who want to feel pursued again, by doing less, not more."
 if os.environ.get("MW_VARIANT", "b") == "b":
-    write("index.html", page(TITLE, DESC, INDEX, scripts=f'<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>\n<script src="{BASE}/site.js?v={VERSION}"></script>'))
+    write("index.html", page(TITLE, DESC, INDEX, scripts=f'<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements defer></script>\n<script src="{BASE}/site.js?v={VERSION}"></script>'))
     write("thank-you/index.html", page(f"Payment complete | {NAME}", "Your purchase is confirmed.", variant_b.thanks(BASE, EMAIL), scripts=variant_b.PURCHASE_JS).replace("<head>", '<head><meta name="robots" content="noindex">', 1))
 else:
     write("index.html", page(TITLE, DESC, INDEX, scripts=f'<script src="{BASE}/site.js?v={VERSION}"></script>'))
