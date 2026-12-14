@@ -53,7 +53,7 @@ src="https://www.facebook.com/tr?id={PID}&ev=PageView&noscript=1"
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,800;0,900;1,400;1,500;1,800;1,900&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
 
 
-def page(title, desc, body, scripts=""):
+def page(title, desc, body, scripts="", head=""):
     v = VERSION
     return f"""<!doctype html>
 <html lang="en-US"><head>
@@ -63,7 +63,7 @@ def page(title, desc, body, scripts=""):
 <meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/c79a4609-7928-443b-a8cc-d0af11cc3db3.webp">
 {FONTS}
 <link rel="stylesheet" href="{BASE}/styles.css?v={v}">
-<script src="{BASE}/config.js?v={v}"></script>
+{head}<script src="{BASE}/config.js?v={v}"></script>
 {PIXEL}
 {PINTEREST}
 {POSTHOG}
@@ -98,7 +98,7 @@ INDEX = f"""
 
 <header class="hero" id="top"><div class="wrap">
   <figure class="scene">
-    <img class="scene-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/hf_20261213_221412_dceccc55-0d16-4db6-aa81-1ba458110aef.png" width="896" height="1120" fetchpriority="high" decoding="async" alt="A candlelit table for two with a rose, a small gift and a card that says For you">
+    <img class="scene-img" src="{BASE}/img/hero-dinner-table.webp" width="720" height="900" fetchpriority="high" decoding="async" alt="A candlelit table for two with a rose, a small gift and a card that says For you">
     <div class="msgs" aria-label="Messages from him">
       <div class="msg"><span class="who">Him ❤️</span>Booked us a table at 8. Wear the blue dress.</div>
       <div class="msg"><span class="who">Him ❤️</span>Saw this and thought of you 🌹</div>
@@ -631,7 +631,7 @@ for f in (ROOT / "img").glob("*.webp"):
 TITLE = f"{NAME} | Be The Wife He Can't Stop Spoiling"
 DESC = "Your first shift in 3 days, the full change in 21: small daily moves for wives who want to feel pursued again, by doing less, not more."
 if os.environ.get("MW_VARIANT", "b") == "b":
-    write("index.html", page(TITLE, DESC, INDEX, scripts=f'<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements defer></script>\n<script src="{BASE}/site.js?v={VERSION}"></script>'))
+    write("index.html", page(TITLE, DESC, INDEX, head=f'<link rel="preload" as="image" href="{BASE}/img/hero-dinner-table.webp" type="image/webp" fetchpriority="high">\n', scripts=f'<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements defer></script>\n<script src="{BASE}/site.js?v={VERSION}"></script>'))
     write("thank-you/index.html", page(f"Payment complete | {NAME}", "Your purchase is confirmed.", variant_b.thanks(BASE, EMAIL), scripts=variant_b.PURCHASE_JS).replace("<head>", '<head><meta name="robots" content="noindex">', 1))
 else:
     write("index.html", page(TITLE, DESC, INDEX, scripts=f'<script src="{BASE}/site.js?v={VERSION}"></script>'))

@@ -3,10 +3,10 @@ feelings, no stats or boxes). Same hero, sign-up and tracking as the main page.
 Imported by mw/build.py when MW_VARIANT=b. Images are set in IMG below."""
 
 IMG = {
-    "phone": "https://d8j0ntlcm91z4.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/hf_20261213_230804_e5d8111d-614a-4aaa-98d2-332aa92c73c9.png",
-    "roses": "https://d8j0ntlcm91z4.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/hf_20261213_230803_8fb4d000-fb06-430f-891d-69feea82316a.png",
-    "table": "https://d8j0ntlcm91z4.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/hf_20261213_230803_8e8ed190-d73e-4afa-8003-a82e8bfc4ba9.png",
-    "gift": "https://d8j0ntlcm91z4.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/hf_20261213_230803_c1ef05e0-b152-4e22-95cf-52948a33cd6b.png",
+    "phone": "/img/phone-coffee.webp",
+    "roses": "/img/roses-box.webp",
+    "table": "/img/desk-late-night.webp",
+    "gift": "/img/gift-on-bed.webp",
 }
 
 
@@ -18,7 +18,7 @@ def body(hero, cta, tail, base):
 
     def pic(key, alt, line, dark=False):
         cls = "b-pic dark" if dark else "b-pic"
-        return f'''<figure class="{cls} b-r"><img src="{I[key]}" alt="{alt}" loading="lazy" decoding="async" width="896" height="1120"><figcaption>{line}</figcaption></figure>'''
+        return f'''<figure class="{cls} b-r"><img src="{base}{I[key]}" alt="{alt}" loading="lazy" decoding="async" width="720" height="900"><figcaption>{line}</figcaption></figure>'''
 
     return f"""
 {hero}
