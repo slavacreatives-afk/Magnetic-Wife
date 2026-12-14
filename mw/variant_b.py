@@ -100,14 +100,14 @@ def body(hero, cta, tail, base):
 {tail}
 <script>(function(){{var C=window.MW||{{}},P={{content_name:"The Magnetic Wife",content_ids:"magnetic-wife-v2",content_type:"product",value:C.value||27,currency:"USD",num_items:1}},started=false;
 function ph(n,p){{if(window.posthog&&posthog.capture)posthog.capture(n,p||P)}}
-function start(src){{if(started)return;started=true;var p=Object.assign({{checkout:src}},P);if(typeof fbq==="function")fbq("track","InitiateCheckout",p);ph("InitiateCheckout",p)}}
+function start(src){{if(started)return;started=true;var p=Object.assign({{checkout:src}},P);if(typeof fbq==="function")fbq("track","InitiateCheckout",p);ph("InitiateCheckout",p);if(typeof pintrk==="function")pintrk("track","addtocart",{{value:P.value,currency:"USD",order_quantity:1,product_id:"magnetic-wife",product_name:"The Magnetic Wife"}})}}
 function withUtm(url){{try{{var q=new URLSearchParams(location.search),u=new URL(url);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){{var v=q.get(k);if(v)u.searchParams.set(k,v)}});return u.toString()}}catch(e){{return url}}}}
 document.querySelectorAll("a[data-buy]").forEach(function(a){{a.addEventListener("click",function(){{ph("ClickedBuy")}})}});
 document.querySelectorAll("a[data-checkout-link]").forEach(function(a){{if(C.checkoutUrl)a.href=withUtm(C.checkoutUrl);a.addEventListener("click",function(){{start("whop-page")}})}});
 var box=document.getElementById("whop-checkout"),fb=document.getElementById("checkout-fallback"),tries=0;
 function mount(){{if(!box||!C.plan)return;if(typeof window.WhopElements!=="function"){{if(++tries<60)setTimeout(mount,100);return}}var q=new URLSearchParams(location.search);try{{
 var co=window.WhopElements().checkout.create({{plan:C.plan,metadata:{{offer:"magnetic-wife",utm_content:q.get("utm_content")||"",utm_campaign:q.get("utm_campaign")||""}},returnUrl:location.origin+"{base}/thank-you/",
-onComplete:function(c){{if(!c||c.result!=="payment")return;location.href="{base}/thank-you/?status=succeeded"}}}});
+onComplete:function(c){{if(!c||c.result!=="payment")return;try{{sessionStorage.setItem("mw:paid","1")}}catch(e){{}}location.href="{base}/thank-you/?status=succeeded"}}}});
 co.create("checkout",{{onReady:function(){{box.classList.add("on");if(fb)fb.hidden=true;ph("CheckoutLoaded")}},onError:function(e){{box.classList.remove("on");if(fb)fb.hidden=false;ph("CheckoutError",{{message:e&&e.message}})}}}}).mount(box);
 window.addEventListener("blur",function(){{setTimeout(function(){{var a=document.activeElement;if(a&&a.tagName==="IFRAME"&&box.contains(a))start("embedded")}},0)}});
 }}catch(e){{}}}}
@@ -223,4 +223,5 @@ def thanks(base, email):
 PURCHASE_JS = """<script>(function(){var C=window.MW||{},q=new URLSearchParams(location.search),K="mw:purchase-tracked";
 if(q.get("status")&&q.get("status")!=="succeeded")return;try{if(sessionStorage.getItem(K))return;sessionStorage.setItem(K,"1")}catch(e){}
 var p={content_name:"The Magnetic Wife",content_ids:"magnetic-wife-v2",content_type:"product",value:C.value||27,currency:"USD",num_items:1};
-if(typeof fbq==="function")fbq("track","Purchase",p);if(window.posthog&&posthog.capture)posthog.capture("Purchase",p);})();</script>"""
+if(typeof fbq==="function")fbq("track","Purchase",p);if(window.posthog&&posthog.capture)posthog.capture("Purchase",p);
+if(typeof pintrk==="function")pintrk("track","checkout",{value:p.value,currency:"USD",order_quantity:1,product_id:"magnetic-wife",product_name:"The Magnetic Wife"});})();</script>"""

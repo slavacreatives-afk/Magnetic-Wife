@@ -7,6 +7,9 @@ BASE is the path the site is served under:
   "/mornings"  -> happyspousehappyhouse.love/mornings/ (built into docs/mornings/)
   ""           -> its own subdomain (set OUT to that repo's docs/ and DOMAIN to the subdomain)
 """
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from pinterest_tag import PINTEREST
 import hashlib
 import pathlib
 import re
@@ -60,6 +63,7 @@ def page(title, desc, body, scripts="", extra_head=""):
 <link rel="stylesheet" href="{BASE}/styles.css?v={v}">
 <script src="{BASE}/config.js?v={v}"></script>
 {PIXEL}
+{PINTEREST}
 {POSTHOG}
 {extra_head}
 </head><body>

@@ -7,6 +7,9 @@ Served at happyspousehappyhouse.love/magnetic-wife/ (built into docs/magnetic-wi
 Ads link with ?utm_content=a (His Favorite Person) or ?utm_content=b (Do less, be cherished more);
 the page swaps its headline to match.
 """
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from pinterest_tag import PINTEREST
 import hashlib
 import shutil
 import pathlib
@@ -62,6 +65,7 @@ def page(title, desc, body, scripts=""):
 <link rel="stylesheet" href="{BASE}/styles.css?v={v}">
 <script src="{BASE}/config.js?v={v}"></script>
 {PIXEL}
+{PINTEREST}
 {POSTHOG}
 </head><body>
 {body}

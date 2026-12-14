@@ -3,6 +3,9 @@
 Run:  python3 build.py
 Edit checkout and pixel settings in config.js.
 """
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
+from pinterest_tag import PINTEREST
 import hashlib
 import pathlib
 
@@ -65,6 +68,7 @@ def page(title, desc, body, extra_head="", scripts=""):
 <script src="/config.js?v={v}"></script>
 {PIXEL}
 {XPIXEL}
+{PINTEREST}
 {POSTHOG}
 {extra_head}
 </head><body>

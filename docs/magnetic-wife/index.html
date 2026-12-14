@@ -5,8 +5,8 @@
 <meta property="og:title" content="The Magnetic Wife | Be The Wife He Can't Stop Spoiling"><meta property="og:description" content="Your first shift in 3 days, the full change in 21: small daily moves for wives who want to feel pursued again, by doing less, not more.">
 <meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/c79a4609-7928-443b-a8cc-d0af11cc3db3.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,800;0,900;1,400;1,500;1,800;1,900&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/magnetic-wife/styles.css?v=0f568dc6">
-<script src="/magnetic-wife/config.js?v=0f568dc6"></script>
+<link rel="stylesheet" href="/magnetic-wife/styles.css?v=70a7a939">
+<script src="/magnetic-wife/config.js?v=70a7a939"></script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -24,6 +24,15 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=2606152179826950&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<!-- Pinterest Tag -->
+<meta name="p:domain_verify" content="50e8be9c7fed30f0105571d95e734a6c"/>
+<script>
+!function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
+pintrk('load','2612776226784');
+pintrk('page');
+</script>
+<noscript><img height="1" width="1" style="display:none;" alt="" src="https://ct.pinterest.com/v3/?event=init&tid=2612776226784&noscript=1"/></noscript>
+<!-- End Pinterest Tag -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag onFeatureFlags identify alias people.set set_config startSessionRecording stopSessionRecording".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_u4yTJdPRtrfErK5gcQgZyzvfGNVhX7j3mkUykJiTHY9i',{api_host:'https://us.i.posthog.com',defaults:'2025-05-24',person_profiles:'identified_only',capture_pageview:true,capture_pageleave:true});
@@ -155,14 +164,14 @@ posthog.register({offer:'magnetic-wife-v2',page_variant:'b'});
 
 <script>(function(){var C=window.MW||{},P={content_name:"The Magnetic Wife",content_ids:"magnetic-wife-v2",content_type:"product",value:C.value||27,currency:"USD",num_items:1},started=false;
 function ph(n,p){if(window.posthog&&posthog.capture)posthog.capture(n,p||P)}
-function start(src){if(started)return;started=true;var p=Object.assign({checkout:src},P);if(typeof fbq==="function")fbq("track","InitiateCheckout",p);ph("InitiateCheckout",p)}
+function start(src){if(started)return;started=true;var p=Object.assign({checkout:src},P);if(typeof fbq==="function")fbq("track","InitiateCheckout",p);ph("InitiateCheckout",p);if(typeof pintrk==="function")pintrk("track","addtocart",{value:P.value,currency:"USD",order_quantity:1,product_id:"magnetic-wife",product_name:"The Magnetic Wife"})}
 function withUtm(url){try{var q=new URLSearchParams(location.search),u=new URL(url);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){var v=q.get(k);if(v)u.searchParams.set(k,v)});return u.toString()}catch(e){return url}}
 document.querySelectorAll("a[data-buy]").forEach(function(a){a.addEventListener("click",function(){ph("ClickedBuy")})});
 document.querySelectorAll("a[data-checkout-link]").forEach(function(a){if(C.checkoutUrl)a.href=withUtm(C.checkoutUrl);a.addEventListener("click",function(){start("whop-page")})});
 var box=document.getElementById("whop-checkout"),fb=document.getElementById("checkout-fallback"),tries=0;
 function mount(){if(!box||!C.plan)return;if(typeof window.WhopElements!=="function"){if(++tries<60)setTimeout(mount,100);return}var q=new URLSearchParams(location.search);try{
 var co=window.WhopElements().checkout.create({plan:C.plan,metadata:{offer:"magnetic-wife",utm_content:q.get("utm_content")||"",utm_campaign:q.get("utm_campaign")||""},returnUrl:location.origin+"/magnetic-wife/thank-you/",
-onComplete:function(c){if(!c||c.result!=="payment")return;location.href="/magnetic-wife/thank-you/?status=succeeded"}});
+onComplete:function(c){if(!c||c.result!=="payment")return;try{sessionStorage.setItem("mw:paid","1")}catch(e){}location.href="/magnetic-wife/thank-you/?status=succeeded"}});
 co.create("checkout",{onReady:function(){box.classList.add("on");if(fb)fb.hidden=true;ph("CheckoutLoaded")},onError:function(e){box.classList.remove("on");if(fb)fb.hidden=false;ph("CheckoutError",{message:e&&e.message})}}).mount(box);
 window.addEventListener("blur",function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==="IFRAME"&&box.contains(a))start("embedded")},0)});
 }catch(e){}}
@@ -176,5 +185,5 @@ var ck=document.getElementById("checkout");if(ck&&"IntersectionObserver" in wind
 <p><a href="mailto:slavacreatives@gmail.com">slavacreatives@gmail.com</a> · <a href="/magnetic-wife/privacy/">Privacy</a> · © 2026</p>
 </div></footer>
 <script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
-<script src="/magnetic-wife/site.js?v=0f568dc6"></script>
+<script src="/magnetic-wife/site.js?v=70a7a939"></script>
 </body></html>
