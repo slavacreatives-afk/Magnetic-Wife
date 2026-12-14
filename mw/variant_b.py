@@ -23,7 +23,7 @@ def body(hero, cta, tail, base):
     return f"""
 {hero}
   <div class="b-cta">{C()}</div>
-  <div class="b-trust">Instant access · Apple Pay &amp; Google Pay · 3-Day Test Drive</div>
+  <div class="b-trust">Instant access · Apple Pay &amp; Google Pay · 30-day money-back promise</div>
 </div></header>
 
 <section class="b-story"><div class="wrap">
@@ -82,9 +82,10 @@ def body(hero, cta, tail, base):
       <li>A 2-minute version for the hard days</li>
       <li>A plan if he doesn't notice at first</li>
     </ul>
+    <div class="b-seal b-seal-top"><span class="b-shield" aria-hidden="true">🛡</span><b>The Love-It-or-It's-Free Promise</b><span>Try it for 30 days. If it's not for you, reply to your receipt email and get every cent back. No questions, no forms, and you keep everything.</span></div>
     <div id="whop-checkout"></div>
     <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get The Magnetic Wife: $27</a></div>
-    <div class="b-seal"><b>3-Day Test Drive</b><span>Do the first 3 days. If home doesn't feel different, email us and get every cent back. You keep everything.</span></div>
+    <p class="b-protect">Protected by our 30-day Love-It-or-It's-Free Promise.</p>
     <ul class="b-assure">
       <li><b>Just for you.</b> It arrives in your inbox. He never has to see it or know.</li>
       <li><b>Instant access</b> to all 7 pieces. One payment, no subscription.</li>
@@ -150,6 +151,8 @@ CSS = """
 .b-pay-get li{padding:4px 0 4px 26px;position:relative}
 .b-pay-get li:before{content:"♥";position:absolute;left:2px;color:var(--accent);font-size:14px;top:6px}
 .b-seal{margin:18px 0 0;background:#FFF8ED;border:2px dashed var(--gold);border-radius:14px;padding:14px 16px;text-align:center}
+.b-seal-top{margin:0 0 18px}.b-shield{display:block;font-size:26px;line-height:1;margin-bottom:6px}
+.b-protect{text-align:center;font-family:var(--serif);font-style:italic;font-size:15px;color:#5b463c;margin:12px 0 0}
 .b-seal b{display:block;font-family:var(--serif);font-weight:800;font-size:19px;color:var(--ink);margin-bottom:4px}
 .b-seal span{font-size:14.5px;line-height:1.45;color:#4d3b33}
 .b-assure b{color:var(--ink)}
