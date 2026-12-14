@@ -98,7 +98,7 @@ INDEX = f"""
 
 <header class="hero" id="top"><div class="wrap">
   <figure class="scene">
-    <img class="scene-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/hf_20261213_221412_dceccc55-0d16-4db6-aa81-1ba458110aef.png" width="1080" height="1350" fetchpriority="high" alt="A candlelit table for two with a rose, a small gift and a card that says For you">
+    <img class="scene-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/hf_20261213_221412_dceccc55-0d16-4db6-aa81-1ba458110aef.png" width="896" height="1120" fetchpriority="high" decoding="async" alt="A candlelit table for two with a rose, a small gift and a card that says For you">
     <div class="msgs" aria-label="Messages from him">
       <div class="msg"><span class="who">Him ❤️</span>Booked us a table at 8. Wear the blue dress.</div>
       <div class="msg"><span class="who">Him ❤️</span>Saw this and thought of you 🌹</div>

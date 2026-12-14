@@ -18,7 +18,7 @@ def body(hero, cta, tail, base):
 
     def pic(key, alt, line, dark=False):
         cls = "b-pic dark" if dark else "b-pic"
-        return f'''<figure class="{cls} b-r"><img src="{I[key]}" alt="{alt}" loading="lazy" decoding="async" width="1080" height="1350"><figcaption>{line}</figcaption></figure>'''
+        return f'''<figure class="{cls} b-r"><img src="{I[key]}" alt="{alt}" loading="lazy" decoding="async" width="896" height="1120"><figcaption>{line}</figcaption></figure>'''
 
     return f"""
 {hero}
@@ -198,6 +198,7 @@ CSS = """
 .b-close .btn,.b-cta .btn{letter-spacing:1.6px;text-wrap:balance}
 body.at-offer .sticky{transform:translateY(110%)!important}
 html{scroll-behavior:auto}
+@media (max-width:700px) and (orientation:portrait){.scene{max-width:min(84vw,380px);margin-bottom:14px}.scene-img{max-height:44svh}.msgs{left:10px;right:10px;bottom:10px;gap:6px}.msg{font-size:13.5px;padding:7px 11px 8px}.msg .who{font-size:10.5px}.hero{padding-top:12px}.hero h1{font-size:clamp(32px,10vw,40px);margin:2px auto 12px}.hero-promise{font-size:17px;margin-bottom:12px}.scene-cta{margin-top:0}}
 @media (orientation:landscape) and (max-height:560px){.scene-img,.b-pic img{max-height:88svh}.b-pic figcaption{font-size:28px}}
 @media (min-width:1100px){.b-story .wrap{max-width:680px}}
 
