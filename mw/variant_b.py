@@ -13,7 +13,7 @@ IMG = {
 def body(hero, cta, tail, base):
     def C(text="Get The Magnetic Wife: $27"):
         return f'<a class="btn" data-buy href="#checkout">{text}</a>'
-    tail = tail.replace('<div class="sticky" id="sticky"><span>The Magnetic <i>Wife</i> · <b>$27</b></span><button class="btn sm" type="button" data-ea>Early access</button></div>', '<div class="sticky" id="sticky"><span class="st-t"><b>Feel chosen again</b><small>$27 · instant access</small></span><a class="btn sm" data-buy href="#checkout">Get it</a></div>')
+    tail = tail.replace('<div class="sticky" id="sticky"><span>The Magnetic <i>Wife</i> · <b>$27</b></span><button class="btn sm" type="button" data-ea>Early access</button></div>', '<div class="sticky" id="sticky"><span class="st-t"><b>Be the one he spoils</b><small>$27 · instant access</small></span><a class="btn sm" data-buy href="#checkout">Get it</a></div>')
     I = IMG
 
     def pic(key, alt, line, dark=False):
