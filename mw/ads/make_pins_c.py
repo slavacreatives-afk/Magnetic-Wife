@@ -44,6 +44,18 @@ PINS = {
  <p style="font:500 30px/1.4 AS;margin:42px auto 0;color:#F4C5A5">One of 21 tiny moves that hand the planning back.</p>
  <div class="brand" style="color:#FFF8ED">The Magnetic <i style="color:#F4C5A5">Wife</i></div>
 </div>""",
+"P3_say_this_instead": f"""
+<div class="c" style="background:#FFF8ED;text-align:center">
+ <div class="k">Save this for tonight</div>
+ <h1 style="font:800 132px/1.02 PF;margin-top:50px;letter-spacing:-1px">Say this<br><i style="color:#C25E47">instead.</i></h1>
+ <div style="margin-top:90px;display:grid;gap:40px;text-align:left">
+  <div style="background:#fff;border-radius:28px;padding:36px 36px;box-shadow:0 14px 34px rgba(56,41,35,.10)"><div style="font:500 32px/1.3 AS;color:#9a8478;text-decoration:line-through;text-decoration-color:rgba(194,94,71,.6)">&ldquo;Did you remember to book it?&rdquo;</div><div style="font:800 italic 44px/1.25 PF;color:#382923;margin-top:10px">&ldquo;I&rsquo;d love it if you surprised me.&rdquo;</div></div>
+  <div style="background:#fff;border-radius:28px;padding:36px 36px;box-shadow:0 14px 34px rgba(56,41,35,.10)"><div style="font:500 32px/1.3 AS;color:#9a8478;text-decoration:line-through;text-decoration-color:rgba(194,94,71,.6)">&ldquo;You did it wrong again.&rdquo;</div><div style="font:800 italic 44px/1.25 PF;color:#382923;margin-top:10px">&ldquo;Thank you for handling that.&rdquo;</div></div>
+  <div style="background:#fff;border-radius:28px;padding:36px 36px;box-shadow:0 14px 34px rgba(56,41,35,.10)"><div style="font:500 32px/1.3 AS;color:#9a8478;text-decoration:line-through;text-decoration-color:rgba(194,94,71,.6)">&ldquo;Don&rsquo;t forget Saturday.&rdquo;</div><div style="font:800 italic 44px/1.25 PF;color:#382923;margin-top:10px">&ldquo;Can&rsquo;t wait for Saturday with you.&rdquo;</div></div>
+ </div>
+ <p style="font:500 32px/1.4 AS;margin:70px auto 0;color:#C25E47">3 of the 30 swaps in the 21-day guide for wives</p>
+ <div class="brand">The Magnetic <i>Wife</i></div>
+</div>""",
 }
 
 
