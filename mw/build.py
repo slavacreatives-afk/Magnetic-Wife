@@ -592,7 +592,7 @@ form .btn{margin-top:20px}
 CSS += EXTRA_CSS + ".qs{background:var(--ink);color:#F1E6D8;padding:14px 18px;margin:0 0 14px;font-size:15.5px}.qs b{color:var(--gold)}"
 
 # Variant B: the same offer laid out like the Not My Daughter page (MW_VARIANT=b).
-if os.environ.get("MW_VARIANT", "b") == "b":
+if os.environ.get("MW_VARIANT", "c") == "b":
     import sys
     sys.path.insert(0, str(ROOT))
     import variant_b
@@ -602,7 +602,7 @@ if os.environ.get("MW_VARIANT", "b") == "b":
     CSS += variant_b.CSS
     POSTHOG = POSTHOG.replace("posthog.register({offer:'magnetic-wife-v2'});", "posthog.register({offer:'magnetic-wife-v2',page_variant:'b'});")
 # Variant C: the story page rebuilt on the RMBC II structure (MW_VARIANT=c).
-if os.environ.get("MW_VARIANT", "b") == "c":
+if os.environ.get("MW_VARIANT", "c") == "c":
     import sys
     sys.path.insert(0, str(ROOT))
     import variant_b, variant_c
@@ -640,7 +640,7 @@ for f in (ROOT / "img").glob("*.webp"):
     shutil.copy(f, OUT / "img" / f.name)
 TITLE = f"{NAME} | Be The Wife He Can't Stop Spoiling"
 DESC = "Your first shift in 3 days, the full change in 21: small daily moves for wives who want to feel pursued again, by doing less, not more."
-if os.environ.get("MW_VARIANT", "b") in ("b", "c"):
+if os.environ.get("MW_VARIANT", "c") in ("b", "c"):
     write("index.html", page(TITLE, DESC, INDEX, head=f'<link rel="preload" as="image" href="{BASE}/img/hero-dinner-table.webp" type="image/webp" fetchpriority="high">\n', scripts=f'<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements defer></script>\n<script src="{BASE}/site.js?v={VERSION}"></script>'))
     write("thank-you/index.html", page(f"Payment complete | {NAME}", "Your purchase is confirmed.", variant_b.thanks(BASE, EMAIL), scripts=variant_b.PURCHASE_JS).replace("<head>", '<head><meta name="robots" content="noindex">', 1))
 else:

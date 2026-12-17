@@ -55,3 +55,5 @@ The story page rebuilt on the RMBC II sales structure: lead, recognition checkli
 - Build: `MW_VARIANT=c MW_BASE=/magnetic-wife-c python3 mw/build.py`
 - Analytics: same PostHog events plus `page_variant: c` (ReachedMechanism, ReachedResearch, ReachedObjections, ReachedGuarantee, ReachedFinalOffer fire on this page)
 - Pins: `mw/ads/make_pins_c.py` renders `mw/ads/pins/C1_wife_he_spoils.png` and `C2_surprise_me.png` (1000x1500). Link with `utm_content=c1` / `c2`.
+
+**Update (Dec 17):** variant C is now the main page at `/magnetic-wife/` (and still at `/magnetic-wife-c/`). `python3 mw/build.py` builds C by default. The story page (B) stays at `/magnetic-wife-b/`; rebuild it with `MW_VARIANT=b MW_BASE=/magnetic-wife-b python3 mw/build.py`.
