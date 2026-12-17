@@ -56,6 +56,18 @@ PINS = {
  <p style="font:500 32px/1.4 AS;margin:70px auto 0;color:#C25E47">3 of the 30 swaps in the 21-day guide for wives</p>
  <div class="brand">The Magnetic <i>Wife</i></div>
 </div>""",
+"P2_not_bad_at_romance": f"""
+<div class="c" style="background:#2A1D19;padding:0;color:#FFF8ED;text-align:center">
+ <div style="position:relative;height:560px;overflow:hidden"><img src="file://{IMG}/desk-late-night.webp" style="width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:saturate(.85) brightness(.8)">
+  <div style="position:absolute;left:40px;top:40px;background:rgba(42,29,25,.82);color:#F4C5A5;font:700 22px AS;letter-spacing:5px;text-transform:uppercase;padding:14px 22px;border-radius:999px">Who plans it now</div></div>
+ <div style="position:relative;height:560px;overflow:hidden;border-top:6px solid #E8B65C"><img src="file://{IMG}/hero-dinner-table.webp" style="width:100%;height:100%;object-fit:cover;object-position:50% 60%">
+  <div style="position:absolute;left:40px;top:40px;background:rgba(255,248,237,.9);color:#C25E47;font:700 22px AS;letter-spacing:5px;text-transform:uppercase;padding:14px 22px;border-radius:999px">When he plans it</div></div>
+ <div style="position:absolute;left:0;right:0;top:1120px;bottom:0;background:#2A1D19;padding:46px 70px 0">
+  <h1 style="font:800 74px/1.05 PF;letter-spacing:-.5px">He&rsquo;s not bad at romance.</h1>
+  <p style="font:500 italic 50px/1.2 PF;color:#F4C5A5;margin-top:14px">He&rsquo;s just not the one planning it.</p>
+ </div>
+ <div class="brand" style="bottom:46px;font-size:34px;color:#FFF8ED">The Magnetic <i style="color:#F4C5A5">Wife</i></div>
+</div>""",
 }
 
 
