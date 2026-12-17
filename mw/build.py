@@ -601,6 +601,16 @@ if os.environ.get("MW_VARIANT", "b") == "b":
     INDEX = variant_b.body(_hero, cta, _tail, BASE)
     CSS += variant_b.CSS
     POSTHOG = POSTHOG.replace("posthog.register({offer:'magnetic-wife-v2'});", "posthog.register({offer:'magnetic-wife-v2',page_variant:'b'});")
+# Variant C: the story page rebuilt on the RMBC II structure (MW_VARIANT=c).
+if os.environ.get("MW_VARIANT", "b") == "c":
+    import sys
+    sys.path.insert(0, str(ROOT))
+    import variant_b, variant_c
+    _hero = INDEX[INDEX.index('<header class="hero"'):INDEX.index('  <div class="scene-cta">')]
+    _tail = INDEX[INDEX.index('<div class="sticky"'):]
+    INDEX = variant_c.body(_hero, cta, _tail, BASE)
+    CSS += variant_b.CSS + variant_c.CSS
+    POSTHOG = POSTHOG.replace("posthog.register({offer:'magnetic-wife-v2'});", "posthog.register({offer:'magnetic-wife-v2',page_variant:'c'});")
 
 M = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 PRIVACY = f"""<main class="simple"><div class="wrap"><h1>Privacy notice</h1>
@@ -630,7 +640,7 @@ for f in (ROOT / "img").glob("*.webp"):
     shutil.copy(f, OUT / "img" / f.name)
 TITLE = f"{NAME} | Be The Wife He Can't Stop Spoiling"
 DESC = "Your first shift in 3 days, the full change in 21: small daily moves for wives who want to feel pursued again, by doing less, not more."
-if os.environ.get("MW_VARIANT", "b") == "b":
+if os.environ.get("MW_VARIANT", "b") in ("b", "c"):
     write("index.html", page(TITLE, DESC, INDEX, head=f'<link rel="preload" as="image" href="{BASE}/img/hero-dinner-table.webp" type="image/webp" fetchpriority="high">\n', scripts=f'<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements defer></script>\n<script src="{BASE}/site.js?v={VERSION}"></script>'))
     write("thank-you/index.html", page(f"Payment complete | {NAME}", "Your purchase is confirmed.", variant_b.thanks(BASE, EMAIL), scripts=variant_b.PURCHASE_JS).replace("<head>", '<head><meta name="robots" content="noindex">', 1))
 else:

@@ -46,3 +46,12 @@ Same offer, sign-up and hero as `/magnetic-wife/`, laid out like the Not My Daug
 **Update (Dec 14):** the story-led variant B is now the main page at `/magnetic-wife/` (and still at `/magnetic-wife-b/`). `python3 mw/build.py` builds B by default. The previous layout is kept at `/magnetic-wife-a/`; rebuild it with `MW_VARIANT=a MW_BASE=/magnetic-wife-a python3 mw/build.py`.
 
 **Checkout (Dec 14):** the story page sells The Magnetic Wife at $27 with Whop's embedded checkout (plan `plan_WF1A3HvacAifX`, set in `mw/config.js`), with Apple Pay and Google Pay. After payment buyers land on `/magnetic-wife/thank-you/`, which sends the Purchase event to Meta and PostHog.
+
+## The Magnetic Wife, variant C (RMBC II structure)
+
+The story page rebuilt on the RMBC II sales structure: lead, recognition checklist, what she's tried, Manager Mode (the cause), the Receive Shift (the fix), a free Day 15 move to try, research, the 7 pieces, value, offer, FAQ and close. Same hero, images, Whop checkout and promise as `/magnetic-wife/`. Live at `/magnetic-wife-c/` once pushed.
+
+- Source: `mw/variant_c.py`, hooked into `mw/build.py`
+- Build: `MW_VARIANT=c MW_BASE=/magnetic-wife-c python3 mw/build.py`
+- Analytics: same PostHog events plus `page_variant: c` (ReachedMechanism, ReachedResearch, ReachedObjections, ReachedGuarantee, ReachedFinalOffer fire on this page)
+- Pins: `mw/ads/make_pins_c.py` renders `mw/ads/pins/C1_wife_he_spoils.png` and `C2_surprise_me.png` (1000x1500). Link with `utm_content=c1` / `c2`.
