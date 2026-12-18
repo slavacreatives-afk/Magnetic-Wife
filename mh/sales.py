@@ -419,7 +419,7 @@ OFFER_HTML = f"""
   <p class="c-ps b-r"><b>P.S.</b> You&rsquo;re not a shouty mum. You&rsquo;re an overloaded one. Hand the remembering over, and the calm comes back. It starts with one photo tonight, and it&rsquo;s covered by the 30-day promise.</p>
 </div></section>
 
-<div class="sticky" id="sticky"><span class="st-t"><b>Be the calm mum at the gate</b><small>$27 · instant access</small></span><a class="btn sm" data-buy href="#checkout">Get it</a></div>
+<div class="sticky" id="sticky"><span class="st-t"><b>Calmer school mornings</b><small>$27 · instant access</small></span><a class="btn sm" data-buy href="#checkout">Get it</a></div>
 """
 
 PAGE_JS = f"""<script>(function(){{var els=document.querySelectorAll(".b-r");if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){{els.forEach(function(e){{e.classList.add("in")}});return}}var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add("in");io.unobserve(e.target)}}}})}},{{rootMargin:"0px 0px -4% 0px"}});els.forEach(function(e){{io.observe(e)}})}})();</script>
