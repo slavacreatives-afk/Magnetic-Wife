@@ -372,7 +372,8 @@ body{font-family:var(--sans)}
  .hw .hw-steps{max-width:760px}
  .hw .ba-slide{grid-column:1;grid-row:3/span 2;margin:0}
  .hw .ba-cap{grid-column:1;grid-row:5}
- .hw .ve{grid-column:2;grid-row:3;margin:0;grid-template-columns:1fr 1fr}
+ .hw .ve{grid-column:2;grid-row:3/span 2;align-self:center;margin:0;grid-template-columns:1fr 1fr}
+ .hero2 .dip{gap:14px}
 }
 /* hero overlay: their checklist ticking itself (not messages) */
 .msgs.tick .msg{border-radius:12px;font-weight:700;padding:8px 14px 9px}
