@@ -104,6 +104,7 @@ body{font-family:var(--sans)}
 .ba-tag{position:absolute;top:14px;padding:7px 12px;border-radius:999px;font:700 12px/1 var(--sans);letter-spacing:1.5px;text-transform:uppercase;pointer-events:none}
 .ba-tag.l{left:14px;background:rgba(31,42,46,.82);color:#EDEFEA}
 .ba-tag.r{right:14px;background:#F2B57E;color:#1F2A2E}
+.hero-promise em{font-style:italic;color:var(--accent)}
 .ba-cap{text-align:center;font-size:14px;color:var(--mute);margin:0 0 26px}
 /* Picture of Done photo inside the free sample */
 .c-sample img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;margin:0 0 16px}
@@ -181,17 +182,17 @@ HERO = f"""
 <header class="hero" id="top"><div class="wrap">
   <figure class="scene">
     <img class="scene-img" src="{IMG['after']}" width="720" height="900" fetchpriority="high" decoding="async" alt="A calm hallway in golden morning light: small shoes on the mat and a packed school bag by the door">
-    <div class="msgs" aria-label="What your child says">
-      <div class="msg"><span class="who">Your 7-year-old ☀️</span>I&rsquo;m dressed! Shoes are on 👟</div>
-      <div class="msg"><span class="who">Your 7-year-old ☀️</span>I checked my picture. Bag&rsquo;s by the door ✅</div>
-      <div class="msg"><span class="who">Your 7-year-old ☀️</span>Can I play until we leave?</div>
+    <div class="msgs" aria-label="What you hear on Day 21">
+      <div class="msg"><span class="who">7:42 · from upstairs</span>I&rsquo;m dressed! 👕</div>
+      <div class="msg"><span class="who">7:47 · in the hallway</span>I checked my picture. Shoes on, bag by the door ✅</div>
+      <div class="msg"><span class="who">7:50 · still 20 minutes to go</span>Can I play until we leave? ☀️</div>
     </div>
   </figure>
   <h1 class="c" id="hero-h1">Ready <em><span class="ul">Before</span> <span class="ul ul2">You Ask</span></em></h1>
-  <p class="hero-promise c">Right now, you&rsquo;re the one who remembers the morning. Here&rsquo;s the 21-day way to hand that job to your child, about 10 minutes a day for the first five mornings, so they get themselves out the door.</p>
+  <p class="hero-promise c">Dressed, teeth brushed, bag by the door, without you saying a word. A 21-day handover that turns your reminders into <em>their</em> routine.</p>
   <script>(function(){{var h=document.getElementById("hero-h1");if(!h)return;function go(){{h.classList.add("go");window.removeEventListener("scroll",f)}}function f(){{if(h.getBoundingClientRect().top<window.innerHeight*.75)go()}}var sc=document.querySelector(".scene");function g(){{if(window.scrollY>30&&sc){{sc.classList.add("go");window.removeEventListener("scroll",g)}}}}window.addEventListener("scroll",g,{{passive:true}});window.addEventListener("scroll",f,{{passive:true}});var m=document.querySelectorAll(".msg"),last=m[m.length-1];if(last)last.addEventListener("animationend",go);setTimeout(go,2500);}})();</script>
   <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: $27</a></div>
-  <div class="b-trust">Instant access · Apple Pay &amp; Google Pay · 30-day money-back promise</div>
+  <div class="b-trust">Ages 5&ndash;10 · 10 minutes a day for 5 days · Print or tablet · 30-day money-back promise</div>
 </div></header>
 """
 

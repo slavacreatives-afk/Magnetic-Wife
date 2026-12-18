@@ -367,6 +367,7 @@ body{font-family:var(--sans)}
 .ba-tag{position:absolute;top:14px;padding:7px 12px;border-radius:999px;font:700 12px/1 var(--sans);letter-spacing:1.5px;text-transform:uppercase;pointer-events:none}
 .ba-tag.l{left:14px;background:rgba(31,42,46,.82);color:#EDEFEA}
 .ba-tag.r{right:14px;background:#F2B57E;color:#1F2A2E}
+.hero-promise em{font-style:italic;color:var(--accent)}
 .ba-cap{text-align:center;font-size:14px;color:var(--mute);margin:0 0 26px}
 /* Picture of Done photo inside the free sample */
 .c-sample img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;margin:0 0 16px}
