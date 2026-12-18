@@ -1,0 +1,441 @@
+"""Sales page for The 21-Day Morning & Chore Ownership Playbook ($27).
+
+Same structure, components and checkout as the live Magnetic Wife page (variant C:
+hero with message bubbles and brush headline, story sections, mechanism, free sample,
+research, the stack, cost, the checkout card, FAQ and close), in the Parenting Compass
+neutral palette. Styles are read from the Magnetic Wife build files so the two pages
+stay in step.
+
+Run:  python3 mh/sales.py                       (preview at /mornings-v2/, noindex)
+      MH_BASE=/mornings MH_LIVE=1 python3 mh/sales.py   (live at /mornings/)
+Settings (Whop plan, pixel) live in mh/config.js.
+"""
+import ast
+import hashlib
+import os
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent
+REPO = ROOT.parent
+sys.path.insert(0, str(REPO))
+from pinterest_tag import PINTEREST  # noqa: E402
+
+BASE = os.environ.get("MH_BASE", "/mornings-v2")
+LIVE = os.environ.get("MH_LIVE") == "1"
+OUT = REPO / "docs" / BASE.strip("/")
+EMAIL = "slavacreatives@gmail.com"
+OFFER = "morning-chore-playbook"
+NAME = "The 21-Day Morning &amp; Chore Ownership Playbook"
+NAME_TXT = "The 21-Day Morning & Chore Ownership Playbook"
+PRICE = 27
+
+CFG = (ROOT / "config.js").read_text()
+PID = (re.search(r'pixelId:\s*"(\d*)"', CFG) or [None, ""])[1]
+
+CDN = "https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/"
+IMG = {
+    "hero": CDN + "b8431b54-5dc2-429c-92e1-720a4e7e1456.webp",
+    "bed": CDN + "45951001-63cb-422f-9301-dc8efba8837c.webp",
+    "hallway": CDN + "cb1b16cc-0bb4-4390-9ffd-0139d3c98682.webp",
+    "fridge": CDN + "fde24250-51af-4795-b986-75bd7295f5e4.webp",
+    "mockup": CDN + "f42e2241-0f4d-4110-bad0-7e67459b49c6.webp",
+}
+
+
+# ---------- styles: taken from the Magnetic Wife build, recoloured ----------
+def _strings(path, names):
+    tree = ast.parse(path.read_text())
+    out = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            n = node.targets[0].id
+            if n in names and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+                out[n] = node.value.value
+    return out
+
+
+MW = REPO / "mw"
+_b = _strings(MW / "build.py", {"CSS", "EXTRA_CSS"})
+CSS_MW = (_b["CSS"] + _b["EXTRA_CSS"] + _strings(MW / "variant_b.py", {"CSS"})["CSS"]
+          + _strings(MW / "variant_c.py", {"CSS"})["CSS"])
+
+# Magnetic Wife colour -> Parenting Compass neutral colour
+PALETTE = [
+    ("#FFF8ED", "#FAF8F4"), ("#F6EEE6", "#F1EDE6"), ("#E6D8C2", "#E2DDD4"), ("#1C1412", "#1E1C19"),
+    ("#2B201C", "#2B2824"), ("#7a6253", "#6E675E"), ("#D4553F", "#4A3F35"), ("#B8432F", "#2F2822"),
+    ("#E8957F", "#CDBFAE"), ("#C9974F", "#9C8B76"), ("#F4C5A5", "#D9CBB8"), ("#F6E3D6", "#EFE9E0"),
+    ("#F1E6D8", "#EDE8E0"), ("#4d3b33", "#3F3A34"), ("#5b463c", "#4A443D"), ("#3a2620", "#2E2A26"),
+    ("#E9DCCB", "#E5DFD6"), ("#3d2f29", "#3A3631"), ("#241a17", "#262320"), ("#a8917f", "#A39B90"),
+    ("#b9a594", "#B3AB9F"), ("#c9b49e", "#C9C1B5"), ("#a3907f", "#A39B90"), ("#2a1d18", "#2A2622"),
+    ("#FBF4EA", "#F6F3EE"), ("#4a3a33", "#48433D"), ("#6B4A3C", "#5A5149"), ("#1c1412", "#1E1C19"),
+    ("rgba(212,85,63", "rgba(74,63,53"), ("rgba(28,20,18", "rgba(30,28,25"), ("rgba(56,41,35", "rgba(30,28,25"),
+    ("rgba(122,98,83", "rgba(110,103,94"), ("rgba(241,230,216", "rgba(237,232,224"), ("%23D4553F", "%234A3F35"),
+]
+CSS = CSS_MW
+for a, b in PALETTE:
+    CSS = re.sub(re.escape(a), b, CSS, flags=re.I)
+
+CSS += """
+/* Morning playbook additions */
+.c-research{max-width:34em;margin:0 auto}
+.msg .who{color:var(--accent)}
+.pc-brand{font-family:"Instrument Serif",Georgia,serif;font-weight:700;font-size:20px;letter-spacing:.2px;color:var(--ink);text-align:center;padding:14px 0 0}
+.f-brand{font-family:"Instrument Serif",Georgia,serif;font-weight:700}
+.b-pay-get li:before{content:"\\2713";font-size:14px;top:5px;font-weight:700}
+#checkout-fallback .soon{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
+"""
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,800;0,900;1,400;1,500;1,800;1,900'
+         '&family=Albert+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">')
+
+POSTHOG = """<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag onFeatureFlags identify alias people.set set_config startSessionRecording stopSessionRecording".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_u4yTJdPRtrfErK5gcQgZyzvfGNVhX7j3mkUykJiTHY9i',{api_host:'https://us.i.posthog.com',defaults:'2025-05-24',person_profiles:'identified_only',capture_pageview:true,capture_pageleave:true});
+posthog.register({offer:'morning-chore-playbook',page_variant:'sales'});
+</script>"""
+
+PIXEL = ("" if not PID else f"""<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)}};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '{PID}');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id={PID}&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->""")
+
+
+def page(title, desc, body, scripts="", head=""):
+    robots = "" if LIVE else '<meta name="robots" content="noindex">\n'
+    return f"""<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{robots}<title>{title}</title><meta name="description" content="{desc}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:image" content="{IMG['mockup']}">
+{FONTS}
+<link rel="stylesheet" href="{BASE}/styles.css?v={VERSION}">
+{head}<script src="{BASE}/config.js?v={VERSION}"></script>
+{PIXEL}
+{PINTEREST}
+{POSTHOG}
+</head><body>
+{body}
+<footer class="foot"><div class="wrap">
+<div class="f-brand">Parenting Compass</div>
+<p>This is a parenting guide, not medical, psychological or professional advice. Every child is different, and results vary. Research findings are summarised from the published studies named on this page, which did not test this product. If your child has a diagnosed condition, or you're worried about their development or wellbeing, please speak to their doctor.</p>
+<p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{BASE}/privacy/">Privacy</a> · © 2026</p>
+</div></footer>
+{scripts}
+</body></html>"""
+
+
+def C(text="Get the playbook: $27"):
+    return f'<div class="c-cta b-r"><a class="btn" data-buy href="#checkout">{text}</a></div>'
+
+
+def pic(key, alt, line, dark=False):
+    cls = "b-pic dark" if dark else "b-pic"
+    return (f'<figure class="{cls} b-r"><img src="{IMG[key]}" alt="{alt}" loading="lazy" decoding="async" '
+            f'width="720" height="900"><figcaption>{line}</figcaption></figure>')
+
+
+HERO = f"""
+<div class="pc-brand">Parenting Compass</div>
+<header class="hero" id="top"><div class="wrap">
+  <figure class="scene">
+    <img class="scene-img" src="{IMG['hero']}" width="720" height="900" fetchpriority="high" decoding="async" alt="A calm hallway at 7:50 in the morning: shoes side by side on the mat and a packed school bag by the door">
+    <div class="msgs" aria-label="What your child says">
+      <div class="msg"><span class="who">Your 7-year-old ☀️</span>I&rsquo;m dressed! Shoes are on 👟</div>
+      <div class="msg"><span class="who">Your 7-year-old ☀️</span>I checked my picture. Bag&rsquo;s by the door ✅</div>
+      <div class="msg"><span class="who">Your 7-year-old ☀️</span>Can I play until we leave?</div>
+    </div>
+  </figure>
+  <h1 class="c" id="hero-h1">Ready <em><span class="ul">Before</span> <span class="ul ul2">You Ask</span></em></h1>
+  <p class="hero-promise c">Right now, you&rsquo;re the one who remembers the morning. Here&rsquo;s the 21-day way to hand that job to your child, about 10 minutes a day for the first five mornings, so they get themselves out the door.</p>
+  <script>(function(){{var h=document.getElementById("hero-h1");if(!h)return;function go(){{h.classList.add("go");window.removeEventListener("scroll",f)}}function f(){{if(h.getBoundingClientRect().top<window.innerHeight*.75)go()}}var sc=document.querySelector(".scene");function g(){{if(window.scrollY>30&&sc){{sc.classList.add("go");window.removeEventListener("scroll",g)}}}}window.addEventListener("scroll",g,{{passive:true}});window.addEventListener("scroll",f,{{passive:true}});var m=document.querySelectorAll(".msg"),last=m[m.length-1];if(last)last.addEventListener("animationend",go);setTimeout(go,2500);}})();</script>
+  <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: $27</a></div>
+  <div class="b-trust">Instant access · Apple Pay &amp; Google Pay · 30-day money-back promise</div>
+</div></header>
+"""
+
+MID = f"""
+<section class="b-story"><div class="wrap">
+  <p class="c-k b-r">Here&rsquo;s what nobody tells you</p>
+  <p class="b-big b-r">They&rsquo;re not lazy.<em class="b-2">They&rsquo;re using your memory.</em></p>
+  <p class="b-line b-r">Every &ldquo;shoes on&rdquo;, every &ldquo;teeth!&rdquo;, every &ldquo;where&rsquo;s your bag?&rdquo; is you remembering the morning for them.</p>
+  <p class="b-line b-r">There&rsquo;s a name for what&rsquo;s happening, and a simple 21-day way out. No charts that fade. No bribes. No shouting.</p>
+  <p class="b-line b-r">First, a memory.</p>
+</div></section>
+
+<section class="b-story"><div class="wrap">
+  {pic("bed", "A child's bed, made a little wonkily, with a teddy on the pillow and a crayon note that says I made my bed", "Remember when they did it<br><em>without being asked?</em>")}
+  <p class="b-line b-r">The bed they made all by themselves. The shoes they lined up by the door.</p>
+  <p class="b-line b-r">The way they looked at you, waiting for you to notice.</p>
+  <p class="b-big b-r">You didn&rsquo;t have to remind them.<em class="b-2">They wanted to do it.</em></p>
+</div></section>
+
+<section class="b-story b-night"><div class="wrap">
+  {pic("hallway", "A messy hallway at 8:02 with one shoe on its side, an open school bag and a coat on the floor", "And now<br><em>it all runs through you.</em>", dark=True)}
+  <p class="b-line b-r">You love them. They love you. But somewhere between the alarm and the school gate, getting everyone out of the door became one more thing only you can do.</p>
+  <p class="c-k c-k-light b-r">Tick the ones that sound like your mornings</p>
+  <ul class="c-check b-r" id="check">
+    <li><label><input type="checkbox"><span>You&rsquo;ve said &ldquo;shoes on&rdquo; more than twice before 8am.</span></label></li>
+    <li><label><input type="checkbox"><span>You packed the school bag. Again.</span></label></li>
+    <li><label><input type="checkbox"><span>&ldquo;I forgot&rdquo;, about the same thing as yesterday.</span></label></li>
+    <li><label><input type="checkbox"><span>You did it yourself because asking takes longer.</span></label></li>
+    <li><label><input type="checkbox"><span>Someone got snapped at in the car.</span></label></li>
+    <li><label><input type="checkbox"><span>There&rsquo;s a sticker chart on the fridge that stopped in week two.</span></label></li>
+  </ul>
+  <p class="b-big b-r">Three or more?<em class="b-2">Then this was never about discipline.</em></p>
+</div></section>
+
+<section class="b-story"><div class="wrap">
+  <p class="b-whisper b-r">&ldquo;I don&rsquo;t need a perfect morning.<br>I just want them to do it<br>without me saying it five times.&rdquo;</p>
+  <p class="c-k b-r">So you tried</p>
+  <div class="c-tried">
+    <div class="b-r"><b>The sticker chart.</b><span>Exciting for a week. Then the stickers fell behind, nobody checked, and it became part of the wallpaper.</span></div>
+    <div class="b-r"><b>Rewards and pocket money.</b><span>It worked until the question became &ldquo;What do I get?&rdquo; After that, nothing happened without a price.</span></div>
+    <div class="b-r"><b>Reminding.</b><span>Calmly at first, then less calmly. It works for today, and never for tomorrow.</span></div>
+    <div class="b-r"><b>Doing it yourself.</b><span>Faster this morning. Slower every morning after, because they never get the practice.</span></div>
+  </div>
+  <p class="b-line b-r">Each of these leaves you in charge of remembering. That&rsquo;s why they don&rsquo;t stick. The real cause is hiding in the thing you do most.</p>
+</div></section>
+
+<section class="b-story b-blush" id="how"><div class="wrap">
+  <p class="c-k b-r">The real reason</p>
+  <p class="b-big b-r">It has a name:<em class="b-2">the Borrowed Memory.</em></p>
+  <p class="b-line b-r">A routine sticks when the same steps happen in the same order, at the same moment, until the moment itself is the reminder.</p>
+  <p class="b-line b-r">But when you remind, you do the remembering for them. Their brain never has to store &ldquo;shoes after breakfast&rdquo;, because your voice will deliver it at 8:02. Every morning.</p>
+  <p class="b-line b-r">So the routine never moves into their head. It stays in yours.</p>
+  <div class="c-proof b-r"><b>Habits are built by the setting, not the speech.</b> Researchers at University College London found that habits form when people repeat the same action in the same situation, so that something in the setting starts to trigger it.<small>Lally et al., European Journal of Social Psychology, 2010</small></div>
+  <p class="b-big b-r">They aren&rsquo;t unwilling.<em class="b-2">They&rsquo;ve never had to remember.</em></p>
+  <p class="b-line b-r">And it&rsquo;s hard to feel calm when you&rsquo;re the only one holding the morning in your head.</p>
+</div></section>
+
+<section class="b-story"><div class="wrap">
+  <p class="c-k b-r">The way out</p>
+  <p class="b-big b-r">You don&rsquo;t need to remind better.<em class="b-2">You need to hand it over.</em></p>
+  <p class="b-line b-r">We call it <b>the Handover Method</b>: 21 days, three phases, about 10 minutes a day for the first five mornings. A photo takes the place of your voice, and the routine moves from your head into theirs.</p>
+  <ol class="c-steps">
+    <li class="b-r"><span>Day 1</span><b>I Do</b>Run the morning together, step by step. At the end, take the <strong>Picture of Done</strong>: a photo of what &ldquo;ready&rdquo; looks like in your house.</li>
+    <li class="b-r"><span>Days 2&ndash;5</span><b>We Do</b>They lead and you coach. When they get stuck, you don&rsquo;t say the step. You say &ldquo;Check your picture.&rdquo; Day 3 is when the pushback usually peaks, so you get the exact words for it.</li>
+    <li class="b-r"><span>Days 6&ndash;21</span><b>You Do</b>They run it. You check the photo, not the child. On Day 21 they earn the one prize you chose together on Day 1, with no daily rewards to keep topping up.</li>
+  </ol>
+  <div class="c-grid b-r">
+    <div class="c-grid-h"><span>Reminder mode</span><span>After the handover</span></div>
+    <div><span>&ldquo;Shoes on!&rdquo;</span><span>&ldquo;Check your picture.&rdquo;</span></div>
+    <div><span>&ldquo;Did you brush your teeth?&rdquo;</span><span>&ldquo;Show me your picture.&rdquo;</span></div>
+    <div><span>Packing the bag yourself</span><span>Bag by the door, packed by them</span></div>
+    <div><span>A sticker for every task</span><span>One prize on Day 21</span></div>
+    <div><span>You remember the morning</span><span>They remember the morning</span></div>
+  </div>
+  {C()}
+</div></section>
+
+<section class="b-story b-night" id="try"><div class="wrap">
+  <p class="c-k c-k-light b-r">Don&rsquo;t take our word for it. Try Day 1 tonight, free.</p>
+  <div class="c-sample b-r">
+    <div class="c-sample-k">Sample step · Day 1</div>
+    <p class="c-sample-t">&ldquo;Take the picture.&rdquo;</p>
+    <p><b>1. Do this tonight:</b> walk through tomorrow morning together: dressed, teeth, shoes, bag by the door. When it&rsquo;s all done, let them take a photo of themselves &ldquo;ready&rdquo;, or of the hallway. Print it, or keep it on a tablet by the door.</p>
+    <p class="c-why"><b>Why it works:</b> &ldquo;done&rdquo; stops being an argument. It&rsquo;s a picture they made, so checking it becomes their job, not yours.</p>
+    <p class="c-lock"><b>2. When they say &ldquo;I don&rsquo;t want to&rdquo; on Day 3</b> The exact words that keep it theirs, without a fight. <i>In the playbook</i></p>
+    <p class="c-lock"><b>3. The morning you say nothing</b> How to step back on Day 6, and what to do if they stall. <i>In the playbook</i></p>
+  </div>
+  <p class="b-line b-r">That&rsquo;s 1 day of 21. The others cover the first coached mornings, the Day 3 pushback, siblings who copy each other (or don&rsquo;t), the morning you stay quiet, choosing the prize, and what to do after a sick day or a holiday.</p>
+</div></section>
+
+<section class="b-story" id="research"><div class="wrap">
+  <p class="c-k b-r">Why it works</p>
+  <p class="b-big b-r">It isn&rsquo;t willpower.<em class="b-2">It&rsquo;s how routines are learned.</em></p>
+  <div class="c-cards">
+    <div class="b-r"><b>I do, we do, you do</b><span>Teachers have used this &ldquo;gradual release of responsibility&rdquo; for decades: show the task, practise it together, then let the learner do it alone.</span><small>Pearson &amp; Gallagher, Educational Leadership, 1983</small></div>
+    <div class="b-r"><b>Same place, same cue</b><span>New habits formed when people repeated an action in the same situation every day. Missing a single day didn&rsquo;t materially affect the process.</span><small>Lally et al., University College London, 2010</small></div>
+    <div class="b-r"><b>Rewards can backfire</b><span>Preschoolers who expected a reward for drawing later chose to draw less in their free time than children who didn&rsquo;t expect one.</span><small>Lepper, Greene &amp; Nisbett, Stanford, 1973</small></div>
+    <div class="b-r"><b>Praise beats prizes</b><span>Across 128 studies, expected tangible rewards tended to lower children&rsquo;s own motivation, while positive feedback raised it.</span><small>Deci, Koestner &amp; Ryan, Psychological Bulletin, 1999</small></div>
+  </div>
+  <p class="c-note b-r">These studies didn&rsquo;t test this playbook. They&rsquo;re the reason each step is built the way it is: the photo is the cue, &ldquo;well done&rdquo; replaces the stickers, and 21 days is the handover, not a promise that the habit is finished.</p>
+</div></section>
+
+<section class="b-story b-blush" id="inside"><div class="wrap">
+  <p class="c-k b-r">Here&rsquo;s everything you get</p>
+  <figure class="c-mock b-r"><img src="{IMG['mockup']}" width="1100" height="829" loading="lazy" decoding="async" alt="The playbook, the 21-day tracker, routine cards and the graduation certificate on a table"></figure>
+  <ul class="c-stack">
+    <li class="b-r"><span>01</span><div><b>The Handover Playbook</b>Why reminders keep the routine in your head, and the 21 days step by step: what to do, what to say and what to look out for, with versions for ages 5&ndash;7 and 8&ndash;10.<i>Solves: not knowing where to start.</i></div></li>
+    <li class="b-r"><span>02</span><div><b>The 21-Day Morning Kit</b>Picture of Done cards, step-by-step routine strips for the door or fridge, the 21-day tracker and a graduation certificate.<i>Solves: &ldquo;Charts never stick in our house.&rdquo;</i></div></li>
+    <li class="b-r"><span>03</span><div><b>The Chore Ownership Pack</b>The same handover for six everyday jobs: bed, bedroom, school bag, dishes, laundry and the pet. Use it once mornings run themselves.<i>Solves: &ldquo;What about everything else?&rdquo;</i></div></li>
+    <li class="b-r"><span>+</span><div><b>Bonus: Day-3 Pushback Scripts</b>The exact words for &ldquo;I don&rsquo;t want to&rdquo;, &ldquo;You do it&rdquo;, stalling and tears, without bribes, threats or doing it for them.<i>Solves: giving up on Day 3.</i></div></li>
+    <li class="b-r"><span>+</span><div><b>Bonus: Say-This-Instead Cards</b>30 everyday swaps, like &ldquo;Shoes on!&rdquo; becoming &ldquo;Check your picture.&rdquo;<i>Solves: slipping back into reminding.</i></div></li>
+    <li class="b-r"><span>+</span><div><b>Bonus: The When-It-Slips Plan</b>How to get back on track after a sick day, a holiday or a chaotic weekend.<i>Solves: &ldquo;It worked until it didn&rsquo;t.&rdquo;</i></div></li>
+    <li class="b-r"><span>+</span><div><b>Bonus: 2-Minute Rough-Morning Version</b>The shortest version of the routine, for the days when you&rsquo;re all running late.<i>Solves: &ldquo;We don&rsquo;t have time today.&rdquo;</i></div></li>
+  </ul>
+  <!-- [PLACEHOLDER: real buyer testimonials go here once they arrive. Never invented ones.] -->
+</div></section>
+
+<section class="b-story"><div class="wrap">
+  {pic("fridge", "A 21-day tracker on the fridge with every day ticked and a gold star on day 21, next to a photo of a tidy hallway", "What three weeks<br><em>can look like.</em>")}
+  <div class="b-days">
+    <p class="b-r"><span>Day 3</span>The pushback comes. You use the script instead of your voice, and it&rsquo;s over in a minute.</p>
+    <p class="b-r"><span>Day 9</span>You realise you haven&rsquo;t said &ldquo;shoes on&rdquo; all week.</p>
+    <p class="b-r"><span>Day 15</span>They point out the lunchbox you forgot.</p>
+    <p class="b-r"><span>Day 21</span>Graduation. They choose the prize. You drink your coffee while it&rsquo;s still hot.<br><em>All you said was &ldquo;well done&rdquo;.</em></p>
+  </div>
+  <p class="c-note b-r">Every child moves at their own pace. These are examples of the moments the method makes room for, not promises about your child.</p>
+</div></section>
+
+<section class="b-story b-blush"><div class="wrap">
+  <p class="c-k b-r">What else would it cost?</p>
+  <div class="c-value b-r">
+    <div><span>A session with a parenting coach</span><b>often $75+</b></div>
+    <div><span>A chore app subscription</span><b>every month</b></div>
+    <div><span>Another school year as the family alarm clock</span><b>you know the cost</b></div>
+    <div class="c-value-us"><span>The playbook, all 7 pieces</span><b>$27 once</b></div>
+  </div>
+  <p class="b-line b-r">That&rsquo;s about $1.29 a day for the 21 days. Less than the coffee that went cold while you looked for the other shoe.</p>
+  <div class="c-not b-r">
+    <b>What this is not</b>
+    <span>Not a sticker chart. There&rsquo;s one prize, on Day 21, and that&rsquo;s it.</span>
+    <span>Not punishment. No taking things away, no shouting, no consequences chart.</span>
+    <span>Not about changing your child. It changes who remembers the routine.</span>
+    <span>Not a replacement for professional help. If your child has a diagnosed condition, please talk to their doctor or a specialist first.</span>
+  </div>
+</div></section>
+"""
+
+OFFER_HTML = f"""
+<section class="b-story b-close" id="offer"><div class="wrap">
+  <p class="b-big b-r">You deserve mornings<em class="b-2">that run themselves.</em></p>
+  <p class="b-line b-r">Let this be the last school year you&rsquo;re the family alarm clock.</p>
+  <div class="b-price b-r">$27 <small>one-off · instant access · all 7 pieces</small></div>
+  <div class="b-pay" id="checkout">
+    <div class="b-pay-h">Secure checkout</div>
+    <p class="b-pay-t">Tonight could be <em>Day 1.</em></p>
+    <ul class="b-pay-get">
+      <li>Every step for 21 days, word for word</li>
+      <li>Scripts for the Day-3 pushback</li>
+      <li>A plan for when it slips</li>
+    </ul>
+    <div class="b-seal b-seal-top" id="guarantee"><span class="b-shield" aria-hidden="true">🛡</span><b>The Calmer-Mornings Promise</b><span>Try it for 30 days. If your mornings aren&rsquo;t calmer, reply to your receipt email and get every cent back. No questions, no forms, and you keep everything.</span></div>
+    <div id="whop-checkout"></div>
+    <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get the playbook: $27</a></div>
+    <p class="b-protect">Protected by our 30-day Calmer-Mornings Promise.</p>
+    <ul class="b-assure">
+      <li><b>Print at home or use a tablet.</b> Every piece is a PDF. Print the kit on any home printer, or keep it on a screen by the door.</li>
+      <li><b>Instant access</b> to all 7 pieces. One payment, no subscription.</li>
+      <li><b>Secure checkout by Whop.</b> Apple Pay, Google Pay, card or PayPal.</li>
+    </ul>
+  </div>
+  <p class="b-soft-q b-r">Too young or too old? It&rsquo;s built for ages 5 to 10, with versions for both ends.<br>Too busy? About 10 minutes on the first five mornings, then a glance at a photo.<br>Tried everything? This is the first thing that takes <em>you</em> out of the routine.</p>
+</div></section>
+
+<section class="b-story" id="obstacles"><div class="wrap">
+  <p class="c-k b-r">Questions parents ask</p>
+  <div class="c-faq">
+    <details class="b-r"><summary>How much time does it take?</summary><p>About 10 extra minutes on each of the first five mornings, plus 20 minutes to read the playbook. From Day 6, it&rsquo;s a quick look at the photo.</p></details>
+    <details class="b-r"><summary>Does it work for a five-year-old and a ten-year-old?</summary><p>Yes. The playbook has a version for ages 5&ndash;7, with picture-only routine strips, and one for ages 8&ndash;10, with more ownership and their own checklist.</p></details>
+    <details class="b-r"><summary>I have more than one child.</summary><p>Run the handover for each child over the same 21 days, each with their own Picture of Done and tracker. The playbook covers siblings who copy each other, and siblings who don&rsquo;t.</p></details>
+    <details class="b-r"><summary>What if my child just refuses?</summary><p>Most children push back around Day 3. That&rsquo;s expected, and it&rsquo;s why the Day-3 Pushback Scripts are included. And if it&rsquo;s still not for you, the 30-day promise covers you.</p></details>
+    <details class="b-r"><summary>Do I need a printer?</summary><p>It helps, but you don&rsquo;t need one. Every piece works on a phone or tablet, and the Picture of Done can simply be a photo on a screen by the door.</p></details>
+    <details class="b-r"><summary>Is it only for mornings?</summary><p>It starts with mornings, because that&rsquo;s where most of the stress is. The Chore Ownership Pack then uses the same three phases for six everyday jobs.</p></details>
+    <details class="b-r"><summary>How do I get it?</summary><p>Straight after payment, Whop emails you a link to all 7 pieces as downloads. One payment of $27, no subscription.</p></details>
+    <details class="b-r"><summary>What if it&rsquo;s not for us?</summary><p>Try it for 30 days. If your mornings aren&rsquo;t calmer, reply to your receipt email and get every cent back. No questions, no forms, and you keep everything.</p></details>
+  </div>
+</div></section>
+
+<section class="b-story b-close" id="price"><div class="wrap">
+  <p class="b-big b-r">You have two choices tonight.</p>
+  <p class="b-line b-r">Keep being the morning alarm, and hope it gets easier next year.</p>
+  <p class="b-line b-r">Or hand it over, starting tonight, and see what they do with the job.</p>
+  <div class="c-cta b-r"><a class="btn" data-buy href="#checkout">Start Day 1 tonight: $27</a></div>
+  <p class="c-ps b-r"><b>P.S.</b> You don&rsquo;t need a stricter morning. You need one where you&rsquo;re not the only one remembering. It starts with one photo tonight, and it&rsquo;s covered by the 30-day promise.</p>
+</div></section>
+
+<div class="sticky" id="sticky"><span class="st-t"><b>Ready before you ask</b><small>$27 · instant access</small></span><a class="btn sm" data-buy href="#checkout">Get it</a></div>
+"""
+
+PAGE_JS = f"""<script>(function(){{var els=document.querySelectorAll(".b-r");if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){{els.forEach(function(e){{e.classList.add("in")}});return}}var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add("in");io.unobserve(e.target)}}}})}},{{rootMargin:"0px 0px -4% 0px"}});els.forEach(function(e){{io.observe(e)}})}})();</script>
+<script>(function(){{var C=window.MH||{{}},P={{content_name:"{NAME_TXT}",content_ids:"{OFFER}",content_type:"product",value:C.value||{PRICE},currency:"USD",num_items:1}},started=false;
+function ph(n,p){{if(window.posthog&&posthog.capture)posthog.capture(n,p||P)}}
+function once(el,cb){{if(!el)return;if(!("IntersectionObserver" in window)){{cb();return}}var io=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{cb();io.disconnect()}}}},{{threshold:.3}});io.observe(el)}}
+once(document.getElementById("how"),function(){{ph("ReachedMechanism")}});
+once(document.getElementById("try"),function(){{ph("ReachedSample")}});
+once(document.getElementById("research"),function(){{ph("ReachedResearch")}});
+once(document.getElementById("inside"),function(){{ph("ReachedStack")}});
+once(document.getElementById("obstacles"),function(){{ph("ReachedFAQ")}});
+var ck=document.getElementById("checkout");once(ck,function(){{ph("ReachedCheckout");if(typeof fbq==="function")fbq("track","ViewContent",P)}});
+var sticky=document.getElementById("sticky"),hero=document.getElementById("top");
+if(sticky&&hero&&"IntersectionObserver" in window){{var ho=false,oi=false;function upd(){{sticky.classList.toggle("on",ho&&!oi)}}
+new IntersectionObserver(function(es){{ho=!es[0].isIntersecting;upd()}}).observe(hero);
+var off=document.getElementById("offer");if(off)new IntersectionObserver(function(es){{oi=es[0].isIntersecting;upd()}}).observe(off)}}
+function start(src){{if(started)return;started=true;var p=Object.assign({{checkout:src}},P);if(typeof fbq==="function")fbq("track","InitiateCheckout",p);ph("InitiateCheckout",p);if(typeof pintrk==="function")pintrk("track","addtocart",{{value:P.value,currency:"USD",order_quantity:1,product_id:"{OFFER}",product_name:"{NAME_TXT}"}})}}
+function withUtm(url){{try{{var q=new URLSearchParams(location.search),u=new URL(url);["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){{var v=q.get(k);if(v)u.searchParams.set(k,v)}});return u.toString()}}catch(e){{return url}}}}
+document.querySelectorAll("a[data-buy]").forEach(function(a){{a.addEventListener("click",function(){{ph("ClickedBuy")}})}});
+var fb=document.getElementById("checkout-fallback"),box=document.getElementById("whop-checkout"),tries=0;
+document.querySelectorAll("a[data-checkout-link]").forEach(function(a){{if(C.checkoutUrl){{a.href=withUtm(C.checkoutUrl)}}else{{a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.textContent="Checkout opens soon";var s=document.createElement("p");s.className="soon";s.textContent="We're putting the finishing touches to the playbook. Checkout opens here very soon.";a.parentNode.appendChild(s)}}a.addEventListener("click",function(){{if(C.checkoutUrl)start("whop-page")}})}});
+function mount(){{if(!box||!C.plan)return;if(typeof window.WhopElements!=="function"){{if(++tries<250)setTimeout(mount,tries<50?100:200);else if(fb)fb.style.display="";return}}var q=new URLSearchParams(location.search);try{{
+var co=window.WhopElements().checkout.create({{plan:C.plan,metadata:{{offer:"{OFFER}",utm_content:q.get("utm_content")||"",utm_campaign:q.get("utm_campaign")||""}},returnUrl:location.origin+"{BASE}/thank-you/",
+onComplete:function(c){{if(!c||c.result!=="payment")return;location.href="{BASE}/thank-you/?status=succeeded"}}}});
+co.create("checkout",{{onReady:function(){{box.classList.add("on");if(fb)fb.hidden=true;ph("CheckoutLoaded")}},onError:function(e){{box.classList.remove("on");if(fb)fb.hidden=false;ph("CheckoutError",{{message:e&&e.message}})}}}}).mount(box);
+window.addEventListener("blur",function(){{setTimeout(function(){{var a=document.activeElement;if(a&&a.tagName==="IFRAME"&&box.contains(a))start("embedded")}},0)}});
+}}catch(e){{}}}}
+mount();
+}})();</script>"""
+
+THANKS = f"""<main class="simple"><div class="wrap c">
+<div class="kicker">Payment complete</div>
+<h1>Welcome. <em>Day 1 starts tonight.</em></h1>
+<p>Whop has emailed you a receipt and a link to your purchase. Open it to download all 7 pieces of {NAME}. Start with the Handover Playbook, then take the Picture of Done with your child this evening.</p>
+<p>Can&rsquo;t find the email? Check your spam folder, or log in at whop.com with the email address you paid with. Any problem at all, write to <a href="mailto:{EMAIL}">{EMAIL}</a> and we&rsquo;ll sort it out.</p>
+</div></main>"""
+
+PURCHASE_JS = f"""<script>(function(){{var C=window.MH||{{}},q=new URLSearchParams(location.search),K="mh:purchase-tracked";
+if(q.get("status")&&q.get("status")!=="succeeded")return;try{{if(sessionStorage.getItem(K))return;sessionStorage.setItem(K,"1")}}catch(e){{}}
+var p={{content_name:"{NAME_TXT}",content_ids:"{OFFER}",content_type:"product",value:C.value||{PRICE},currency:"USD",num_items:1}};
+if(typeof fbq==="function")fbq("track","Purchase",p);if(window.posthog&&posthog.capture)posthog.capture("Purchase",p);
+if(typeof pintrk==="function")pintrk("track","checkout",{{value:p.value,currency:"USD",order_quantity:1,product_id:"{OFFER}",product_name:"{NAME_TXT}"}});}})();</script>"""
+
+M = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
+PRIVACY = f"""<main class="simple"><div class="wrap"><h1>Privacy notice</h1>
+<p>What we collect on this page, why, and your choices.</p><p class="meta">Last updated 18 December 2026 · Questions? {M}</p>
+<h2>What we collect</h2><p>Your name, email address and payment details when you buy (handled by Whop, our payment provider), and usage information such as pages viewed and which ad brought you here.</p>
+<h2>How we use it</h2><p>To deliver your purchase, to help you if something goes wrong, and to measure our ads. We don't sell your information.</p>
+<h2>Analytics and advertising</h2><p>We use PostHog to understand how visitors use this page, and the Meta Pixel and Pinterest Tag to measure our ads. You can manage cookies in your browser and ad preferences in your Meta and Pinterest accounts.</p>
+<h2>Who we share it with</h2><p>Whop (payments and delivery), PostHog (analytics), Meta and Pinterest (ad measurement), GitHub (hosting), and authorities where the law requires.</p>
+<h2>Your rights</h2><p>You can ask us to access, correct or delete your information at any time by emailing {M}.</p>
+<h2>Children</h2><p>This page is for adults. If you believe a child has given us information, contact {M} and we'll delete it.</p>
+</div></main>"""
+
+BODY = HERO + MID + OFFER_HTML
+VERSION = hashlib.md5((CSS + BODY + CFG + PAGE_JS).encode()).hexdigest()[:8]
+
+
+def write(path, content):
+    p = OUT / path
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content)
+
+
+OUT.mkdir(parents=True, exist_ok=True)
+write("styles.css", CSS)
+write("config.js", CFG)
+TITLE = "Ready Before You Ask | The 21-Day Morning &amp; Chore Ownership Playbook"
+DESC = "Right now you're the one who remembers the morning. Hand that job to your child in 21 days, about 10 minutes a day for the first five mornings."
+write("index.html", page(TITLE, DESC, BODY,
+                         head=f'<link rel="preload" as="image" href="{IMG["hero"]}" type="image/webp" fetchpriority="high">\n',
+                         scripts='<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements defer></script>\n' + PAGE_JS))
+write("thank-you/index.html", page(f"Payment complete | {NAME}", "Your purchase is confirmed.", THANKS, scripts=PURCHASE_JS)
+      .replace("<head>", '<head><meta name="robots" content="noindex">', 1))
+write("privacy/index.html", page(f"Privacy | {NAME}", "Privacy notice", PRIVACY))
+print("built", OUT, "version", VERSION, "live" if LIVE else "preview")

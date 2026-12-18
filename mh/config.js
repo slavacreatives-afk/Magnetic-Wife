@@ -1,18 +1,21 @@
 /* ============================================================
-   THE 21-DAY MORNING HANDOVER: SITE SETTINGS
-   Edit this file, then run: python3 mh/build.py
+   THE 21-DAY MORNING & CHORE OWNERSHIP PLAYBOOK: SITE SETTINGS
+   Edit this file, then run: python3 mh/sales.py
    ============================================================ */
 window.MH = {
-  /* Planned launch price shown on the early-access page (USD). */
+  /* Price used for tracking events (USD). */
   value: 27,
 
-  /* Meta Pixel for this offer only. Create a NEW pixel in Events Manager
-     so this audience doesn't mix with the other offers, then paste its ID.
-     Leave empty to switch the pixel off. */
+  /* Whop price (plan) the embedded checkout sells: $27 one-off.
+     Leave empty until the product exists; the checkout then shows "opens soon". */
+  plan: "",
+
+  /* Whop's own checkout page for the same plan, used if the embedded checkout fails to load. */
+  checkoutUrl: "",
+
+  /* Meta Pixel for this offer. Leave empty to switch it off. */
   pixelId: "",
 
-  /* Optional: a GoHighLevel inbound-webhook URL. If set, every sign-up is
-     also POSTed there (email, routine, utm_content) so it lands in GHL.
-     Sign-ups are always stored in PostHog either way. */
+  /* Optional GoHighLevel inbound-webhook URL (used by the old early-access page). */
   ghlWebhook: ""
 };
