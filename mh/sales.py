@@ -107,6 +107,9 @@ body{font-family:var(--sans)}
  .hero .b-cta{max-width:420px;margin:0}
  .hero .b-trust{text-align:left;margin-top:14px}
 }
+/* hero overlay: their checklist ticking itself (not messages) */
+.msgs.tick .msg{border-radius:12px;font-weight:700;padding:8px 14px 9px}
+.msgs.tick .msg .who{font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:10.5px;color:#B06F2E}
 /* before / after slider */
 .ba-slide{position:relative;max-width:min(100%,560px);margin:8px auto 12px;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(31,42,46,.22);aspect-ratio:4/5;background:#2A3538;touch-action:pan-y}
 .ba-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -195,14 +198,14 @@ HERO = f"""
 <header class="hero" id="top"><div class="wrap">
   <figure class="scene">
     <img class="scene-img" src="{IMG['after']}" width="720" height="900" fetchpriority="high" decoding="async" alt="A calm hallway in golden morning light: small shoes on the mat and a packed school bag by the door">
-    <div class="msgs" aria-label="What you hear on Day 21">
-      <div class="msg"><span class="who">7:42 · from upstairs</span>I&rsquo;m dressed! 👕</div>
-      <div class="msg"><span class="who">7:47 · in the hallway</span>I checked my picture. Shoes on, bag by the door ✅</div>
-      <div class="msg"><span class="who">7:50 · still 20 minutes to go</span>Can I play until we leave? ☀️</div>
+    <div class="msgs tick" aria-label="Their morning checklist, done by them">
+      <div class="msg"><span class="who">Their checklist · 7:42</span>✓ Dressed, teeth brushed</div>
+      <div class="msg"><span class="who">Their checklist · 7:47</span>✓ Shoes on, bag by the door</div>
+      <div class="msg"><span class="who">Their checklist · 7:50</span>✓ Checked the picture. All done.</div>
     </div>
   </figure>
-  <h1 class="c" id="hero-h1">Ready <em><span class="ul">Before</span> <span class="ul ul2">You Ask</span></em></h1>
-  <p class="hero-promise c">Dressed, teeth brushed, bag by the door, without you saying a word. A 21-day handover that turns your reminders into <em>their</em> routine.</p>
+  <h1 class="c" id="hero-h1">Be The <em><span class="ul">Calm Mum</span> <span class="ul ul2">At The Gate</span></em></h1>
+  <p class="hero-promise c">They dress, brush their teeth and put their own shoes on. You drink your coffee while it&rsquo;s hot, and everyone leaves the house smiling.</p>
   <script>(function(){{var h=document.getElementById("hero-h1");if(!h)return;function go(){{h.classList.add("go");window.removeEventListener("scroll",f)}}function f(){{if(h.getBoundingClientRect().top<window.innerHeight*.75)go()}}var sc=document.querySelector(".scene");function g(){{if(window.scrollY>30&&sc){{sc.classList.add("go");window.removeEventListener("scroll",g)}}}}window.addEventListener("scroll",g,{{passive:true}});window.addEventListener("scroll",f,{{passive:true}});var m=document.querySelectorAll(".msg"),last=m[m.length-1];if(last)last.addEventListener("animationend",go);setTimeout(go,2500);}})();</script>
   <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: $27</a></div>
   <div class="b-trust">Ages 5&ndash;10 · 10 minutes a day for 5 days · Print or tablet · 30-day money-back promise</div>
@@ -212,9 +215,10 @@ HERO = f"""
 MID = f"""
 <section class="b-story"><div class="wrap">
   <p class="c-k b-r">Here&rsquo;s what nobody tells you</p>
-  <p class="b-big b-r">They&rsquo;re not lazy.<em class="b-2">They&rsquo;re using your memory.</em></p>
-  <p class="b-line b-r">Every &ldquo;shoes on&rdquo;, every &ldquo;teeth!&rdquo;, every &ldquo;where&rsquo;s your bag?&rdquo; is you remembering the morning for them.</p>
-  <p class="b-line b-r">There&rsquo;s a name for what&rsquo;s happening, and a simple 21-day way out. No charts that fade. No bribes. No shouting.</p>
+  <p class="b-big b-r">You&rsquo;re not a shouty mum.<em class="b-2">You&rsquo;re the only one holding the morning.</em></p>
+  <p class="b-line b-r">Every &ldquo;shoes on&rdquo;, every &ldquo;teeth!&rdquo;, every &ldquo;where&rsquo;s your bag?&rdquo; is you remembering the morning for everyone. By the fourth time, nobody&rsquo;s voice stays calm.</p>
+  <div class="c-proof b-r"><b>You&rsquo;re far from the only one.</b> In a survey of 2,000 American parents, 58% said school-day mornings are the most stressful part of their day.<small>OnePoll for Amazon Devices, 2021</small></div>
+  <p class="b-line b-r">There&rsquo;s a reason it keeps happening, and a simple 21-day way out. No charts that fade. No bribes. No shouting.</p>
   <p class="b-line b-r">First, a memory.</p>
 </div></section>
 
@@ -228,13 +232,15 @@ MID = f"""
 <section class="b-story b-night"><div class="wrap">
   {pic("hallway", "A messy hallway at 8:02 with one shoe on its side, an open school bag and a coat on the floor", "And now<br><em>it all runs through you.</em>", dark=True)}
   <p class="b-line b-r">You love them. They love you. But somewhere between the alarm and the school gate, getting everyone out of the door became one more thing only you can do.</p>
+  <p class="b-line b-r">&ldquo;Shoes on.&rdquo; &ldquo;Shoes on, please.&rdquo; &ldquo;SHOES. ON.&rdquo; Then the quiet drive. The goodbye that didn&rsquo;t feel like a goodbye. The guilt that sits with you until pick-up.</p>
   <p class="c-k c-k-light b-r">Tick the ones that sound like your mornings</p>
   <ul class="c-check b-r" id="check">
     <li><label><input type="checkbox"><span>You&rsquo;ve said &ldquo;shoes on&rdquo; more than twice before 8am.</span></label></li>
     <li><label><input type="checkbox"><span>You packed the school bag. Again.</span></label></li>
     <li><label><input type="checkbox"><span>&ldquo;I forgot&rdquo;, about the same thing as yesterday.</span></label></li>
     <li><label><input type="checkbox"><span>You did it yourself because asking takes longer.</span></label></li>
-    <li><label><input type="checkbox"><span>Someone got snapped at in the car.</span></label></li>
+    <li><label><input type="checkbox"><span>You&rsquo;ve said sorry in the car for shouting.</span></label></li>
+    <li><label><input type="checkbox"><span>You&rsquo;ve felt like a bad mum before 9am.</span></label></li>
     <li><label><input type="checkbox"><span>There&rsquo;s a sticker chart on the fridge that stopped in week two.</span></label></li>
   </ul>
   <p class="c-count" id="count" aria-live="polite"></p>
@@ -242,13 +248,15 @@ MID = f"""
 </div></section>
 
 <section class="b-story"><div class="wrap">
-  <p class="b-whisper b-r">&ldquo;I don&rsquo;t need a perfect morning.<br>I just want them to do it<br>without me saying it five times.&rdquo;</p>
+  <p class="b-whisper b-r">&ldquo;I don&rsquo;t need a perfect morning.<br>I just want to stop becoming<br>the mum I hear myself turning into.&rdquo;</p>
+  <div class="c-proof b-r"><b>Almost half of parents feel it too.</b> In one survey, 77% of parents found school mornings stressful, and almost half said the rush left them feeling like &ldquo;bad parents&rdquo;.<small>My Name Tags survey, reported by GoodTo</small></div>
   <p class="c-k b-r">So you tried</p>
   <div class="c-tried">
     <div class="b-r"><b>The sticker chart.</b><span>Exciting for a week. Then the stickers fell behind, nobody checked, and it became part of the wallpaper.</span></div>
     <div class="b-r"><b>Rewards and pocket money.</b><span>It worked until the question became &ldquo;What do I get?&rdquo; After that, nothing happened without a price.</span></div>
     <div class="b-r"><b>Reminding.</b><span>Calmly at first, then less calmly. It works for today, and never for tomorrow.</span></div>
     <div class="b-r"><b>Doing it yourself.</b><span>Faster this morning. Slower every morning after, because they never get the practice.</span></div>
+    <div class="b-r"><b>Getting it all ready the night before.</b><span>It helps. But at 8:02 the morning still runs on your voice.</span></div>
   </div>
   <p class="b-line b-r">Each of these leaves you in charge of remembering. That&rsquo;s why they don&rsquo;t stick. The real cause is hiding in the thing you do most.</p>
 </div></section>
@@ -261,7 +269,7 @@ MID = f"""
   <p class="b-line b-r">So the routine never moves into their head. It stays in yours.</p>
   <div class="c-proof b-r"><b>Habits are built by the setting, not the speech.</b> Researchers at University College London found that habits form when people repeat the same action in the same situation, so that something in the setting starts to trigger it.<small>Lally et al., European Journal of Social Psychology, 2010</small></div>
   <p class="b-big b-r">They aren&rsquo;t unwilling.<em class="b-2">They&rsquo;ve never had to remember.</em></p>
-  <p class="b-line b-r">And it&rsquo;s hard to feel calm when you&rsquo;re the only one holding the morning in your head.</p>
+  <p class="b-line b-r">And every reminder you give raises your voice a little more. That&rsquo;s where the shouting comes from. Not from a bad mum, but from the only memory in the house.</p>
 </div></section>
 
 <section class="b-story"><div class="wrap">
@@ -339,7 +347,7 @@ MID = f"""
     <p class="b-r"><span>Day 3</span>The pushback comes. You use the script instead of your voice, and it&rsquo;s over in a minute.</p>
     <p class="b-r"><span>Day 9</span>You realise you haven&rsquo;t said &ldquo;shoes on&rdquo; all week.</p>
     <p class="b-r"><span>Day 15</span>They point out the lunchbox you forgot.</p>
-    <p class="b-r"><span>Day 21</span>Graduation. They choose the prize. You drink your coffee while it&rsquo;s still hot.<br><em>All you said was &ldquo;well done&rdquo;.</em></p>
+    <p class="b-r"><span>Day 21</span>Graduation. They choose the prize. At the gate there&rsquo;s a hug, a wave, and nothing to feel guilty about.<br><em>All you said was &ldquo;well done&rdquo;.</em></p>
   </div>
   <p class="c-note b-r">Every child moves at their own pace. These are examples of the moments the method makes room for, not promises about your child.</p>
 </div></section>
@@ -365,7 +373,7 @@ MID = f"""
 
 OFFER_HTML = f"""
 <section class="b-story b-close" id="offer"><div class="wrap">
-  <p class="b-big b-r">You deserve mornings<em class="b-2">that run themselves.</em></p>
+  <p class="b-big b-r">You deserve to be<em class="b-2">the calm mum at the gate.</em></p>
   <p class="b-line b-r">Let this be the last school year you&rsquo;re the family alarm clock.</p>
   <div class="b-price b-r">$27 <small>one-off · instant access · all 7 pieces</small></div>
   <div class="b-pay" id="checkout">
@@ -408,10 +416,10 @@ OFFER_HTML = f"""
   <p class="b-line b-r">Keep being the morning alarm, and hope it gets easier next year.</p>
   <p class="b-line b-r">Or hand it over, starting tonight, and see what they do with the job.</p>
   <div class="c-cta b-r"><a class="btn" data-buy href="#checkout">Start Day 1 tonight: $27</a></div>
-  <p class="c-ps b-r"><b>P.S.</b> You don&rsquo;t need a stricter morning. You need one where you&rsquo;re not the only one remembering. It starts with one photo tonight, and it&rsquo;s covered by the 30-day promise.</p>
+  <p class="c-ps b-r"><b>P.S.</b> You&rsquo;re not a shouty mum. You&rsquo;re an overloaded one. Hand the remembering over, and the calm comes back. It starts with one photo tonight, and it&rsquo;s covered by the 30-day promise.</p>
 </div></section>
 
-<div class="sticky" id="sticky"><span class="st-t"><b>Ready before you ask</b><small>$27 · instant access</small></span><a class="btn sm" data-buy href="#checkout">Get it</a></div>
+<div class="sticky" id="sticky"><span class="st-t"><b>Be the calm mum at the gate</b><small>$27 · instant access</small></span><a class="btn sm" data-buy href="#checkout">Get it</a></div>
 """
 
 PAGE_JS = f"""<script>(function(){{var els=document.querySelectorAll(".b-r");if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){{els.forEach(function(e){{e.classList.add("in")}});return}}var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add("in");io.unobserve(e.target)}}}})}},{{rootMargin:"0px 0px -4% 0px"}});els.forEach(function(e){{io.observe(e)}})}})();</script>
@@ -421,7 +429,7 @@ function once(el,cb){{if(!el)return;if(!("IntersectionObserver" in window)){{cb(
 once(document.getElementById("how"),function(){{ph("ReachedMechanism")}});
 var ba=document.getElementById("ba");if(ba){{var r=ba.querySelector("input"),used=false;r.addEventListener("input",function(){{ba.style.setProperty("--x",r.value+"%");if(!used){{used=true;ph("UsedSlider")}}}})}}
 var boxes=document.querySelectorAll("#check input"),cnt=document.getElementById("count"),hit=document.getElementById("hit");
-boxes.forEach(function(b){{b.addEventListener("change",function(){{var n=0;boxes.forEach(function(x){{if(x.checked)n++}});cnt.textContent=n?("You ticked "+n+" of 6"):"";if(hit)hit.classList.toggle("on",n>=3);if(n===3)ph("Ticked3")}})}});
+boxes.forEach(function(b){{b.addEventListener("change",function(){{var n=0;boxes.forEach(function(x){{if(x.checked)n++}});cnt.textContent=n?("You ticked "+n+" of 7"):"";if(hit)hit.classList.toggle("on",n>=3);if(n===3)ph("Ticked3")}})}});
 once(document.getElementById("try"),function(){{ph("ReachedSample")}});
 once(document.getElementById("research"),function(){{ph("ReachedResearch")}});
 once(document.getElementById("inside"),function(){{ph("ReachedStack")}});
@@ -482,8 +490,8 @@ def write(path, content):
 OUT.mkdir(parents=True, exist_ok=True)
 write("styles.css", CSS)
 write("config.js", CFG)
-TITLE = "Ready Before You Ask | The 21-Day Morning &amp; Chore Ownership Playbook"
-DESC = "Right now you're the one who remembers the morning. Hand that job to your child in 21 days, about 10 minutes a day for the first five mornings."
+TITLE = "Be The Calm Mum At The School Gate | The 21-Day Morning &amp; Chore Ownership Playbook"
+DESC = "No more shouty school mornings. A 21-day handover that turns your reminders into their routine, about 10 minutes a day for the first five mornings."
 write("index.html", page(TITLE, DESC, BODY,
                          head=f'<link rel="preload" as="image" href="{IMG["after"]}" type="image/webp" fetchpriority="high">\n',
                          scripts='<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements defer></script>\n' + PAGE_JS))
