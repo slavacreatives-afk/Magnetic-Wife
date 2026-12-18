@@ -40,7 +40,9 @@ IMG = {
     "bed": CDN + "45951001-63cb-422f-9301-dc8efba8837c.webp",
     "hallway": CDN + "cb1b16cc-0bb4-4390-9ffd-0139d3c98682.webp",
     "fridge": CDN + "fde24250-51af-4795-b986-75bd7295f5e4.webp",
-    "mockup": CDN + "f42e2241-0f4d-4110-bad0-7e67459b49c6.webp",
+    "mockup": CDN + "3595c860-8643-41ac-a272-243222b95b4e.webp",
+    "after": CDN + "4d408eb8-562e-4616-bc9d-41b383b2b839.webp",
+    "pod": CDN + "2f3e30af-9510-49af-b420-a7ea133e1f72.webp",
 }
 
 
@@ -63,33 +65,56 @@ CSS_MW = (_b["CSS"] + _b["EXTRA_CSS"] + _strings(MW / "variant_b.py", {"CSS"})["
 
 # Magnetic Wife colour -> Parenting Compass neutral colour
 PALETTE = [
-    ("#FFF8ED", "#FAF8F4"), ("#F6EEE6", "#F1EDE6"), ("#E6D8C2", "#E2DDD4"), ("#1C1412", "#1E1C19"),
-    ("#2B201C", "#2B2824"), ("#7a6253", "#6E675E"), ("#D4553F", "#4A3F35"), ("#B8432F", "#2F2822"),
-    ("#E8957F", "#CDBFAE"), ("#C9974F", "#9C8B76"), ("#F4C5A5", "#D9CBB8"), ("#F6E3D6", "#EFE9E0"),
-    ("#F1E6D8", "#EDE8E0"), ("#4d3b33", "#3F3A34"), ("#5b463c", "#4A443D"), ("#3a2620", "#2E2A26"),
-    ("#E9DCCB", "#E5DFD6"), ("#3d2f29", "#3A3631"), ("#241a17", "#262320"), ("#a8917f", "#A39B90"),
-    ("#b9a594", "#B3AB9F"), ("#c9b49e", "#C9C1B5"), ("#a3907f", "#A39B90"), ("#2a1d18", "#2A2622"),
-    ("#FBF4EA", "#F6F3EE"), ("#4a3a33", "#48433D"), ("#6B4A3C", "#5A5149"), ("#1c1412", "#1E1C19"),
-    ("rgba(212,85,63", "rgba(74,63,53"), ("rgba(28,20,18", "rgba(30,28,25"), ("rgba(56,41,35", "rgba(30,28,25"),
-    ("rgba(122,98,83", "rgba(110,103,94"), ("rgba(241,230,216", "rgba(237,232,224"), ("%23D4553F", "%234A3F35"),
+    ("%23D4553F", "%23F2B57E"),
+    ("#FFF8ED", "#FBF7EF"), ("#F6EEE6", "#F3EEE3"), ("#E6D8C2", "#E4DCCB"), ("#1C1412", "#1F2A2E"),
+    ("#2B201C", "#2C3438"), ("#7a6253", "#69726F"), ("#D4553F", "#3F6B52"), ("#B8432F", "#2F5640"),
+    ("#E8957F", "#F2B57E"), ("#C9974F", "#B06F2E"), ("#F4C5A5", "#F2C79A"), ("#F6E3D6", "#F6EBDD"),
+    ("#F1E6D8", "#EDEFEA"), ("#4d3b33", "#3B4447"), ("#5b463c", "#4A5356"), ("#3a2620", "#2A3538"),
+    ("#E9DCCB", "#E3E7E3"), ("#3d2f29", "#3A4649"), ("#241a17", "#263236"), ("#a8917f", "#9AA5A3"),
+    ("#b9a594", "#AEB7B4"), ("#c9b49e", "#C9C3B5"), ("#a3907f", "#9AA5A3"), ("#2a1d18", "#26302F"),
+    ("#FBF4EA", "#F7F3EA"), ("#4a3a33", "#43494A"), ("#6B4A3C", "#4F5B5A"), ("#1c1412", "#1F2A2E"),
+    ("rgba(212,85,63", "rgba(63,107,82"), ("rgba(28,20,18", "rgba(31,42,46"), ("rgba(56,41,35", "rgba(31,42,46"),
+    ("rgba(122,98,83", "rgba(105,114,111"), ("rgba(241,230,216", "rgba(237,239,234"),
+    ('"Playfair Display"', '"Fraunces"'), ('"Albert Sans"', '"Nunito Sans"'),
 ]
 CSS = CSS_MW
 for a, b in PALETTE:
     CSS = re.sub(re.escape(a), b, CSS, flags=re.I)
 
 CSS += """
-/* Morning playbook additions */
-.c-research{max-width:34em;margin:0 auto}
-.msg .who{color:var(--accent)}
+/* Morning playbook additions: Morning Light palette, Fraunces + Nunito Sans */
+body{font-family:var(--sans)}
+.hero h1{font-weight:800;letter-spacing:-1.2px}
+.hero h1 em{color:var(--ink);font-weight:800}
+.hero h1 .ul::before{filter:drop-shadow(0 6px 14px rgba(242,181,126,.45))}
+.b-big,.b-pic figcaption,.b-pay-t,.b-seal b,.b-price{font-weight:700}
+.b-big em,.b-pic figcaption em{font-weight:500}
 .pc-brand{font-family:"Instrument Serif",Georgia,serif;font-weight:700;font-size:20px;letter-spacing:.2px;color:var(--ink);text-align:center;padding:14px 0 0}
+.pc-brand:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#F2B57E;margin-right:8px;vertical-align:1px;box-shadow:0 0 0 4px rgba(242,181,126,.25)}
 .f-brand{font-family:"Instrument Serif",Georgia,serif;font-weight:700}
 .b-pay-get li:before{content:"\\2713";font-size:14px;top:5px;font-weight:700}
 #checkout-fallback .soon{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
+/* before / after slider */
+.ba-slide{position:relative;max-width:min(100%,560px);margin:8px auto 12px;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(31,42,46,.22);aspect-ratio:4/5;background:#2A3538;touch-action:pan-y}
+.ba-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba-slide .ba-top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ba-slide .ba-line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#FBF7EF;box-shadow:0 0 12px rgba(0,0,0,.35);pointer-events:none}
+.ba-slide .ba-knob{position:absolute;top:50%;left:var(--x,50%);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#FBF7EF;box-shadow:0 6px 18px rgba(0,0,0,.3);display:grid;place-content:center;font:700 16px/1 var(--sans);color:var(--ink);pointer-events:none}
+.ba-slide input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;top:14px;padding:7px 12px;border-radius:999px;font:700 12px/1 var(--sans);letter-spacing:1.5px;text-transform:uppercase;pointer-events:none}
+.ba-tag.l{left:14px;background:rgba(31,42,46,.82);color:#EDEFEA}
+.ba-tag.r{right:14px;background:#F2B57E;color:#1F2A2E}
+.ba-cap{text-align:center;font-size:14px;color:var(--mute);margin:0 0 26px}
+/* Picture of Done photo inside the free sample */
+.c-sample img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;margin:0 0 16px}
+/* checklist reaction */
+.c-count{text-align:center;font:700 13px/1.4 var(--sans);letter-spacing:2px;text-transform:uppercase;color:#F2B57E;min-height:1.4em;margin:14px 0 0}
+.c-hit{transition:color .3s}.c-hit.on em{color:#F2B57E;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 """
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,800;0,900;1,400;1,500;1,800;1,900'
-         '&family=Albert+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900'
+         '&family=Nunito+Sans:opsz,wght@6..12,400..800&family=Instrument+Serif&display=swap" rel="stylesheet">')
 
 POSTHOG = """<script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag onFeatureFlags identify alias people.set set_config startSessionRecording stopSessionRecording".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -155,7 +180,7 @@ HERO = f"""
 <div class="pc-brand">Parenting Compass</div>
 <header class="hero" id="top"><div class="wrap">
   <figure class="scene">
-    <img class="scene-img" src="{IMG['hero']}" width="720" height="900" fetchpriority="high" decoding="async" alt="A calm hallway at 7:50 in the morning: shoes side by side on the mat and a packed school bag by the door">
+    <img class="scene-img" src="{IMG['after']}" width="720" height="900" fetchpriority="high" decoding="async" alt="A calm hallway in golden morning light: small shoes on the mat and a packed school bag by the door">
     <div class="msgs" aria-label="What your child says">
       <div class="msg"><span class="who">Your 7-year-old ☀️</span>I&rsquo;m dressed! Shoes are on 👟</div>
       <div class="msg"><span class="who">Your 7-year-old ☀️</span>I checked my picture. Bag&rsquo;s by the door ✅</div>
@@ -198,7 +223,8 @@ MID = f"""
     <li><label><input type="checkbox"><span>Someone got snapped at in the car.</span></label></li>
     <li><label><input type="checkbox"><span>There&rsquo;s a sticker chart on the fridge that stopped in week two.</span></label></li>
   </ul>
-  <p class="b-big b-r">Three or more?<em class="b-2">Then this was never about discipline.</em></p>
+  <p class="c-count" id="count" aria-live="polite"></p>
+  <p class="b-big b-r c-hit" id="hit">Three or more?<em class="b-2">Then this was never about discipline.</em></p>
 </div></section>
 
 <section class="b-story"><div class="wrap">
@@ -227,6 +253,14 @@ MID = f"""
 <section class="b-story"><div class="wrap">
   <p class="c-k b-r">The way out</p>
   <p class="b-big b-r">You don&rsquo;t need to remind better.<em class="b-2">You need to hand it over.</em></p>
+  <div class="ba-slide b-r" id="ba" style="--x:50%">
+    <img src="{IMG['after']}" alt="The same hallway on Day 21: calm, shoes on the mat, bag by the door, 7:50" loading="lazy" decoding="async" width="720" height="900">
+    <img class="ba-top" src="{IMG['hallway']}" alt="The hallway before: 8:02, a shoe on its side, an open school bag, a coat on the floor" loading="lazy" decoding="async" width="720" height="900">
+    <span class="ba-line"></span><span class="ba-knob" aria-hidden="true">&#8596;</span>
+    <span class="ba-tag l">8:02 · Before</span><span class="ba-tag r">7:50 · Day 21</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the hallway before and after the handover">
+  </div>
+  <p class="ba-cap b-r">Same hallway. Same child. Drag to see who&rsquo;s doing the remembering.</p>
   <p class="b-line b-r">We call it <b>the Handover Method</b>: 21 days, three phases, about 10 minutes a day for the first five mornings. A photo takes the place of your voice, and the routine moves from your head into theirs.</p>
   <ol class="c-steps">
     <li class="b-r"><span>Day 1</span><b>I Do</b>Run the morning together, step by step. At the end, take the <strong>Picture of Done</strong>: a photo of what &ldquo;ready&rdquo; looks like in your house.</li>
@@ -247,6 +281,7 @@ MID = f"""
 <section class="b-story b-night" id="try"><div class="wrap">
   <p class="c-k c-k-light b-r">Don&rsquo;t take our word for it. Try Day 1 tonight, free.</p>
   <div class="c-sample b-r">
+    <img src="{IMG['pod']}" alt="A printed photo of the hallway ready for school taped beside the front door, with a child's picture checklist underneath" loading="lazy" decoding="async" width="720" height="900">
     <div class="c-sample-k">Sample step · Day 1</div>
     <p class="c-sample-t">&ldquo;Take the picture.&rdquo;</p>
     <p><b>1. Do this tonight:</b> walk through tomorrow morning together: dressed, teeth, shoes, bag by the door. When it&rsquo;s all done, let them take a photo of themselves &ldquo;ready&rdquo;, or of the hallway. Print it, or keep it on a tablet by the door.</p>
@@ -370,6 +405,9 @@ PAGE_JS = f"""<script>(function(){{var els=document.querySelectorAll(".b-r");if(
 function ph(n,p){{if(window.posthog&&posthog.capture)posthog.capture(n,p||P)}}
 function once(el,cb){{if(!el)return;if(!("IntersectionObserver" in window)){{cb();return}}var io=new IntersectionObserver(function(es){{if(es[0].isIntersecting){{cb();io.disconnect()}}}},{{threshold:.3}});io.observe(el)}}
 once(document.getElementById("how"),function(){{ph("ReachedMechanism")}});
+var ba=document.getElementById("ba");if(ba){{var r=ba.querySelector("input"),used=false;r.addEventListener("input",function(){{ba.style.setProperty("--x",r.value+"%");if(!used){{used=true;ph("UsedSlider")}}}})}}
+var boxes=document.querySelectorAll("#check input"),cnt=document.getElementById("count"),hit=document.getElementById("hit");
+boxes.forEach(function(b){{b.addEventListener("change",function(){{var n=0;boxes.forEach(function(x){{if(x.checked)n++}});cnt.textContent=n?("You ticked "+n+" of 6"):"";if(hit)hit.classList.toggle("on",n>=3);if(n===3)ph("Ticked3")}})}});
 once(document.getElementById("try"),function(){{ph("ReachedSample")}});
 once(document.getElementById("research"),function(){{ph("ReachedResearch")}});
 once(document.getElementById("inside"),function(){{ph("ReachedStack")}});
@@ -433,7 +471,7 @@ write("config.js", CFG)
 TITLE = "Ready Before You Ask | The 21-Day Morning &amp; Chore Ownership Playbook"
 DESC = "Right now you're the one who remembers the morning. Hand that job to your child in 21 days, about 10 minutes a day for the first five mornings."
 write("index.html", page(TITLE, DESC, BODY,
-                         head=f'<link rel="preload" as="image" href="{IMG["hero"]}" type="image/webp" fetchpriority="high">\n',
+                         head=f'<link rel="preload" as="image" href="{IMG["after"]}" type="image/webp" fetchpriority="high">\n',
                          scripts='<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements defer></script>\n' + PAGE_JS))
 write("thank-you/index.html", page(f"Payment complete | {NAME}", "Your purchase is confirmed.", THANKS, scripts=PURCHASE_JS)
       .replace("<head>", '<head><meta name="robots" content="noindex">', 1))

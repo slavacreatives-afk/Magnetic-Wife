@@ -4,11 +4,11 @@
 <meta name="robots" content="noindex">
 <title>Ready Before You Ask | The 21-Day Morning &amp; Chore Ownership Playbook</title><meta name="description" content="Right now you're the one who remembers the morning. Hand that job to your child in 21 days, about 10 minutes a day for the first five mornings.">
 <meta property="og:title" content="Ready Before You Ask | The 21-Day Morning &amp; Chore Ownership Playbook"><meta property="og:description" content="Right now you're the one who remembers the morning. Hand that job to your child in 21 days, about 10 minutes a day for the first five mornings.">
-<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/f42e2241-0f4d-4110-bad0-7e67459b49c6.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,800;0,900;1,400;1,500;1,800;1,900&family=Albert+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/mornings-v2/styles.css?v=acf3f23b">
-<link rel="preload" as="image" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/b8431b54-5dc2-429c-92e1-720a4e7e1456.webp" type="image/webp" fetchpriority="high">
-<script src="/mornings-v2/config.js?v=acf3f23b"></script>
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/3595c860-8643-41ac-a272-243222b95b4e.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Nunito+Sans:opsz,wght@6..12,400..800&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/mornings-v2/styles.css?v=9d0dfb5b">
+<link rel="preload" as="image" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/4d408eb8-562e-4616-bc9d-41b383b2b839.webp" type="image/webp" fetchpriority="high">
+<script src="/mornings-v2/config.js?v=9d0dfb5b"></script>
 
 <!-- Pinterest Tag -->
 <meta name="p:domain_verify" content="50e8be9c7fed30f0105571d95e734a6c"/>
@@ -29,7 +29,7 @@ posthog.register({offer:'morning-chore-playbook',page_variant:'sales'});
 <div class="pc-brand">Parenting Compass</div>
 <header class="hero" id="top"><div class="wrap">
   <figure class="scene">
-    <img class="scene-img" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/b8431b54-5dc2-429c-92e1-720a4e7e1456.webp" width="720" height="900" fetchpriority="high" decoding="async" alt="A calm hallway at 7:50 in the morning: shoes side by side on the mat and a packed school bag by the door">
+    <img class="scene-img" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/4d408eb8-562e-4616-bc9d-41b383b2b839.webp" width="720" height="900" fetchpriority="high" decoding="async" alt="A calm hallway in golden morning light: small shoes on the mat and a packed school bag by the door">
     <div class="msgs" aria-label="What your child says">
       <div class="msg"><span class="who">Your 7-year-old ☀️</span>I&rsquo;m dressed! Shoes are on 👟</div>
       <div class="msg"><span class="who">Your 7-year-old ☀️</span>I checked my picture. Bag&rsquo;s by the door ✅</div>
@@ -70,7 +70,8 @@ posthog.register({offer:'morning-chore-playbook',page_variant:'sales'});
     <li><label><input type="checkbox"><span>Someone got snapped at in the car.</span></label></li>
     <li><label><input type="checkbox"><span>There&rsquo;s a sticker chart on the fridge that stopped in week two.</span></label></li>
   </ul>
-  <p class="b-big b-r">Three or more?<em class="b-2">Then this was never about discipline.</em></p>
+  <p class="c-count" id="count" aria-live="polite"></p>
+  <p class="b-big b-r c-hit" id="hit">Three or more?<em class="b-2">Then this was never about discipline.</em></p>
 </div></section>
 
 <section class="b-story"><div class="wrap">
@@ -99,6 +100,14 @@ posthog.register({offer:'morning-chore-playbook',page_variant:'sales'});
 <section class="b-story"><div class="wrap">
   <p class="c-k b-r">The way out</p>
   <p class="b-big b-r">You don&rsquo;t need to remind better.<em class="b-2">You need to hand it over.</em></p>
+  <div class="ba-slide b-r" id="ba" style="--x:50%">
+    <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/4d408eb8-562e-4616-bc9d-41b383b2b839.webp" alt="The same hallway on Day 21: calm, shoes on the mat, bag by the door, 7:50" loading="lazy" decoding="async" width="720" height="900">
+    <img class="ba-top" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/cb1b16cc-0bb4-4390-9ffd-0139d3c98682.webp" alt="The hallway before: 8:02, a shoe on its side, an open school bag, a coat on the floor" loading="lazy" decoding="async" width="720" height="900">
+    <span class="ba-line"></span><span class="ba-knob" aria-hidden="true">&#8596;</span>
+    <span class="ba-tag l">8:02 · Before</span><span class="ba-tag r">7:50 · Day 21</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the hallway before and after the handover">
+  </div>
+  <p class="ba-cap b-r">Same hallway. Same child. Drag to see who&rsquo;s doing the remembering.</p>
   <p class="b-line b-r">We call it <b>the Handover Method</b>: 21 days, three phases, about 10 minutes a day for the first five mornings. A photo takes the place of your voice, and the routine moves from your head into theirs.</p>
   <ol class="c-steps">
     <li class="b-r"><span>Day 1</span><b>I Do</b>Run the morning together, step by step. At the end, take the <strong>Picture of Done</strong>: a photo of what &ldquo;ready&rdquo; looks like in your house.</li>
@@ -119,6 +128,7 @@ posthog.register({offer:'morning-chore-playbook',page_variant:'sales'});
 <section class="b-story b-night" id="try"><div class="wrap">
   <p class="c-k c-k-light b-r">Don&rsquo;t take our word for it. Try Day 1 tonight, free.</p>
   <div class="c-sample b-r">
+    <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/2f3e30af-9510-49af-b420-a7ea133e1f72.webp" alt="A printed photo of the hallway ready for school taped beside the front door, with a child's picture checklist underneath" loading="lazy" decoding="async" width="720" height="900">
     <div class="c-sample-k">Sample step · Day 1</div>
     <p class="c-sample-t">&ldquo;Take the picture.&rdquo;</p>
     <p><b>1. Do this tonight:</b> walk through tomorrow morning together: dressed, teeth, shoes, bag by the door. When it&rsquo;s all done, let them take a photo of themselves &ldquo;ready&rdquo;, or of the hallway. Print it, or keep it on a tablet by the door.</p>
@@ -143,7 +153,7 @@ posthog.register({offer:'morning-chore-playbook',page_variant:'sales'});
 
 <section class="b-story b-blush" id="inside"><div class="wrap">
   <p class="c-k b-r">Here&rsquo;s everything you get</p>
-  <figure class="c-mock b-r"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/f42e2241-0f4d-4110-bad0-7e67459b49c6.webp" width="1100" height="829" loading="lazy" decoding="async" alt="The playbook, the 21-day tracker, routine cards and the graduation certificate on a table"></figure>
+  <figure class="c-mock b-r"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/3595c860-8643-41ac-a272-243222b95b4e.webp" width="1100" height="829" loading="lazy" decoding="async" alt="The playbook, the 21-day tracker, routine cards and the graduation certificate on a table"></figure>
   <ul class="c-stack">
     <li class="b-r"><span>01</span><div><b>The Handover Playbook</b>Why reminders keep the routine in your head, and the 21 days step by step: what to do, what to say and what to look out for, with versions for ages 5&ndash;7 and 8&ndash;10.<i>Solves: not knowing where to start.</i></div></li>
     <li class="b-r"><span>02</span><div><b>The 21-Day Morning Kit</b>Picture of Done cards, step-by-step routine strips for the door or fridge, the 21-day tracker and a graduation certificate.<i>Solves: &ldquo;Charts never stick in our house.&rdquo;</i></div></li>
@@ -245,6 +255,9 @@ posthog.register({offer:'morning-chore-playbook',page_variant:'sales'});
 function ph(n,p){if(window.posthog&&posthog.capture)posthog.capture(n,p||P)}
 function once(el,cb){if(!el)return;if(!("IntersectionObserver" in window)){cb();return}var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){cb();io.disconnect()}},{threshold:.3});io.observe(el)}
 once(document.getElementById("how"),function(){ph("ReachedMechanism")});
+var ba=document.getElementById("ba");if(ba){var r=ba.querySelector("input"),used=false;r.addEventListener("input",function(){ba.style.setProperty("--x",r.value+"%");if(!used){used=true;ph("UsedSlider")}})}
+var boxes=document.querySelectorAll("#check input"),cnt=document.getElementById("count"),hit=document.getElementById("hit");
+boxes.forEach(function(b){b.addEventListener("change",function(){var n=0;boxes.forEach(function(x){if(x.checked)n++});cnt.textContent=n?("You ticked "+n+" of 6"):"";if(hit)hit.classList.toggle("on",n>=3);if(n===3)ph("Ticked3")})});
 once(document.getElementById("try"),function(){ph("ReachedSample")});
 once(document.getElementById("research"),function(){ph("ReachedResearch")});
 once(document.getElementById("inside"),function(){ph("ReachedStack")});
