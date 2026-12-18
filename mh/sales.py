@@ -95,20 +95,22 @@ body{font-family:var(--sans)}
 .f-brand{font-family:"Instrument Serif",Georgia,serif;font-weight:700}
 .b-pay-get li:before{content:"\\2713";font-size:14px;top:5px;font-weight:700}
 #checkout-fallback .soon{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
-/* desktop: two-column hero (slider left, pitch right) */
+/* desktop: two-column hero (school vs home left, pitch right) */
 @media (min-width:960px){
- .hero2{padding:24px 0 56px}
- .hero2 .wrap{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:64px;align-items:start;max-width:1120px;text-align:left;grid-auto-flow:dense}
- .hero2 .hero-ba{grid-column:1;grid-row:1/span 6;width:100%;margin:0}
- .hero2 .ba-cap{display:none}
- .hero2 .b-cta{width:100%;max-width:420px;justify-self:start;margin:0 0 0 0!important}.hero2 .b-cta .btn{width:100%}
- .hero2 .h-kick,.hero2 h1,.hero2 .hero-promise,.hero2 .b-cta,.hero2 .b-trust,.hero2 .ve{grid-column:2;margin-left:0;margin-right:0;text-align:left}
- .hero2 .h-kick{margin-top:18px}
- .hero2 h1{font-size:clamp(56px,5.4vw,78px)}
+ .hero2{padding:24px 0 48px}
+ .hero2 .wrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);column-gap:64px;align-items:center;max-width:1120px;text-align:left;grid-auto-flow:dense}
+ .hero2 .dip{grid-column:1;grid-row:1/span 5;margin:0;max-width:none}
+ .hero2 .h-kick,.hero2 h1,.hero2 .hero-promise,.hero2 .b-cta,.hero2 .b-trust{grid-column:2;margin-left:0;margin-right:0;text-align:left}
+ .hero2 h1{font-size:clamp(48px,4.6vw,68px)}
  .hero2 h1 em{display:block}
  .hero2 .hero-promise{font-size:21px;max-width:30em}
- .hero2 .b-cta{max-width:420px}
- .hero2 .ve{grid-template-columns:1fr 1fr}
+ .hero2 .b-cta{width:100%;max-width:420px;justify-self:start;margin:0!important}.hero2 .b-cta .btn{width:100%}
+ .hw .wrap{max-width:1040px;display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:56px;align-items:center}
+ .hw .c-k,.hw .hw-steps{grid-column:1/-1}
+ .hw .hw-steps{max-width:760px}
+ .hw .ba-slide{grid-column:1;grid-row:3/span 2;margin:0}
+ .hw .ba-cap{grid-column:1;grid-row:5}
+ .hw .ve{grid-column:2;grid-row:3;margin:0;grid-template-columns:1fr 1fr}
 }
 /* hero overlay: their checklist ticking itself (not messages) */
 .msgs.tick .msg{border-radius:12px;font-weight:700;padding:8px 14px 9px}
@@ -124,6 +126,19 @@ body{font-family:var(--sans)}
 .hero2 .b-cta{margin:0 auto}
 .hero2 .ve{margin:22px 0 0;text-align:left}
 .c-proof-dark{background:#263236;border-color:#F2B57E;color:#E3E7E3}.c-proof-dark b{color:#fff}.c-proof-dark small{color:#9AA5A3}
+/* hero diptych: school vs home */
+.dip{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:4px auto 18px}
+.dip figure{margin:0;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 16px 36px rgba(31,42,46,.18);aspect-ratio:4/5;background:#2A3538}
+.dip img{display:block;width:100%;height:100%;object-fit:cover}
+.dip figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 10px;background:linear-gradient(transparent,rgba(31,42,46,.88));color:#EDEFEA;font:500 12.5px/1.3 var(--sans);text-align:left}
+.dip figcaption b{display:block;font:700 15px/1.2 var(--serif);color:#fff;margin-bottom:2px}
+.dip figure:first-child figcaption b{color:#F2B57E}
+.hw{padding-top:clamp(20px,6vw,40px)!important}
+.hw-steps{list-style:none;padding:0;margin:0 auto 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px}
+.hw-steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;font-size:13px;line-height:1.35;color:var(--mute)}
+.hw-steps span{display:grid;place-content:center;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:#F2B57E;color:#1F2A2E;font:800 13px/1 var(--sans)}
+.hw-steps b{display:block;font:700 16px/1.2 var(--serif);color:var(--ink);margin-bottom:2px}
+.hw .ve{text-align:left;max-width:560px;margin:18px auto 0}
 /* before / after slider */
 .ba-slide{position:relative;max-width:min(100%,560px);margin:8px auto 12px;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(31,42,46,.22);aspect-ratio:4/5;background:#2A3538;touch-action:pan-y}
 .ba-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -210,27 +225,40 @@ def pic(key, alt, line, dark=False):
 HERO = f"""
 <div class="pc-brand">Parenting Compass</div>
 <header class="hero hero2" id="top"><div class="wrap">
-  <p class="h-kick">For mums of 5&ndash;10 year olds who are done saying &ldquo;shoes on&rdquo;</p>
-  <h1 id="hero-h1">Be The <em><span class="ul">Calm Mum</span> <span class="ul ul2">At The Gate</span></em></h1>
-  <p class="hero-promise">In 21 days, your child learns to get themselves ready for school: dressed, teeth, shoes, bag. The same way they learned the cloakroom routine at school.</p>
-  <div class="ba-slide hero-ba" id="ba" style="--x:50%">
-    <img src="{IMG['after']}" alt="Day 21 at 7:50: shoes by the door, bag packed with lunchbox and water bottle, front door open to the morning" fetchpriority="high" decoding="async" width="720" height="900">
-    <img class="ba-top" src="{IMG['hallway']}" alt="Today at 8:02: uniform jumper on the floor, one shoe, cereal bowl on the stairs, empty lunchbox" decoding="async" width="720" height="900">
+  <p class="h-kick">For mums of 5&ndash;10 year olds</p>
+  <h1 id="hero-h1">They Do It At School. <em><span class="ul">Now They&rsquo;ll</span> <span class="ul ul2">Do It At Home.</span></em></h1>
+  <p class="hero-promise">The 21-day handover that teaches your child the morning routine the way their teacher taught the cloakroom one.</p>
+  <div class="dip">
+    <figure><img src="{IMG['school']}" alt="A school cloakroom: coats and bags neatly on pegs under a picture routine" fetchpriority="high" decoding="async" width="720" height="900"><figcaption><b>At school</b>Taught, practised, done alone</figcaption></figure>
+    <figure><img src="{IMG['hallway']}" alt="A hallway at 8:02: uniform jumper and one shoe on the floor, cereal bowl on the stairs" decoding="async" width="720" height="900"><figcaption><b>At home, 8:02</b>Only ever asked for</figcaption></figure>
+  </div>
+  <script>(function(){{var h=document.getElementById("hero-h1");if(h)setTimeout(function(){{h.classList.add("go")}},450)}})();</script>
+  <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: $27</a></div>
+  <div class="b-trust">Instant access · Print or tablet · 30-day money-back promise</div>
+</div></header>
+
+<section class="b-story hw"><div class="wrap">
+  <p class="c-k">How it works</p>
+  <ol class="hw-steps">
+    <li><span>1</span><b>Show it</b>Day 1, together</li>
+    <li><span>2</span><b>Practise it</b>Days 2&ndash;5, you coach</li>
+    <li><span>3</span><b>Hand it over</b>Days 6&ndash;21, they run it</li>
+  </ol>
+  <div class="ba-slide" id="ba" style="--x:50%">
+    <img src="{IMG['after']}" alt="Day 21 at 7:50: shoes by the door, bag packed with lunchbox and water bottle, front door open to the morning" loading="lazy" decoding="async" width="720" height="900">
+    <img class="ba-top" src="{IMG['hallway']}" alt="Today at 8:02: uniform jumper on the floor, one shoe, cereal bowl on the stairs, empty lunchbox" loading="lazy" decoding="async" width="720" height="900">
     <span class="ba-line"></span><span class="ba-knob" aria-hidden="true">&#8596;</span>
     <span class="ba-tag l">8:02 · Today</span><span class="ba-tag r">7:50 · Day 21</span>
     <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the hallway today and on Day 21">
   </div>
   <p class="ba-cap">Drag it. Same hallway, same child, 21 days apart.</p>
-  <script>(function(){{var h=document.getElementById("hero-h1");if(h)setTimeout(function(){{h.classList.add("go")}},450)}})();</script>
-  <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: $27</a></div>
-  <div class="b-trust">Instant access · Print or tablet · 30-day money-back promise</div>
   <div class="ve">
     <div><b>The outcome</b><span>Dressed, teeth, shoes and bag, by themselves</span></div>
     <div><b>The method</b><span>Show it, practise it together, hand it over</span></div>
     <div><b>The time</b><span>About 10 minutes a day for the first 5 days</span></div>
     <div><b>The proof</b><span>It&rsquo;s how they already learn routines at school</span></div>
   </div>
-</div></header>
+</div></section>
 """
 
 MID = f"""
@@ -238,8 +266,7 @@ MID = f"""
   <p class="c-k b-r">Here&rsquo;s what nobody tells you</p>
   <p class="b-big b-r">You&rsquo;re not a shouty mum.<em class="b-2">You&rsquo;re the only one holding the morning.</em></p>
   <p class="b-line b-r">Every &ldquo;shoes on&rdquo;, every &ldquo;teeth!&rdquo;, every &ldquo;where&rsquo;s your bag?&rdquo; is you remembering the morning for everyone. By the fourth time, nobody&rsquo;s voice stays calm.</p>
-  {pic("school", "A school cloakroom: a neat row of coats and bags on pegs, shoes below, and a picture routine on the wall", "At school,<br><em>it already works.</em>")}
-  <p class="b-line b-r">Coat on the peg. Bag on the hook. Reading book in the tray. Line up. A whole class does it every morning, and nobody says it five times.</p>
+  <p class="b-line b-r">Yet at school, it already works. Coat on the peg. Bag on the hook. Reading book in the tray. Line up. A whole class does it every morning, and nobody says it five times.</p>
   <p class="b-big b-r">They already can.<em class="b-2">Nobody&rsquo;s taught them at home.</em></p>
   <p class="b-line b-r">Teachers don&rsquo;t just ask for a routine. They show it, practise it together, then step back, with pictures on the wall to do the remembering. At home, we&rsquo;ve only ever asked.</p>
 </div></section>

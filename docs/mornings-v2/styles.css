@@ -357,20 +357,22 @@ body{font-family:var(--sans)}
 .f-brand{font-family:"Instrument Serif",Georgia,serif;font-weight:700}
 .b-pay-get li:before{content:"\2713";font-size:14px;top:5px;font-weight:700}
 #checkout-fallback .soon{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
-/* desktop: two-column hero (slider left, pitch right) */
+/* desktop: two-column hero (school vs home left, pitch right) */
 @media (min-width:960px){
- .hero2{padding:24px 0 56px}
- .hero2 .wrap{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:64px;align-items:start;max-width:1120px;text-align:left;grid-auto-flow:dense}
- .hero2 .hero-ba{grid-column:1;grid-row:1/span 6;width:100%;margin:0}
- .hero2 .ba-cap{display:none}
- .hero2 .b-cta{width:100%;max-width:420px;justify-self:start;margin:0 0 0 0!important}.hero2 .b-cta .btn{width:100%}
- .hero2 .h-kick,.hero2 h1,.hero2 .hero-promise,.hero2 .b-cta,.hero2 .b-trust,.hero2 .ve{grid-column:2;margin-left:0;margin-right:0;text-align:left}
- .hero2 .h-kick{margin-top:18px}
- .hero2 h1{font-size:clamp(56px,5.4vw,78px)}
+ .hero2{padding:24px 0 48px}
+ .hero2 .wrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);column-gap:64px;align-items:center;max-width:1120px;text-align:left;grid-auto-flow:dense}
+ .hero2 .dip{grid-column:1;grid-row:1/span 5;margin:0;max-width:none}
+ .hero2 .h-kick,.hero2 h1,.hero2 .hero-promise,.hero2 .b-cta,.hero2 .b-trust{grid-column:2;margin-left:0;margin-right:0;text-align:left}
+ .hero2 h1{font-size:clamp(48px,4.6vw,68px)}
  .hero2 h1 em{display:block}
  .hero2 .hero-promise{font-size:21px;max-width:30em}
- .hero2 .b-cta{max-width:420px}
- .hero2 .ve{grid-template-columns:1fr 1fr}
+ .hero2 .b-cta{width:100%;max-width:420px;justify-self:start;margin:0!important}.hero2 .b-cta .btn{width:100%}
+ .hw .wrap{max-width:1040px;display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:56px;align-items:center}
+ .hw .c-k,.hw .hw-steps{grid-column:1/-1}
+ .hw .hw-steps{max-width:760px}
+ .hw .ba-slide{grid-column:1;grid-row:3/span 2;margin:0}
+ .hw .ba-cap{grid-column:1;grid-row:5}
+ .hw .ve{grid-column:2;grid-row:3;margin:0;grid-template-columns:1fr 1fr}
 }
 /* hero overlay: their checklist ticking itself (not messages) */
 .msgs.tick .msg{border-radius:12px;font-weight:700;padding:8px 14px 9px}
@@ -386,6 +388,19 @@ body{font-family:var(--sans)}
 .hero2 .b-cta{margin:0 auto}
 .hero2 .ve{margin:22px 0 0;text-align:left}
 .c-proof-dark{background:#263236;border-color:#F2B57E;color:#E3E7E3}.c-proof-dark b{color:#fff}.c-proof-dark small{color:#9AA5A3}
+/* hero diptych: school vs home */
+.dip{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:4px auto 18px}
+.dip figure{margin:0;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 16px 36px rgba(31,42,46,.18);aspect-ratio:4/5;background:#2A3538}
+.dip img{display:block;width:100%;height:100%;object-fit:cover}
+.dip figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 10px;background:linear-gradient(transparent,rgba(31,42,46,.88));color:#EDEFEA;font:500 12.5px/1.3 var(--sans);text-align:left}
+.dip figcaption b{display:block;font:700 15px/1.2 var(--serif);color:#fff;margin-bottom:2px}
+.dip figure:first-child figcaption b{color:#F2B57E}
+.hw{padding-top:clamp(20px,6vw,40px)!important}
+.hw-steps{list-style:none;padding:0;margin:0 auto 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px}
+.hw-steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;font-size:13px;line-height:1.35;color:var(--mute)}
+.hw-steps span{display:grid;place-content:center;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:#F2B57E;color:#1F2A2E;font:800 13px/1 var(--sans)}
+.hw-steps b{display:block;font:700 16px/1.2 var(--serif);color:var(--ink);margin-bottom:2px}
+.hw .ve{text-align:left;max-width:560px;margin:18px auto 0}
 /* before / after slider */
 .ba-slide{position:relative;max-width:min(100%,560px);margin:8px auto 12px;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(31,42,46,.22);aspect-ratio:4/5;background:#2A3538;touch-action:pan-y}
 .ba-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
