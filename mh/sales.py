@@ -38,7 +38,7 @@ CDN = "https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/"
 IMG = {
     "hero": CDN + "b8431b54-5dc2-429c-92e1-720a4e7e1456.webp",
     "bed": CDN + "45951001-63cb-422f-9301-dc8efba8837c.webp",
-    "hallway": CDN + "5ac832d7-ed13-4989-918e-560a357604d2.webp",
+    "hallway": CDN + "cfdebd5f-be4c-4b52-bee6-ccf4a50b2422.webp",
     "fridge": CDN + "fde24250-51af-4795-b986-75bd7295f5e4.webp",
     "mockup": CDN + "3595c860-8643-41ac-a272-243222b95b4e.webp",
     "after": CDN + "1db94793-f3df-4933-9ad6-b7c5aeb57a14.webp",
