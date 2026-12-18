@@ -101,7 +101,7 @@ body{font-family:var(--sans)}
  .hero2 .wrap{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:64px;align-items:start;max-width:1120px;text-align:left;grid-auto-flow:dense}
  .hero2 .hero-ba{grid-column:1;grid-row:1/span 6;width:100%;margin:0}
  .hero2 .ba-cap{display:none}
- .hero2 .b-cta{width:100%;max-width:420px;justify-self:start}.hero2 .b-cta .btn{width:100%}
+ .hero2 .b-cta{width:100%;max-width:420px;justify-self:start;margin:0 0 0 0!important}.hero2 .b-cta .btn{width:100%}
  .hero2 .h-kick,.hero2 h1,.hero2 .hero-promise,.hero2 .b-cta,.hero2 .b-trust,.hero2 .ve{grid-column:2;margin-left:0;margin-right:0;text-align:left}
  .hero2 .h-kick{margin-top:18px}
  .hero2 h1{font-size:clamp(56px,5.4vw,78px)}
