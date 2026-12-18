@@ -38,10 +38,10 @@ CDN = "https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/"
 IMG = {
     "hero": CDN + "b8431b54-5dc2-429c-92e1-720a4e7e1456.webp",
     "bed": CDN + "45951001-63cb-422f-9301-dc8efba8837c.webp",
-    "hallway": CDN + "cb1b16cc-0bb4-4390-9ffd-0139d3c98682.webp",
+    "hallway": CDN + "73ed165b-8b32-441c-90a3-1f1e64fe2fc4.webp",
     "fridge": CDN + "fde24250-51af-4795-b986-75bd7295f5e4.webp",
     "mockup": CDN + "3595c860-8643-41ac-a272-243222b95b4e.webp",
-    "after": CDN + "4d408eb8-562e-4616-bc9d-41b383b2b839.webp",
+    "after": CDN + "1db94793-f3df-4933-9ad6-b7c5aeb57a14.webp",
     "pod": CDN + "2f3e30af-9510-49af-b420-a7ea133e1f72.webp",
     "school": CDN + "23277ada-7205-47d5-8969-086548eabc80.webp",
 }
@@ -95,22 +95,34 @@ body{font-family:var(--sans)}
 .f-brand{font-family:"Instrument Serif",Georgia,serif;font-weight:700}
 .b-pay-get li:before{content:"\\2713";font-size:14px;top:5px;font-weight:700}
 #checkout-fallback .soon{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
-/* desktop: two-column hero so the headline and button sit above the fold */
+/* desktop: two-column hero (slider left, pitch right) */
 @media (min-width:960px){
- .hero{padding:28px 0 56px}
- .hero .wrap{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);column-gap:64px;align-items:center;max-width:1120px}
- .hero .scene{grid-column:1;grid-row:1/span 4;margin:0;max-width:none}
- .hero .scene-img{max-height:min(78svh,640px)}
- .hero h1,.hero .hero-promise,.hero .b-cta,.hero .b-trust{grid-column:2;text-align:left;margin-left:0;margin-right:0}
- .hero h1{font-size:clamp(56px,5.6vw,80px);margin:0 0 18px}
- .hero h1 em{display:block}
- .hero .hero-promise{font-size:22px;max-width:30em;margin:0 0 26px}
- .hero .b-cta{max-width:420px;margin:0}
- .hero .b-trust{text-align:left;margin-top:14px}
+ .hero2{padding:24px 0 56px}
+ .hero2 .wrap{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:64px;align-items:start;max-width:1120px;text-align:left;grid-auto-flow:dense}
+ .hero2 .hero-ba{grid-column:1;grid-row:1/span 6;width:100%;margin:0}
+ .hero2 .ba-cap{grid-column:1;grid-row:7;text-align:center}
+ .hero2 .h-kick,.hero2 h1,.hero2 .hero-promise,.hero2 .b-cta,.hero2 .b-trust,.hero2 .ve{grid-column:2;margin-left:0;margin-right:0;text-align:left}
+ .hero2 .h-kick{margin-top:18px}
+ .hero2 h1{font-size:clamp(56px,5.4vw,78px)}
+ .hero2 h1 em{display:block}
+ .hero2 .hero-promise{font-size:21px;max-width:30em}
+ .hero2 .b-cta{max-width:420px}
+ .hero2 .ve{grid-template-columns:1fr 1fr}
 }
 /* hero overlay: their checklist ticking itself (not messages) */
 .msgs.tick .msg{border-radius:12px;font-weight:700;padding:8px 14px 9px}
 .msgs.tick .msg .who{font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:10.5px;color:#B06F2E}
+/* new hero: kicker, headline, slider as the hero visual, value boxes */
+.hero2{padding-top:10px}
+.hero2 .wrap{text-align:center}
+.h-kick{font:700 12.5px/1.45 var(--sans);letter-spacing:1.6px;text-transform:uppercase;color:#B06F2E;max-width:28em;margin:6px auto 10px;text-wrap:balance}
+.hero2 h1{margin:0 auto 12px}
+.hero2 .hero-promise{margin:0 auto 18px;text-wrap:balance}
+.hero-ba{width:min(100%,calc(52svh*.8),560px);margin:0 auto 8px}
+.hero2 .ba-cap{margin:0 0 16px}
+.hero2 .b-cta{margin:0 auto}
+.hero2 .ve{margin:22px 0 0;text-align:left}
+.c-proof-dark{background:#263236;border-color:#F2B57E;color:#E3E7E3}.c-proof-dark b{color:#fff}.c-proof-dark small{color:#9AA5A3}
 /* before / after slider */
 .ba-slide{position:relative;max-width:min(100%,560px);margin:8px auto 12px;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(31,42,46,.22);aspect-ratio:4/5;background:#2A3538;touch-action:pan-y}
 .ba-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -196,20 +208,27 @@ def pic(key, alt, line, dark=False):
 
 HERO = f"""
 <div class="pc-brand">Parenting Compass</div>
-<header class="hero" id="top"><div class="wrap">
-  <figure class="scene">
-    <img class="scene-img" src="{IMG['after']}" width="720" height="900" fetchpriority="high" decoding="async" alt="A calm hallway in golden morning light: small shoes on the mat and a packed school bag by the door">
-    <div class="msgs tick" aria-label="Their morning checklist, done by them">
-      <div class="msg"><span class="who">Their checklist · 7:42</span>✓ Dressed, teeth brushed</div>
-      <div class="msg"><span class="who">Their checklist · 7:47</span>✓ Shoes on, bag by the door</div>
-      <div class="msg"><span class="who">Their checklist · 7:50</span>✓ Checked the picture. All done.</div>
-    </div>
-  </figure>
-  <h1 class="c" id="hero-h1">Be The <em><span class="ul">Calm Mum</span> <span class="ul ul2">At The Gate</span></em></h1>
-  <p class="hero-promise c">They dress, brush their teeth and put their own shoes on. You drink your coffee while it&rsquo;s hot, and everyone leaves the house smiling.</p>
-  <script>(function(){{var h=document.getElementById("hero-h1");if(!h)return;function go(){{h.classList.add("go");window.removeEventListener("scroll",f)}}function f(){{if(h.getBoundingClientRect().top<window.innerHeight*.75)go()}}var sc=document.querySelector(".scene");function g(){{if(window.scrollY>30&&sc){{sc.classList.add("go");window.removeEventListener("scroll",g)}}}}window.addEventListener("scroll",g,{{passive:true}});window.addEventListener("scroll",f,{{passive:true}});var m=document.querySelectorAll(".msg"),last=m[m.length-1];if(last)last.addEventListener("animationend",go);setTimeout(go,2500);}})();</script>
+<header class="hero hero2" id="top"><div class="wrap">
+  <p class="h-kick">For mums of 5&ndash;10 year olds who are done saying &ldquo;shoes on&rdquo;</p>
+  <h1 id="hero-h1">Be The <em><span class="ul">Calm Mum</span> <span class="ul ul2">At The Gate</span></em></h1>
+  <p class="hero-promise">In 21 days, your child learns to get themselves ready for school: dressed, teeth, shoes, bag. The same way they learned the cloakroom routine at school.</p>
+  <div class="ba-slide hero-ba" id="ba" style="--x:50%">
+    <img src="{IMG['after']}" alt="Day 21 at 7:50: shoes by the door, bag packed with lunchbox and water bottle, front door open to the morning" fetchpriority="high" decoding="async" width="720" height="900">
+    <img class="ba-top" src="{IMG['hallway']}" alt="Today at 8:02: uniform jumper on the floor, one shoe, cereal bowl on the stairs, empty lunchbox" decoding="async" width="720" height="900">
+    <span class="ba-line"></span><span class="ba-knob" aria-hidden="true">&#8596;</span>
+    <span class="ba-tag l">8:02 · Today</span><span class="ba-tag r">7:50 · Day 21</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the hallway today and on Day 21">
+  </div>
+  <p class="ba-cap">Drag it. Same hallway, same child, 21 days apart.</p>
+  <script>(function(){{var h=document.getElementById("hero-h1");if(h)setTimeout(function(){{h.classList.add("go")}},450)}})();</script>
   <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: $27</a></div>
-  <div class="b-trust">Ages 5&ndash;10 · 10 minutes a day for 5 days · Print or tablet · 30-day money-back promise</div>
+  <div class="b-trust">Instant access · Print or tablet · 30-day money-back promise</div>
+  <div class="ve">
+    <div><b>The outcome</b><span>Dressed, teeth, shoes and bag, by themselves</span></div>
+    <div><b>The method</b><span>Show it, practise it together, hand it over</span></div>
+    <div><b>The time</b><span>About 10 minutes a day for the first 5 days</span></div>
+    <div><b>The proof</b><span>It&rsquo;s how they already learn routines at school</span></div>
+  </div>
 </div></header>
 """
 
@@ -218,24 +237,16 @@ MID = f"""
   <p class="c-k b-r">Here&rsquo;s what nobody tells you</p>
   <p class="b-big b-r">You&rsquo;re not a shouty mum.<em class="b-2">You&rsquo;re the only one holding the morning.</em></p>
   <p class="b-line b-r">Every &ldquo;shoes on&rdquo;, every &ldquo;teeth!&rdquo;, every &ldquo;where&rsquo;s your bag?&rdquo; is you remembering the morning for everyone. By the fourth time, nobody&rsquo;s voice stays calm.</p>
-  <div class="c-proof b-r"><b>You&rsquo;re far from the only one.</b> In a survey of 2,000 American parents, 58% said school-day mornings are the most stressful part of their day.<small>OnePoll for Amazon Devices, 2021</small></div>
-  <p class="b-line b-r">There&rsquo;s a reason it keeps happening, and a simple 21-day way out. No charts that fade. No bribes. No shouting.</p>
-  <p class="b-line b-r">And there&rsquo;s proof your child can do it. You&rsquo;ve already seen it.</p>
-</div></section>
-
-<section class="b-story"><div class="wrap">
   {pic("school", "A school cloakroom: a neat row of coats and bags on pegs, shoes below, and a picture routine on the wall", "At school,<br><em>it already works.</em>")}
-  <p class="b-line b-r">Every morning at the school door, it happens without you.</p>
-  <p class="b-line b-r">Coat on the peg. Bag on the hook. Reading book in the tray. Line up.</p>
-  <p class="b-line b-r">A whole class of children doing a routine on their own, and nobody is saying it five times.</p>
-  <p class="b-big b-r">They already can.<em class="b-2">You&rsquo;ve seen it.</em></p>
-  <p class="b-line b-r">It isn&rsquo;t that teachers are stricter or luckier. They don&rsquo;t just ask for the routine. They teach it: they show it, practise it together, then step back, with pictures on the wall to do the remembering.</p>
-  <p class="b-line b-r">At home, nobody has ever taught the morning. We&rsquo;ve only asked for it.</p>
+  <p class="b-line b-r">Coat on the peg. Bag on the hook. Reading book in the tray. Line up. A whole class does it every morning, and nobody says it five times.</p>
+  <p class="b-big b-r">They already can.<em class="b-2">Nobody&rsquo;s taught them at home.</em></p>
+  <p class="b-line b-r">Teachers don&rsquo;t just ask for a routine. They show it, practise it together, then step back, with pictures on the wall to do the remembering. At home, we&rsquo;ve only ever asked.</p>
 </div></section>
 
 <section class="b-story b-night"><div class="wrap">
-  {pic("hallway", "A messy hallway at 8:02 with one shoe on its side, an open school bag and a coat on the floor", "At home,<br><em>it all runs through you.</em>", dark=True)}
+  {pic("hallway", "A hallway at 8:02 on a school morning: a uniform jumper and one school shoe on the floor, an empty lunchbox and a cereal bowl on the stairs", "At home,<br><em>it all runs through you.</em>", dark=True)}
   <p class="b-line b-r">You love them. They love you. But somewhere between the alarm and the school gate, getting everyone out of the door became one more thing only you can do.</p>
+  <div class="c-proof c-proof-dark b-r"><b>You&rsquo;re far from the only one.</b> In a survey of 2,000 American parents, 58% said school-day mornings are the most stressful part of their day.<small>OnePoll for Amazon Devices, 2021</small></div>
   <p class="b-line b-r">&ldquo;Shoes on.&rdquo; &ldquo;Shoes on, please.&rdquo; &ldquo;SHOES. ON.&rdquo; Then the quiet drive. The goodbye that didn&rsquo;t feel like a goodbye. The guilt that sits with you until pick-up.</p>
   <p class="c-k c-k-light b-r">Tick the ones that sound like your mornings</p>
   <ul class="c-check b-r" id="check">
@@ -280,14 +291,6 @@ MID = f"""
 <section class="b-story"><div class="wrap">
   <p class="c-k b-r">The way out</p>
   <p class="b-big b-r">You don&rsquo;t need to remind better.<em class="b-2">You need to hand it over.</em></p>
-  <div class="ba-slide b-r" id="ba" style="--x:50%">
-    <img src="{IMG['after']}" alt="The same hallway on Day 21: calm, shoes on the mat, bag by the door, 7:50" loading="lazy" decoding="async" width="720" height="900">
-    <img class="ba-top" src="{IMG['hallway']}" alt="The hallway before: 8:02, a shoe on its side, an open school bag, a coat on the floor" loading="lazy" decoding="async" width="720" height="900">
-    <span class="ba-line"></span><span class="ba-knob" aria-hidden="true">&#8596;</span>
-    <span class="ba-tag l">8:02 · Before</span><span class="ba-tag r">7:50 · Day 21</span>
-    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the hallway before and after the handover">
-  </div>
-  <p class="ba-cap b-r">Same hallway. Same child. Drag to see who&rsquo;s doing the remembering.</p>
   <p class="b-line b-r">We call it <b>the Handover Method</b>: 21 days, three phases, about 10 minutes a day for the first five mornings. A photo takes the place of your voice, and the routine moves from your head into theirs.</p>
   <ol class="c-steps">
     <li class="b-r"><span>Day 1</span><b>I Do</b>The night before, walk through the routine together and take the <strong>Picture of Done</strong>: a photo of what &ldquo;ready&rdquo; looks like in your house. In the morning, you do it side by side, step by step.</li>

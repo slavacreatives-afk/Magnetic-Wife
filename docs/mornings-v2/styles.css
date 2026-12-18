@@ -357,22 +357,34 @@ body{font-family:var(--sans)}
 .f-brand{font-family:"Instrument Serif",Georgia,serif;font-weight:700}
 .b-pay-get li:before{content:"\2713";font-size:14px;top:5px;font-weight:700}
 #checkout-fallback .soon{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
-/* desktop: two-column hero so the headline and button sit above the fold */
+/* desktop: two-column hero (slider left, pitch right) */
 @media (min-width:960px){
- .hero{padding:28px 0 56px}
- .hero .wrap{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);column-gap:64px;align-items:center;max-width:1120px}
- .hero .scene{grid-column:1;grid-row:1/span 4;margin:0;max-width:none}
- .hero .scene-img{max-height:min(78svh,640px)}
- .hero h1,.hero .hero-promise,.hero .b-cta,.hero .b-trust{grid-column:2;text-align:left;margin-left:0;margin-right:0}
- .hero h1{font-size:clamp(56px,5.6vw,80px);margin:0 0 18px}
- .hero h1 em{display:block}
- .hero .hero-promise{font-size:22px;max-width:30em;margin:0 0 26px}
- .hero .b-cta{max-width:420px;margin:0}
- .hero .b-trust{text-align:left;margin-top:14px}
+ .hero2{padding:24px 0 56px}
+ .hero2 .wrap{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:64px;align-items:start;max-width:1120px;text-align:left;grid-auto-flow:dense}
+ .hero2 .hero-ba{grid-column:1;grid-row:1/span 6;width:100%;margin:0}
+ .hero2 .ba-cap{grid-column:1;grid-row:7;text-align:center}
+ .hero2 .h-kick,.hero2 h1,.hero2 .hero-promise,.hero2 .b-cta,.hero2 .b-trust,.hero2 .ve{grid-column:2;margin-left:0;margin-right:0;text-align:left}
+ .hero2 .h-kick{margin-top:18px}
+ .hero2 h1{font-size:clamp(56px,5.4vw,78px)}
+ .hero2 h1 em{display:block}
+ .hero2 .hero-promise{font-size:21px;max-width:30em}
+ .hero2 .b-cta{max-width:420px}
+ .hero2 .ve{grid-template-columns:1fr 1fr}
 }
 /* hero overlay: their checklist ticking itself (not messages) */
 .msgs.tick .msg{border-radius:12px;font-weight:700;padding:8px 14px 9px}
 .msgs.tick .msg .who{font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:10.5px;color:#B06F2E}
+/* new hero: kicker, headline, slider as the hero visual, value boxes */
+.hero2{padding-top:10px}
+.hero2 .wrap{text-align:center}
+.h-kick{font:700 12.5px/1.45 var(--sans);letter-spacing:1.6px;text-transform:uppercase;color:#B06F2E;max-width:28em;margin:6px auto 10px;text-wrap:balance}
+.hero2 h1{margin:0 auto 12px}
+.hero2 .hero-promise{margin:0 auto 18px;text-wrap:balance}
+.hero-ba{width:min(100%,calc(52svh*.8),560px);margin:0 auto 8px}
+.hero2 .ba-cap{margin:0 0 16px}
+.hero2 .b-cta{margin:0 auto}
+.hero2 .ve{margin:22px 0 0;text-align:left}
+.c-proof-dark{background:#263236;border-color:#F2B57E;color:#E3E7E3}.c-proof-dark b{color:#fff}.c-proof-dark small{color:#9AA5A3}
 /* before / after slider */
 .ba-slide{position:relative;max-width:min(100%,560px);margin:8px auto 12px;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(31,42,46,.22);aspect-ratio:4/5;background:#2A3538;touch-action:pan-y}
 .ba-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
