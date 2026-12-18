@@ -94,6 +94,19 @@ body{font-family:var(--sans)}
 .f-brand{font-family:"Instrument Serif",Georgia,serif;font-weight:700}
 .b-pay-get li:before{content:"\\2713";font-size:14px;top:5px;font-weight:700}
 #checkout-fallback .soon{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
+/* desktop: two-column hero so the headline and button sit above the fold */
+@media (min-width:960px){
+ .hero{padding:28px 0 56px}
+ .hero .wrap{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);column-gap:64px;align-items:center;max-width:1120px}
+ .hero .scene{grid-column:1;grid-row:1/span 4;margin:0;max-width:none}
+ .hero .scene-img{max-height:min(78svh,640px)}
+ .hero h1,.hero .hero-promise,.hero .b-cta,.hero .b-trust{grid-column:2;text-align:left;margin-left:0;margin-right:0}
+ .hero h1{font-size:clamp(56px,5.6vw,80px);margin:0 0 18px}
+ .hero h1 em{display:block}
+ .hero .hero-promise{font-size:22px;max-width:30em;margin:0 0 26px}
+ .hero .b-cta{max-width:420px;margin:0}
+ .hero .b-trust{text-align:left;margin-top:14px}
+}
 /* before / after slider */
 .ba-slide{position:relative;max-width:min(100%,560px);margin:8px auto 12px;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(31,42,46,.22);aspect-ratio:4/5;background:#2A3538;touch-action:pan-y}
 .ba-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
