@@ -373,6 +373,7 @@ body{font-family:var(--sans)}
  .hw .ba-slide{grid-column:1;grid-row:3/span 2;margin:0}
  .hw .ba-cap{grid-column:1;grid-row:5}
  .hw .ba-slide,.hw .ba-cap{grid-column:1/-1;justify-self:center;width:100%;max-width:480px}
+ #inside .ba-slide{max-width:480px;margin:40px auto 0}
  .hw .ve{grid-column:2;grid-row:3/span 2;align-self:center;margin:0;grid-template-columns:1fr 1fr}
  .hero2 .dip{gap:14px}
 }
@@ -408,6 +409,7 @@ body{font-family:var(--sans)}
 .hw .ve{text-align:left;max-width:560px;margin:18px auto 0}
 /* before / after slider */
 .ba-slide{position:relative;max-width:min(100%,560px);margin:8px auto 12px;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(31,42,46,.22);aspect-ratio:4/5;background:#2A3538;touch-action:pan-y}
+#inside .ba-slide{margin-top:32px}
 .ba-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ba-slide .ba-top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
 .ba-slide .ba-line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#FBF7EF;box-shadow:0 0 12px rgba(0,0,0,.35);pointer-events:none}

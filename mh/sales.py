@@ -111,6 +111,7 @@ body{font-family:var(--sans)}
  .hw .ba-slide{grid-column:1;grid-row:3/span 2;margin:0}
  .hw .ba-cap{grid-column:1;grid-row:5}
  .hw .ba-slide,.hw .ba-cap{grid-column:1/-1;justify-self:center;width:100%;max-width:480px}
+ #inside .ba-slide{max-width:480px;margin:40px auto 0}
  .hw .ve{grid-column:2;grid-row:3/span 2;align-self:center;margin:0;grid-template-columns:1fr 1fr}
  .hero2 .dip{gap:14px}
 }
@@ -146,6 +147,7 @@ body{font-family:var(--sans)}
 .hw .ve{text-align:left;max-width:560px;margin:18px auto 0}
 /* before / after slider */
 .ba-slide{position:relative;max-width:min(100%,560px);margin:8px auto 12px;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(31,42,46,.22);aspect-ratio:4/5;background:#2A3538;touch-action:pan-y}
+#inside .ba-slide{margin-top:32px}
 .ba-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ba-slide .ba-top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
 .ba-slide .ba-line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#FBF7EF;box-shadow:0 0 12px rgba(0,0,0,.35);pointer-events:none}
@@ -253,23 +255,6 @@ HERO = f"""
   <p class="b-big b-r">So what&rsquo;s really stopping them<em class="b-2">taking on more at home?</em></p>
   <p class="b-line b-r">It isn&rsquo;t ability, and it isn&rsquo;t effort. It comes down to two questions: what do they get for doing the job, and what happens if they don&rsquo;t?</p>
 </div></section>
-
-<section class="b-story hw"><div class="wrap">
-  <p class="c-k">How it works</p>
-  <ol class="hw-steps">
-    <li><span>1</span><b>Show it</b>Day 1, together</li>
-    <li><span>2</span><b>Practise it</b>Days 2&ndash;5, you coach</li>
-    <li><span>3</span><b>Hand it over</b>Days 6&ndash;21, they run it</li>
-  </ol>
-  <div class="ba-slide" id="ba" style="--x:50%">
-    <img src="{IMG['after']}" alt="Day 21 at 7:50: shoes by the door, bag packed with lunchbox and water bottle, front door open to the morning" loading="lazy" decoding="async" width="720" height="900">
-    <img class="ba-top" src="{IMG['hallway']}" alt="Today at 8:02: uniform jumper on the floor, one shoe, cereal bowl on the stairs, empty lunchbox" loading="lazy" decoding="async" width="720" height="900">
-    <span class="ba-line"></span><span class="ba-knob" aria-hidden="true">&#8596;</span>
-    <span class="ba-tag l">8:02 · Today</span><span class="ba-tag r">7:50 · Day 21</span>
-    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the hallway today and on Day 21">
-  </div>
-  <p class="ba-cap">Drag it. Same hallway, same child, 21 days apart.</p>
-</div></section>
 """
 
 MID = f"""
@@ -342,6 +327,14 @@ MID = f"""
     <div class="c-value-us"><span>The playbook, all 7 pieces</span><b>$27 once</b></div>
   </div>
   <p class="c-note b-r">Every child moves at their own pace. Not a replacement for professional help: if your child has a diagnosed condition, please talk to their doctor or a specialist first.</p>
+  <div class="ba-slide b-r" id="ba" style="--x:50%">
+    <img src="{IMG['after']}" alt="Day 21 at 7:50: shoes by the door, bag packed with lunchbox and water bottle, front door open to the morning" loading="lazy" decoding="async" width="720" height="900">
+    <img class="ba-top" src="{IMG['hallway']}" alt="Today at 8:02: uniform jumper on the floor, one shoe, cereal bowl on the stairs, empty lunchbox" loading="lazy" decoding="async" width="720" height="900">
+    <span class="ba-line"></span><span class="ba-knob" aria-hidden="true">&#8596;</span>
+    <span class="ba-tag l">8:02 · Today</span><span class="ba-tag r">7:50 · Day 21</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the hallway today and on Day 21">
+  </div>
+  <p class="ba-cap">Drag it. Same hallway, same child, 21 days from now.</p>
 </div></section>
 """
 
