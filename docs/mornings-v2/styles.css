@@ -363,7 +363,7 @@ body{font-family:var(--sans)}
  .hero2 .wrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);column-gap:64px;align-items:center;max-width:1120px;text-align:left;grid-auto-flow:dense}
  .hero2 .dip{grid-column:1;grid-row:1/span 5;margin:0;max-width:none}
  .hero2 .h-kick,.hero2 h1,.hero2 .hero-promise,.hero2 .b-cta,.hero2 .b-trust{grid-column:2;margin-left:0;margin-right:0;text-align:left}
- .hero2 h1{font-size:clamp(48px,4.6vw,68px)}
+ .hero2 h1{font-size:clamp(40px,3.5vw,52px)}
  .hero2 h1 em{display:block}
  .hero2 .hero-promise{font-size:21px;max-width:30em}
  .hero2 .b-cta{width:100%;max-width:420px;justify-self:start;margin:0!important}.hero2 .b-cta .btn{width:100%}
@@ -391,6 +391,9 @@ body{font-family:var(--sans)}
 .c-proof-dark{background:#263236;border-color:#F2B57E;color:#E3E7E3}.c-proof-dark b{color:#fff}.c-proof-dark small{color:#9AA5A3}
 /* hero diptych: school vs home */
 .dip{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:4px auto 18px}
+.dip.one{grid-template-columns:1fr;max-width:560px}.dip.one figure{aspect-ratio:16/10}
+@media(min-width:900px){.dip.one figure{aspect-ratio:1/1}}
+.school .dip{margin:22px auto 26px}
 .dip figure{margin:0;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 16px 36px rgba(31,42,46,.18);aspect-ratio:4/5;background:#2A3538}
 .dip img{display:block;width:100%;height:100%;object-fit:cover}
 .dip figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 10px;background:linear-gradient(transparent,rgba(31,42,46,.88));color:#EDEFEA;font:500 12.5px/1.3 var(--sans);text-align:left}

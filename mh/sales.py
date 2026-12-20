@@ -101,7 +101,7 @@ body{font-family:var(--sans)}
  .hero2 .wrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);column-gap:64px;align-items:center;max-width:1120px;text-align:left;grid-auto-flow:dense}
  .hero2 .dip{grid-column:1;grid-row:1/span 5;margin:0;max-width:none}
  .hero2 .h-kick,.hero2 h1,.hero2 .hero-promise,.hero2 .b-cta,.hero2 .b-trust{grid-column:2;margin-left:0;margin-right:0;text-align:left}
- .hero2 h1{font-size:clamp(48px,4.6vw,68px)}
+ .hero2 h1{font-size:clamp(40px,3.5vw,52px)}
  .hero2 h1 em{display:block}
  .hero2 .hero-promise{font-size:21px;max-width:30em}
  .hero2 .b-cta{width:100%;max-width:420px;justify-self:start;margin:0!important}.hero2 .b-cta .btn{width:100%}
@@ -129,6 +129,9 @@ body{font-family:var(--sans)}
 .c-proof-dark{background:#263236;border-color:#F2B57E;color:#E3E7E3}.c-proof-dark b{color:#fff}.c-proof-dark small{color:#9AA5A3}
 /* hero diptych: school vs home */
 .dip{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:4px auto 18px}
+.dip.one{grid-template-columns:1fr;max-width:560px}.dip.one figure{aspect-ratio:16/10}
+@media(min-width:900px){.dip.one figure{aspect-ratio:1/1}}
+.school .dip{margin:22px auto 26px}
 .dip figure{margin:0;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 16px 36px rgba(31,42,46,.18);aspect-ratio:4/5;background:#2A3538}
 .dip img{display:block;width:100%;height:100%;object-fit:cover}
 .dip figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 10px;background:linear-gradient(transparent,rgba(31,42,46,.88));color:#EDEFEA;font:500 12.5px/1.3 var(--sans);text-align:left}
@@ -227,16 +230,26 @@ HERO = f"""
 <div class="pc-brand">Parenting Compass</div>
 <header class="hero hero2" id="top"><div class="wrap">
   <p class="h-kick">For mums of 5&ndash;10 year olds</p>
-  <h1 id="hero-h1">They Do It At School. <em><span class="ul">Now They&rsquo;ll</span> <span class="ul ul2">Do It At Home.</span></em></h1>
-  <p class="hero-promise">The 21-day handover that teaches your child the morning routine the way their teacher taught the cloakroom one.</p>
-  <div class="dip">
-    <figure><img src="{IMG['school']}" alt="A school cloakroom: coats and bags neatly on pegs under a picture routine" fetchpriority="high" decoding="async" width="720" height="900"><figcaption><b>At school</b>Taught, practised, done alone</figcaption></figure>
-    <figure><img src="{IMG['hallway']}" alt="A hallway at 8:02: uniform jumper and one shoe on the floor, cereal bowl on the stairs" decoding="async" width="720" height="900"><figcaption><b>At home, 8:02</b>Only ever asked for</figcaption></figure>
+  <h1 id="hero-h1">In 21 Days, They&rsquo;ll Get Ready For School <em><span class="ul">All By</span> <span class="ul ul2">Themselves.</span></em></h1>
+  <p class="hero-promise">Dressed, teeth brushed, shoes on and bag by the door, without you reminding them.</p>
+  <div class="dip one">
+    <figure><img src="{IMG['after']}" alt="7:50 on a school morning: shoes by the door, bag packed with lunchbox and water bottle, front door open" fetchpriority="high" decoding="async" width="720" height="900"><figcaption><b>Day 21, 7:50</b>Dressed, shoes on, bag by the door</figcaption></figure>
   </div>
   <script>(function(){{var h=document.getElementById("hero-h1");if(h)setTimeout(function(){{h.classList.add("go")}},450)}})();</script>
   <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: $27</a></div>
   <div class="b-trust">Instant access · Print or tablet · 30-day money-back promise</div>
 </div></header>
+
+<section class="b-story school"><div class="wrap">
+  <p class="c-k b-r">Think they&rsquo;re not ready for that?</p>
+  <p class="b-big b-r">They do it at school.<em class="b-2">Now they&rsquo;ll do it at home.</em></p>
+  <p class="b-line b-r">Coat on the peg, bag on the hook, reading book in the tray, line up. Every morning, a whole class does it without being told five times.</p>
+  <div class="dip">
+    <figure><img src="{IMG['school']}" alt="A school cloakroom: coats and bags neatly on pegs under a picture routine" loading="lazy" decoding="async" width="720" height="900"><figcaption><b>At school</b>Taught, practised, done alone</figcaption></figure>
+    <figure><img src="{IMG['hallway']}" alt="A hallway at 8:02: uniform jumper and one shoe on the floor, cereal bowl on the stairs" loading="lazy" decoding="async" width="720" height="900"><figcaption><b>At home, 8:02</b>Only ever asked for</figcaption></figure>
+  </div>
+  <p class="b-line b-r">Your child can already own a routine and take the lead. Their teacher taught them how. At home, nobody has yet.</p>
+</div></section>
 
 <section class="b-story hw"><div class="wrap">
   <p class="c-k">How it works</p>
@@ -260,7 +273,6 @@ MID = f"""
 <section class="b-story"><div class="wrap">
   <p class="b-big b-r">You&rsquo;re not a shouty mum.<em class="b-2">You&rsquo;re the only one holding the morning.</em></p>
   <p class="b-line b-r">Every &ldquo;shoes on&rdquo;, every &ldquo;where&rsquo;s your bag?&rdquo; is you remembering the morning for everyone. By the fourth time, nobody&rsquo;s voice stays calm.</p>
-  <p class="b-line b-r">Yet at school it already works. Coat on the peg, bag on the hook, line up. A whole class does it, and nobody says it five times.</p>
 </div></section>
 
 <section class="b-story b-night"><div class="wrap">
