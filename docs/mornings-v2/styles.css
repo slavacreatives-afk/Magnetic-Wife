@@ -372,6 +372,7 @@ body{font-family:var(--sans)}
  .hw .hw-steps{max-width:760px}
  .hw .ba-slide{grid-column:1;grid-row:3/span 2;margin:0}
  .hw .ba-cap{grid-column:1;grid-row:5}
+ .hw .ba-slide,.hw .ba-cap{grid-column:1/-1;justify-self:center;width:100%;max-width:480px}
  .hw .ve{grid-column:2;grid-row:3/span 2;align-self:center;margin:0;grid-template-columns:1fr 1fr}
  .hero2 .dip{gap:14px}
 }
