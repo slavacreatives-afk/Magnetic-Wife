@@ -248,7 +248,9 @@ HERO = f"""
     <figure><img src="{IMG['school']}" alt="A school cloakroom: coats and bags neatly on pegs under a picture routine" loading="lazy" decoding="async" width="720" height="900"><figcaption><b>At school</b>Taught, practised, done alone</figcaption></figure>
     <figure><img src="{IMG['hallway']}" alt="A hallway at 8:02: uniform jumper and one shoe on the floor, cereal bowl on the stairs" loading="lazy" decoding="async" width="720" height="900"><figcaption><b>At home, 8:02</b>Only ever asked for</figcaption></figure>
   </div>
-  <p class="b-line b-r">Your child can already own a routine and take the lead. Their teacher taught them how. At home, nobody has yet.</p>
+  <p class="b-line b-r">At school, the job is theirs: their own peg, their own tray, their own part of the morning. Children love being given real responsibility and being treated as older than they are. Trust them with the job, and they take the lead.</p>
+  <p class="b-big b-r">So what&rsquo;s really stopping them<em class="b-2">taking on more at home?</em></p>
+  <p class="b-line b-r">It isn&rsquo;t ability, and it isn&rsquo;t effort. It&rsquo;s who holds the job.</p>
 </div></section>
 
 <section class="b-story hw"><div class="wrap">
@@ -282,8 +284,6 @@ MID = f"""
   <ul class="c-check b-r" id="check">
     <li><label><input type="checkbox"><span>&ldquo;Shoes on&rdquo;, more than twice before 8am.</span></label></li>
     <li><label><input type="checkbox"><span>You packed the school bag. Again.</span></label></li>
-    <li><label><input type="checkbox"><span>&ldquo;I forgot&rdquo;, same thing as yesterday.</span></label></li>
-    <li><label><input type="checkbox"><span>You did it yourself because asking takes longer.</span></label></li>
     <li><label><input type="checkbox"><span>You&rsquo;ve said sorry in the car for shouting.</span></label></li>
     <li><label><input type="checkbox"><span>You&rsquo;ve felt like a bad mum before 9am.</span></label></li>
     <li><label><input type="checkbox"><span>A sticker chart on the fridge stopped in week two.</span></label></li>
@@ -297,6 +297,7 @@ MID = f"""
   <p class="b-big b-r">It has a name:<em class="b-2">the Borrowed Memory.</em></p>
   <p class="b-line b-r">Sticker charts, rewards, reminding, doing it yourself: each one asks for the routine. None of them teaches it.</p>
   <p class="b-line b-r">When you remind, you do the remembering for them. Their brain never has to store &ldquo;shoes after breakfast&rdquo;, because your voice delivers it at 8:02. So the routine stays in your head, not theirs.</p>
+  <p class="b-line b-r">And every reminder quietly tells them the morning is still your job. Kids rise to responsibility when they&rsquo;re treated as old enough to own it, at school and at home. Hand them the job, not the reminder, and they start taking the initiative.</p>
   <div class="c-proof b-r"><b>Habits are built by the setting, not the speech.</b> Researchers at University College London found that habits form when people repeat the same action in the same situation, so that something in the setting starts to trigger it.<small>Lally et al., European Journal of Social Psychology, 2010</small></div>
 </div></section>
 
@@ -320,16 +321,7 @@ MID = f"""
     <p class="c-sample-t">&ldquo;Take the picture.&rdquo;</p>
     <p>The night before, walk through tomorrow together: dressed, teeth, shoes, bag by the door. Then let them photograph themselves &ldquo;ready&rdquo;. Print it or keep it on a tablet by the door.</p>
     <p class="c-why"><b>Why it works:</b> &ldquo;done&rdquo; stops being an argument. It&rsquo;s their picture, so checking it is their job.</p>
-    <p class="c-lock"><b>Day 3: &ldquo;I don&rsquo;t want to&rdquo;</b> The exact words that keep it theirs. <i>In the playbook</i></p>
   </div>
-</div></section>
-
-<section class="b-story" id="research"><div class="wrap">
-  <p class="c-k b-r">Why it works</p>
-  <div class="c-cards">
-    <div class="b-r"><b>Praise beats prizes</b><span>Across 128 studies, expected tangible rewards tended to lower children&rsquo;s own motivation, while positive feedback raised it.</span><small>Deci, Koestner &amp; Ryan, Psychological Bulletin, 1999</small></div>
-  </div>
-  <p class="c-note b-r">These studies didn&rsquo;t test this playbook. They&rsquo;re why each step is built the way it is.</p>
 </div></section>
 
 <section class="b-story b-blush" id="inside"><div class="wrap">
@@ -376,7 +368,6 @@ OFFER_HTML = f"""
   <div class="c-faq">
     <details class="b-r"><summary>My child has never done any of this alone.</summary><p>That&rsquo;s who it&rsquo;s for. Nothing is handed over until it&rsquo;s been shown (Day 1) and practised together (Days 2&ndash;5), just like at school.</p></details>
     <details class="b-r"><summary>How much time does it take?</summary><p>About 10 extra minutes on each of the first five mornings, plus 20 minutes to read the playbook. From Day 6, a quick look at the photo.</p></details>
-    <details class="b-r"><summary>I have more than one child.</summary><p>Run it for each child over the same 21 days, each with their own Picture of Done and tracker.</p></details>
     <details class="b-r"><summary>What if it&rsquo;s not for us?</summary><p>Try it for 30 days. If your mornings aren&rsquo;t calmer, reply to your receipt email and get every cent back. No questions, no forms, and you keep everything.</p></details>
   </div>
 </div></section>
@@ -397,7 +388,7 @@ function once(el,cb){{if(!el)return;if(!("IntersectionObserver" in window)){{cb(
 once(document.getElementById("how"),function(){{ph("ReachedMechanism")}});
 var ba=document.getElementById("ba");if(ba){{var r=ba.querySelector("input"),used=false;r.addEventListener("input",function(){{ba.style.setProperty("--x",r.value+"%");if(!used){{used=true;ph("UsedSlider")}}}})}}
 var boxes=document.querySelectorAll("#check input"),cnt=document.getElementById("count"),hit=document.getElementById("hit");
-boxes.forEach(function(b){{b.addEventListener("change",function(){{var n=0;boxes.forEach(function(x){{if(x.checked)n++}});cnt.textContent=n?("You ticked "+n+" of 7"):"";if(hit)hit.classList.toggle("on",n>=3);if(n===3)ph("Ticked3")}})}});
+boxes.forEach(function(b){{b.addEventListener("change",function(){{var n=0;boxes.forEach(function(x){{if(x.checked)n++}});cnt.textContent=n?("You ticked "+n+" of 5"):"";if(hit)hit.classList.toggle("on",n>=3);if(n===3)ph("Ticked3")}})}});
 once(document.getElementById("try"),function(){{ph("ReachedSample")}});
 once(document.getElementById("research"),function(){{ph("ReachedResearch")}});
 once(document.getElementById("inside"),function(){{ph("ReachedStack")}});
