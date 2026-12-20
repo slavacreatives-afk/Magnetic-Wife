@@ -6,9 +6,9 @@
 <meta property="og:title" content="Be The Calm Mum At The School Gate | The 21-Day Morning &amp; Chore Ownership Playbook"><meta property="og:description" content="No more shouty school mornings. A 21-day handover that turns your reminders into their routine, about 10 minutes a day for the first five mornings.">
 <meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/3595c860-8643-41ac-a272-243222b95b4e.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Nunito+Sans:opsz,wght@6..12,400..800&family=Instrument+Serif&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/mornings-v2/styles.css?v=99ba18f1">
+<link rel="stylesheet" href="/mornings-v2/styles.css?v=f65cec1f">
 <link rel="preload" as="image" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/1db94793-f3df-4933-9ad6-b7c5aeb57a14.webp" type="image/webp" fetchpriority="high">
-<script src="/mornings-v2/config.js?v=99ba18f1"></script>
+<script src="/mornings-v2/config.js?v=f65cec1f"></script>
 
 <!-- Pinterest Tag -->
 <meta name="p:domain_verify" content="50e8be9c7fed30f0105571d95e734a6c"/>
@@ -79,9 +79,10 @@ posthog.register({offer:'morning-chore-playbook',page_variant:'sales'});
   <p class="c-k c-k-light b-r">Tick the ones that sound like your mornings</p>
   <ul class="c-check b-r" id="check">
     <li><label><input type="checkbox"><span>&ldquo;Shoes on&rdquo;, more than twice before 8am.</span></label></li>
+    <li><label><input type="checkbox"><span>You tied their shoelaces. Even though they can.</span></label></li>
     <li><label><input type="checkbox"><span>You packed the school bag. Again.</span></label></li>
-    <li><label><input type="checkbox"><span>You&rsquo;ve said sorry in the car for shouting.</span></label></li>
-    <li><label><input type="checkbox"><span>You&rsquo;ve felt like a bad mum before 9am.</span></label></li>
+    <li><label><input type="checkbox"><span>Breakfast got eaten in the car.</span></label></li>
+    <li><label><input type="checkbox"><span>You got to school after the bell.</span></label></li>
     <li><label><input type="checkbox"><span>A sticker chart on the fridge stopped in week two.</span></label></li>
   </ul>
   <p class="c-count" id="count" aria-live="polite"></p>
@@ -186,7 +187,7 @@ function once(el,cb){if(!el)return;if(!("IntersectionObserver" in window)){cb();
 once(document.getElementById("how"),function(){ph("ReachedMechanism")});
 var ba=document.getElementById("ba");if(ba){var r=ba.querySelector("input"),used=false;r.addEventListener("input",function(){ba.style.setProperty("--x",r.value+"%");if(!used){used=true;ph("UsedSlider")}})}
 var boxes=document.querySelectorAll("#check input"),cnt=document.getElementById("count"),hit=document.getElementById("hit");
-boxes.forEach(function(b){b.addEventListener("change",function(){var n=0;boxes.forEach(function(x){if(x.checked)n++});cnt.textContent=n?("You ticked "+n+" of 5"):"";if(hit)hit.classList.toggle("on",n>=3);if(n===3)ph("Ticked3")})});
+boxes.forEach(function(b){b.addEventListener("change",function(){var n=0;boxes.forEach(function(x){if(x.checked)n++});cnt.textContent=n?("You ticked "+n+" of 6"):"";if(hit)hit.classList.toggle("on",n>=3);if(n===3)ph("Ticked3")})});
 once(document.getElementById("try"),function(){ph("ReachedSample")});
 once(document.getElementById("research"),function(){ph("ReachedResearch")});
 once(document.getElementById("inside"),function(){ph("ReachedStack")});

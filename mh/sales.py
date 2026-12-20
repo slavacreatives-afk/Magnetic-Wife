@@ -283,9 +283,10 @@ MID = f"""
   <p class="c-k c-k-light b-r">Tick the ones that sound like your mornings</p>
   <ul class="c-check b-r" id="check">
     <li><label><input type="checkbox"><span>&ldquo;Shoes on&rdquo;, more than twice before 8am.</span></label></li>
+    <li><label><input type="checkbox"><span>You tied their shoelaces. Even though they can.</span></label></li>
     <li><label><input type="checkbox"><span>You packed the school bag. Again.</span></label></li>
-    <li><label><input type="checkbox"><span>You&rsquo;ve said sorry in the car for shouting.</span></label></li>
-    <li><label><input type="checkbox"><span>You&rsquo;ve felt like a bad mum before 9am.</span></label></li>
+    <li><label><input type="checkbox"><span>Breakfast got eaten in the car.</span></label></li>
+    <li><label><input type="checkbox"><span>You got to school after the bell.</span></label></li>
     <li><label><input type="checkbox"><span>A sticker chart on the fridge stopped in week two.</span></label></li>
   </ul>
   <p class="c-count" id="count" aria-live="polite"></p>
@@ -387,7 +388,7 @@ function once(el,cb){{if(!el)return;if(!("IntersectionObserver" in window)){{cb(
 once(document.getElementById("how"),function(){{ph("ReachedMechanism")}});
 var ba=document.getElementById("ba");if(ba){{var r=ba.querySelector("input"),used=false;r.addEventListener("input",function(){{ba.style.setProperty("--x",r.value+"%");if(!used){{used=true;ph("UsedSlider")}}}})}}
 var boxes=document.querySelectorAll("#check input"),cnt=document.getElementById("count"),hit=document.getElementById("hit");
-boxes.forEach(function(b){{b.addEventListener("change",function(){{var n=0;boxes.forEach(function(x){{if(x.checked)n++}});cnt.textContent=n?("You ticked "+n+" of 5"):"";if(hit)hit.classList.toggle("on",n>=3);if(n===3)ph("Ticked3")}})}});
+boxes.forEach(function(b){{b.addEventListener("change",function(){{var n=0;boxes.forEach(function(x){{if(x.checked)n++}});cnt.textContent=n?("You ticked "+n+" of 6"):"";if(hit)hit.classList.toggle("on",n>=3);if(n===3)ph("Ticked3")}})}});
 once(document.getElementById("try"),function(){{ph("ReachedSample")}});
 once(document.getElementById("research"),function(){{ph("ReachedResearch")}});
 once(document.getElementById("inside"),function(){{ph("ReachedStack")}});
