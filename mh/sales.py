@@ -137,7 +137,7 @@ body{font-family:var(--sans)}
 .c-proof-dark{background:#263236;border-color:#F2B57E;color:#E3E7E3}.c-proof-dark b{color:#fff}.c-proof-dark small{color:#9AA5A3}
 /* hero diptych: school vs home */
 .dip{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:4px auto 18px}
-.dip.one{grid-template-columns:1fr;max-width:560px}.dip.one figure{aspect-ratio:16/10}
+.dip.one{grid-template-columns:1fr;max-width:560px}.dip.one figure{aspect-ratio:1/1}.dip.one img{object-position:50% 85%}
 @media(min-width:900px){.dip.one figure{aspect-ratio:1/1}}
 .school .dip{margin:22px auto 26px}
 .dip figure{margin:0;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 16px 36px rgba(31,42,46,.18);aspect-ratio:4/5;background:#2A3538}
@@ -242,7 +242,7 @@ HERO = f"""
   <h1 id="hero-h1">In 21 Days, They&rsquo;ll Get Ready For School <em><span class="ul">All By</span> <span class="ul ul2">Themselves.</span></em></h1>
   <p class="hero-promise">Dressed, teeth brushed, shoes on and bag by the door, without you reminding them.</p>
   <div class="dip one">
-    <figure><img src="{IMG['after']}" alt="7:50 on a school morning: shoes by the door, bag packed with lunchbox and water bottle, front door open" fetchpriority="high" decoding="async" width="720" height="900"><figcaption><b>Day 21, 7:50</b>Dressed, shoes on, bag by the door</figcaption></figure>
+    <figure><img src="/img/mornings/hero-day21.webp" alt="7:50 on a school morning, seen from Mum's side with a mug of tea in her hand: her son sits on the bottom stair putting on his own school shoes, bag packed beside him" fetchpriority="high" decoding="async" width="900" height="1125"><figcaption><b>Day 21, 7:50</b>Shoes on. Bag packed. Tea still hot.</figcaption></figure>
   </div>
   <script>(function(){{var h=document.getElementById("hero-h1");if(h)setTimeout(function(){{h.classList.add("go")}},450)}})();</script>
   <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: $27</a></div>
@@ -450,7 +450,7 @@ write("config.js", CFG)
 TITLE = "Be The Calm Mum At The School Gate | The 21-Day Morning &amp; Chore Ownership Playbook"
 DESC = "No more shouty school mornings. A 21-day handover that turns your reminders into their routine, about 10 minutes a day for the first five mornings."
 write("index.html", page(TITLE, DESC, BODY,
-                         head=f'<link rel="preload" as="image" href="{IMG["after"]}" type="image/webp" fetchpriority="high">\n',
+                         head='<link rel="preload" as="image" href="/img/mornings/hero-day21.webp" type="image/webp" fetchpriority="high">\n',
                          scripts='<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements defer></script>\n' + PAGE_JS))
 write("thank-you/index.html", page(f"Payment complete | {NAME}", "Your purchase is confirmed.", THANKS, scripts=PURCHASE_JS)
       .replace("<head>", '<head><meta name="robots" content="noindex">', 1))
