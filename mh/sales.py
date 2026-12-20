@@ -38,12 +38,12 @@ CDN = "https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/"
 IMG = {
     "hero": CDN + "b8431b54-5dc2-429c-92e1-720a4e7e1456.webp",
     "bed": CDN + "45951001-63cb-422f-9301-dc8efba8837c.webp",
-    "hallway": CDN + "cfdebd5f-be4c-4b52-bee6-ccf4a50b2422.webp",
+    "hallway": "/img/mornings/hallway-802.webp",
     "fridge": CDN + "fde24250-51af-4795-b986-75bd7295f5e4.webp",
     "mockup": CDN + "3595c860-8643-41ac-a272-243222b95b4e.webp",
-    "after": CDN + "1db94793-f3df-4933-9ad6-b7c5aeb57a14.webp",
-    "pod": CDN + "2f3e30af-9510-49af-b420-a7ea133e1f72.webp",
-    "school": CDN + "23277ada-7205-47d5-8969-086548eabc80.webp",
+    "after": "/img/mornings/hallway-750.webp",
+    "pod": "/img/mornings/pod.webp",
+    "school": "/img/mornings/school.webp",
 }
 
 
@@ -257,8 +257,8 @@ HERO = f"""
   <p class="b-big b-r">They follow a routine at school.<em class="b-2">Why can&rsquo;t they do it at home?</em></p>
   <p class="b-line b-r">Coat on the peg, bag on the hook, reading book in the tray, line up. Every morning, a whole class does it without being told five times.</p>
   <div class="dip">
-    <figure><img src="{IMG['school']}" alt="A school cloakroom: coats and bags neatly on pegs under a picture routine" loading="lazy" decoding="async" width="720" height="900"><figcaption><b>At school</b>Taught, practised, done alone</figcaption></figure>
-    <figure><img src="{IMG['hallway']}" alt="A hallway at 8:02: uniform jumper and one shoe on the floor, cereal bowl on the stairs" loading="lazy" decoding="async" width="720" height="900"><figcaption><b>At home, 8:02</b>Only ever asked for</figcaption></figure>
+    <figure><img src="{IMG['school']}" alt="A primary school cloakroom: coats and book bags on numbered pegs under a picture routine strip" loading="lazy" decoding="async" width="720" height="900"><figcaption><b>At school</b>Taught, practised, done alone</figcaption></figure>
+    <figure><img src="{IMG['hallway']}" alt="The hallway at 8:02: bag open on the floor, jumper and shoes dropped, cereal bowl on the stairs, socks and a hairbrush on the carpet" loading="lazy" decoding="async" width="720" height="900"><figcaption><b>At home, 8:02</b>Only ever asked for</figcaption></figure>
   </div>
   <p class="b-line b-r">At school, the job is theirs: their own peg, their own tray, their own part of the morning. Children love being given real responsibility and being treated as older than their age. Trust them with the job, and they take the lead.</p>
   <p class="b-big b-r">So what&rsquo;s really stopping them<em class="b-2">taking on more at home?</em></p>
