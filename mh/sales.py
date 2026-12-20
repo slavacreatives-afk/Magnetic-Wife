@@ -273,8 +273,8 @@ HERO = f"""
 
 MID = f"""
 <section class="b-story"><div class="wrap">
-  <p class="b-big b-r">You&rsquo;re not a shouty mum.<em class="b-2">You&rsquo;re the only one holding the morning.</em></p>
-  <p class="b-line b-r">Every &ldquo;shoes on&rdquo;, every &ldquo;where&rsquo;s your bag?&rdquo; is you remembering the morning for everyone. By the fourth time, nobody&rsquo;s voice stays calm.</p>
+  <p class="b-big b-r">You&rsquo;re not a shouty mum.<em class="b-2">You&rsquo;re the only one who remembers.</em></p>
+  <p class="b-line b-r">Ask once. Ask again. By the hundredth &ldquo;shoes on!&rdquo;, nobody&rsquo;s voice stays calm. Then comes the quiet car, the guilt, and the worry that they&rsquo;re learning the shouting from you.</p>
 </div></section>
 
 <section class="b-story b-night"><div class="wrap">
