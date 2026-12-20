@@ -84,6 +84,10 @@ for a, b in PALETTE:
 
 CSS += """
 /* Morning playbook additions: Morning Light palette, Fraunces + Nunito Sans */
+.bru{position:relative;display:inline-block;z-index:0;padding:0 .12em;margin:0 .04em;color:#1F2A2E;white-space:nowrap}
+.bru::before{content:'';position:absolute;z-index:-1;left:-.18em;right:-.18em;top:-.1em;bottom:-.14em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath fill='%23F2B57E' d='M8 30 C60 12 140 18 210 14 C280 10 350 8 394 22 C398 40 392 58 396 74 C340 92 260 86 190 90 C120 94 50 92 6 80 C2 62 10 46 8 30 Z'/%3E%3Cpath fill='%23F2B57E' opacity='.6' d='M20 14 C120 4 260 2 380 10 L382 16 C260 10 120 12 22 22 Z'/%3E%3Cpath fill='%23F2B57E' opacity='.6' d='M14 86 C120 98 280 96 388 84 L386 92 C280 102 120 104 16 94 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;clip-path:inset(0 100% 0 0)}
+.b-r.in .bru::before{animation:brush .55s cubic-bezier(.6,0,.3,1) .45s forwards}
+@media (prefers-reduced-motion:reduce){.bru::before{animation:none!important;clip-path:none}}
 :root{--purple:#5E3E9E;--purple-soft:#EEE7F8;--purple-light:#C3AEEC}
 .c-k.c-contra{color:var(--purple);font-weight:900;font-size:clamp(16px,4.4vw,20px);letter-spacing:2px;display:table;margin:0 auto 18px;padding:9px 18px;border-radius:999px;background:var(--purple-soft)}
 body{font-family:var(--sans)}
@@ -262,9 +266,7 @@ HERO = f"""
 MID = f"""
 <section class="b-story b-night"><div class="wrap">
   <figure class="b-pic dark b-r"><img src="/img/mornings/my-famly.webp" alt="A child's crayon drawing titled 'My famly', unfolded on a kitchen counter after a school morning: daddy, me and Amy smiling, and mumy drawn biggest with angry eyebrows and a zigzag mouth" loading="lazy" decoding="async" width="900" height="1125"></figure>
-  <p class="b-big b-r">Imagine finding this<em class="b-2">at the bottom of their school bag.</em></p>
-  <p class="b-line b-r">Daddy&rsquo;s smiling. Amy&rsquo;s smiling. Mummy&rsquo;s the one with the cross face. It isn&rsquo;t how you feel about them. It&rsquo;s how the mornings look to them.</p>
-  <p class="b-big b-r" style="margin-top:56px">You&rsquo;re not a shouty mum.<em class="b-2">You&rsquo;re the only one who remembers.</em></p>
+  <p class="b-big b-r" style="margin-top:36px">You&rsquo;re not a <span class="bru">shouty mum</span>!<em class="b-2">You&rsquo;re the only one who remembers.</em></p>
   <p class="b-line b-r">Ask once. Ask again. By the hundredth &ldquo;shoes on!&rdquo;, nobody&rsquo;s voice stays calm. Then comes the quiet car, the guilt, and the worry that they&rsquo;re learning the shouting from you.</p>
   <div class="c-proof c-proof-dark b-r"><b>You&rsquo;re far from the only one.</b> In a survey of 2,000 American parents, 58% said school-day mornings are the most stressful part of their day.<small>OnePoll for Amazon Devices, 2021</small></div>
   <p class="c-k c-k-light b-r">Tick the ones that sound like your mornings</p>
