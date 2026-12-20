@@ -285,10 +285,10 @@ MID = f"""
 <section class="b-story b-blush" id="how"><div class="wrap">
   <p class="c-k b-r">The real reason</p>
   <p class="b-big b-r">Most homes run on half a system.<em class="b-2">A reward that misses. A consequence that isn&rsquo;t one.</em></p>
-  <p class="b-line b-r">Your child will remember a promised trip to the park all week. But not their shoes. Kids remember what matters <em>to them</em>, so the job has to matter to them.</p>
-  <p class="b-line b-r">Most of us reward with what we <em>think</em> they want. But there are over 30 ways to reward a child: praise, extra TV time, getting to plan the family outing (you&rsquo;d be surprised what your little one can plan!). Find the right mix for <em>your</em> child, and the job finally matters.</p>
-  <p class="b-line b-r">Then the consequence. More shouting? No TV? That&rsquo;s just the reward taken away, and they know it comes back. A real consequence is one they feel, and one you never have to shout to deliver: forget the PE kit, and there&rsquo;s no rescue trip to school.</p>
-  <p class="b-line b-r">Get both right, then hand them the job like the big kid they want to be. That&rsquo;s when it stops being your job. You get a system you can rely on, not your voice.</p>
+  <p class="b-line b-r">They&rsquo;ll remember a promised park trip all week. But not their shoes. Kids remember what matters <em>to them</em>.</p>
+  <p class="b-line b-r">Most of us reward with what we <em>think</em> they want. There are over 30 ways: praise, extra TV, planning the family outing (you&rsquo;d be surprised what they can plan!). The right mix for <em>your</em> child makes the job matter.</p>
+  <p class="b-line b-r">Shouting or no TV just takes the reward away, and they know it comes back. A real consequence needs no shouting: forget the PE kit, no rescue trip to school.</p>
+  <p class="b-line b-r">Get both right, then hand them the job like the big kid they want to be. Now you have a system, not your voice.</p>
 </div></section>
 
 <section class="b-story"><div class="wrap">
