@@ -522,6 +522,17 @@ PRIVACY = f"""<main class="simple"><div class="wrap"><h1>Privacy notice</h1>
 </div></main>"""
 
 BODY = HERO + MID + OFFER_HTML
+
+
+def _bust(html):
+    """Add ?v=<file hash> to local images so phones never keep an old copy."""
+    def rep(m):
+        f = REPO / "docs" / m.group(1).lstrip("/")
+        return m.group(1) + ("?v=" + hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else "")
+    return re.sub(r'(/img/[\w./-]+\.webp)(?!\?)', rep, html)
+
+
+BODY = _bust(BODY)
 VERSION = hashlib.md5((CSS + BODY + CFG + PAGE_JS).encode()).hexdigest()[:8]
 
 
@@ -537,7 +548,7 @@ write("config.js", CFG)
 TITLE = "Be The Calm Mum At The School Gate | The 21-Day Morning &amp; Chore Ownership Playbook"
 DESC = "No more shouty school mornings. A 21-day handover that turns your reminders into their routine, about 10 minutes a day for the first five mornings."
 write("index.html", page(TITLE, DESC, BODY,
-                         head='<link rel="preload" as="image" href="/img/mornings/hero-day21.webp" type="image/webp" fetchpriority="high">\n',
+                         head=_bust('<link rel="preload" as="image" href="/img/mornings/hero-day21.webp" type="image/webp" fetchpriority="high">\n'),
                          scripts='<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements defer></script>\n' + PAGE_JS))
 write("thank-you/index.html", page(f"Payment complete | {NAME}", "Your purchase is confirmed.", THANKS, scripts=PURCHASE_JS)
       .replace("<head>", '<head><meta name="robots" content="noindex">', 1))
