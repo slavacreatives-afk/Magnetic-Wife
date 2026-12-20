@@ -8,10 +8,10 @@ window.MH = {
 
   /* Whop price (plan) the embedded checkout sells: $27 one-off.
      Leave empty until the product exists; the checkout then shows "opens soon". */
-  plan: "",
+  plan: "plan_OOD1fKLEEKfkb",
 
   /* Whop's own checkout page for the same plan, used if the embedded checkout fails to load. */
-  checkoutUrl: "",
+  checkoutUrl: "https://whop.com/checkout/plan_OOD1fKLEEKfkb/",
 
   /* Meta Pixel for this offer. Leave empty to switch it off. */
   pixelId: "",
