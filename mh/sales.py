@@ -242,7 +242,7 @@ HERO = f"""
 
 <section class="b-story school"><div class="wrap">
   <p class="c-k b-r">Think they&rsquo;re not ready for that?</p>
-  <p class="b-big b-r">They do it at school.<em class="b-2">Now they&rsquo;ll do it at home.</em></p>
+  <p class="b-big b-r">They follow a routine at school.<em class="b-2">Now they&rsquo;ll do it at home.</em></p>
   <p class="b-line b-r">Coat on the peg, bag on the hook, reading book in the tray, line up. Every morning, a whole class does it without being told five times.</p>
   <div class="dip">
     <figure><img src="{IMG['school']}" alt="A school cloakroom: coats and bags neatly on pegs under a picture routine" loading="lazy" decoding="async" width="720" height="900"><figcaption><b>At school</b>Taught, practised, done alone</figcaption></figure>
