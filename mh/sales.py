@@ -278,7 +278,8 @@ MID = f"""
 </div></section>
 
 <section class="b-story b-night"><div class="wrap">
-  {pic("hallway", "A hallway at 8:02 on a school morning: a uniform jumper and one school shoe on the floor, an empty lunchbox and a cereal bowl on the stairs", "At home,<br><em>it all runs through you.</em>", dark=True)}
+  <figure class="b-pic dark b-r"><img src="/img/mornings/my-famly.webp" alt="A child's crayon drawing titled 'My famly', unfolded on a kitchen counter after a school morning: daddy, me and Amy smiling, and mumy drawn biggest with angry eyebrows and a zigzag mouth" loading="lazy" decoding="async" width="900" height="1125"></figure>
+  <p class="b-big b-r">What 8:02 can look like<em class="b-2">to them.</em></p>
   <div class="c-proof c-proof-dark b-r"><b>You&rsquo;re far from the only one.</b> In a survey of 2,000 American parents, 58% said school-day mornings are the most stressful part of their day.<small>OnePoll for Amazon Devices, 2021</small></div>
   <p class="c-k c-k-light b-r">Tick the ones that sound like your mornings</p>
   <ul class="c-check b-r" id="check">
