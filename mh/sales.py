@@ -248,7 +248,7 @@ HERO = f"""
     <figure><img src="{IMG['school']}" alt="A school cloakroom: coats and bags neatly on pegs under a picture routine" loading="lazy" decoding="async" width="720" height="900"><figcaption><b>At school</b>Taught, practised, done alone</figcaption></figure>
     <figure><img src="{IMG['hallway']}" alt="A hallway at 8:02: uniform jumper and one shoe on the floor, cereal bowl on the stairs" loading="lazy" decoding="async" width="720" height="900"><figcaption><b>At home, 8:02</b>Only ever asked for</figcaption></figure>
   </div>
-  <p class="b-line b-r">At school, the job is theirs: their own peg, their own tray, their own part of the morning. Children love being given real responsibility and being treated as older than they are. Trust them with the job, and they take the lead.</p>
+  <p class="b-line b-r">At school, the job is theirs: their own peg, their own tray, their own part of the morning. Children love being given real responsibility and being treated as older than their age. Trust them with the job, and they take the lead.</p>
   <p class="b-big b-r">So what&rsquo;s really stopping them<em class="b-2">taking on more at home?</em></p>
   <p class="b-line b-r">It isn&rsquo;t ability, and it isn&rsquo;t effort. It&rsquo;s who holds the job.</p>
 </div></section>
