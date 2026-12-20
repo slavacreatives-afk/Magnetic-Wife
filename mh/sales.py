@@ -172,11 +172,95 @@ body{font-family:var(--sans)}
 /* checklist reaction */
 .c-count{text-align:center;font:700 13px/1.4 var(--sans);letter-spacing:2px;text-transform:uppercase;color:#F2B57E;min-height:1.4em;margin:14px 0 0}
 .c-hit{transition:color .3s}.c-hit.on em{color:#F2B57E;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+/* ===== Visual system v2 (Dec 20): calmer, roomier, 2 fonts, 3 colours =====
+   Fonts: Fraunces for headlines only, Nunito Sans for all reading text.
+   Colours: ivory + sand backgrounds, ink, one sage accent, apricot only as highlight. */
+:root{--ivory:#FBF7EF;--sand:#F3EDE2;--ink:#1F2A2E;--text:#3A4447;--mute:#6E7774;--line:#E6DFD1;--accent:#3F6B52;--accent2:#2F5640;--hl:#F2B57E;--hl-soft:#F6D3AE}
+body{font:400 18px/1.7 var(--sans);color:var(--text);-webkit-font-smoothing:antialiased}
+/* rhythm */
+.b-story{padding:clamp(68px,17vw,120px) 0!important}
+.b-story.school{padding-top:clamp(56px,14vw,96px)!important}
+.b-story .wrap{max-width:640px}
+.b-blush{background:var(--sand)}
+.b-close{background:var(--sand)}
+.b-night{background:var(--ink)}
+/* kickers: one quiet style everywhere */
+.c-k,.c-k.c-contra,.h-kick{display:block;background:none!important;padding:0!important;border-radius:0;font:700 12px/1.5 var(--sans)!important;letter-spacing:2.6px!important;text-transform:uppercase;color:var(--accent)!important;margin:0 auto 22px!important;max-width:30em;text-wrap:balance}
+.c-k-light{color:var(--hl)!important;margin-top:48px!important}
+.h-kick{margin:18px auto 14px!important}
+/* headlines */
+.hero h1,.hero2 h1{font-weight:700!important;letter-spacing:-.8px!important;line-height:1.08;font-size:clamp(34px,9.6vw,44px)}
+.hero h1 em{font-weight:700!important}
+.b-big{font-weight:600!important;font-size:clamp(27px,7.4vw,40px);line-height:1.18;letter-spacing:-.4px;max-width:17em;margin:0 auto 26px!important}
+.b-big em,.b-big em.b-2{font-weight:400!important;margin-top:.3em}
+.b-line+.b-big,.dip+.b-big,.c-check+.c-count+.b-big,.c-count+.b-big{margin-top:64px!important}
+.b-pic+.b-big{margin-top:44px!important}
+/* reading text: sans, comfortable, left-ish rhythm kept centred but narrow */
+.b-line,.hero-promise{font:400 clamp(17.5px,4.7vw,19.5px)/1.7 var(--sans)!important;color:var(--text);max-width:31em;margin:0 auto 20px!important;text-wrap:pretty!important}
+.b-night .b-line{color:#D9DFDB}
+.b-line b{color:var(--ink);font-weight:700}.b-night .b-line b{color:#fff}
+.hero-promise{color:var(--text);margin:0 auto 28px!important}
+.b-trust{font-size:13.5px;color:var(--mute);margin-top:16px}
+/* hero */
+.pc-brand{font:600 19px/1 var(--serif)!important;padding:22px 0 0;letter-spacing:0}
+.pc-brand:before{background:var(--hl);box-shadow:0 0 0 4px rgba(242,181,126,.22)}
+.hero2{padding-bottom:clamp(56px,14vw,88px)!important}
+.dip.one{margin:0 auto 32px}
+.dip figure{border-radius:20px;box-shadow:0 18px 44px rgba(31,42,46,.14)}
+.dip figcaption b{font-weight:600}
+.school .dip{margin:40px auto 44px}
+/* images */
+.b-pic{border-radius:20px;box-shadow:0 18px 44px rgba(31,42,46,.16);margin-bottom:0!important}
+.b-pic figcaption{font-weight:600!important}
+/* buttons: one style */
+.btn{font:700 14.5px/1.2 var(--sans)!important;letter-spacing:1.4px!important;padding:20px 26px;min-height:58px;box-shadow:0 10px 24px rgba(63,107,82,.28)!important}
+.c-cta{margin:44px auto 0}
+.btn.sm{font-size:12.5px!important;min-height:0;padding:12px 20px}
+/* cards: same radius, padding and border everywhere */
+.c-steps{gap:16px;margin:40px auto}
+.c-steps li,.c-stack li,.c-sample,.c-proof{border-radius:18px!important;padding:24px 22px!important;font-size:16.5px!important;line-height:1.65!important;color:var(--text)}
+.c-steps li{background:#fff;border:1px solid var(--line)}
+.c-steps b{font-weight:600;font-size:23px;margin:4px 0 8px}
+.c-steps span,.c-sample-k{letter-spacing:2.4px;font-size:11.5px}
+.c-stack{gap:14px;margin-top:36px}
+.c-stack li{box-shadow:none;border:1px solid var(--line);gap:16px}
+.c-stack b{font-weight:600;font-size:19px;margin-bottom:4px}
+.c-stack li>span{background:var(--sand);color:var(--accent);font-weight:800}
+.c-proof{background:rgba(255,255,255,.04)!important;border:1px solid rgba(242,181,126,.35)!important;border-left:3px solid var(--hl)!important;margin:36px auto!important;color:#D9DFDB!important}
+.c-proof b{color:#fff!important}
+.c-sample{padding:22px!important}
+.c-sample-t{font-weight:600}
+.c-mock{margin:0 auto 8px}
+.c-value{margin:40px auto 20px;border-radius:18px;box-shadow:none;border:1px solid var(--line)}
+.c-value div{padding:16px 20px}
+.c-value .c-value-us b{color:var(--hl)}
+.c-note{margin:20px auto 0;font-size:13.5px}
+#inside .ba-slide{margin-top:56px}
+.ba-slide{border-radius:20px}
+.ba-cap{margin-top:16px}
+/* checklist */
+.c-check label{font-size:17.5px;padding:16px 4px}
+.c-check input{border-color:var(--hl)}
+.c-count{color:var(--hl);margin-top:20px}
+/* offer + faq */
+.b-price{margin:8px 0 32px}
+.b-pay{border-radius:22px}
+.b-seal b,.b-pay-t{font-weight:600!important}
+.c-faq summary{font-weight:600;font-size:19px;padding:20px 34px 20px 0}
+.c-faq summary:after{top:17px}
+.c-faq p{font-size:16.5px;line-height:1.7;margin-bottom:20px}
+.c-ps{font:400 16.5px/1.7 var(--sans);margin-top:40px}
+.f-brand{font-family:var(--serif)!important;font-weight:600!important}
+@media (min-width:960px){
+ .hero2 h1{font-size:clamp(44px,3.8vw,56px)!important}
+ .hero2 .hero-promise{font-size:20px!important}
+ .b-big{font-size:42px}
+}
 """
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900'
-         '&family=Nunito+Sans:opsz,wght@6..12,400..800&family=Instrument+Serif&display=swap" rel="stylesheet">')
+         '&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap" rel="stylesheet">')
 
 POSTHOG = """<script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag onFeatureFlags identify alias people.set set_config startSessionRecording stopSessionRecording".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -269,7 +353,7 @@ HERO = f"""
 MID = f"""
 <section class="b-story b-night"><div class="wrap">
   <figure class="b-pic dark b-r"><img src="/img/mornings/my-famly.webp" alt="A child's crayon drawing titled 'My famly', unfolded on a kitchen counter after a school morning: daddy, me and Amy smiling, and mumy drawn biggest with angry eyebrows and a zigzag mouth" loading="lazy" decoding="async" width="900" height="1125"></figure>
-  <p class="b-big b-r" style="margin-top:36px">You&rsquo;re not a <span class="bru">shouty mum</span>!<em class="b-2">You&rsquo;re the only one who remembers.</em></p>
+  <p class="b-big b-r">You&rsquo;re not a <span class="bru">shouty mum</span>!<em class="b-2">You&rsquo;re the only one who remembers.</em></p>
   <p class="b-line b-r">Ask once. Ask again. By the hundredth &ldquo;shoes on!&rdquo;, nobody&rsquo;s voice stays calm. Then comes the quiet car, the guilt, and the worry that they&rsquo;re learning the shouting from you.</p>
   <div class="c-proof c-proof-dark b-r"><b>You&rsquo;re far from the only one.</b> In a survey of 2,000 American parents, 58% said school-day mornings are the most stressful part of their day.<small>OnePoll for Amazon Devices, 2021</small></div>
   <p class="c-k c-k-light b-r">Tick the ones that sound like your mornings</p>
