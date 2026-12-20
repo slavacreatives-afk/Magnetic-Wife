@@ -272,14 +272,11 @@ HERO = f"""
 """
 
 MID = f"""
-<section class="b-story"><div class="wrap">
-  <p class="b-big b-r">You&rsquo;re not a shouty mum.<em class="b-2">You&rsquo;re the only one who remembers.</em></p>
-  <p class="b-line b-r">Ask once. Ask again. By the hundredth &ldquo;shoes on!&rdquo;, nobody&rsquo;s voice stays calm. Then comes the quiet car, the guilt, and the worry that they&rsquo;re learning the shouting from you.</p>
-</div></section>
-
 <section class="b-story b-night"><div class="wrap">
   <figure class="b-pic dark b-r"><img src="/img/mornings/my-famly.webp" alt="A child's crayon drawing titled 'My famly', unfolded on a kitchen counter after a school morning: daddy, me and Amy smiling, and mumy drawn biggest with angry eyebrows and a zigzag mouth" loading="lazy" decoding="async" width="900" height="1125"></figure>
   <p class="b-big b-r">What 8:02 can look like<em class="b-2">to them.</em></p>
+  <p class="b-big b-r" style="margin-top:56px">You&rsquo;re not a shouty mum.<em class="b-2">You&rsquo;re the only one who remembers.</em></p>
+  <p class="b-line b-r">Ask once. Ask again. By the hundredth &ldquo;shoes on!&rdquo;, nobody&rsquo;s voice stays calm. Then comes the quiet car, the guilt, and the worry that they&rsquo;re learning the shouting from you.</p>
   <div class="c-proof c-proof-dark b-r"><b>You&rsquo;re far from the only one.</b> In a survey of 2,000 American parents, 58% said school-day mornings are the most stressful part of their day.<small>OnePoll for Amazon Devices, 2021</small></div>
   <p class="c-k c-k-light b-r">Tick the ones that sound like your mornings</p>
   <ul class="c-check b-r" id="check">
