@@ -350,6 +350,9 @@ html{scroll-behavior:auto}
 .bru::before{content:'';position:absolute;z-index:-1;left:-.18em;right:-.18em;top:-.1em;bottom:-.14em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath fill='%23F2B57E' d='M8 30 C60 12 140 18 210 14 C280 10 350 8 394 22 C398 40 392 58 396 74 C340 92 260 86 190 90 C120 94 50 92 6 80 C2 62 10 46 8 30 Z'/%3E%3Cpath fill='%23F2B57E' opacity='.6' d='M20 14 C120 4 260 2 380 10 L382 16 C260 10 120 12 22 22 Z'/%3E%3Cpath fill='%23F2B57E' opacity='.6' d='M14 86 C120 98 280 96 388 84 L386 92 C280 102 120 104 16 94 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;clip-path:inset(0 100% 0 0)}
 .b-r.in .bru::before{animation:brush .55s cubic-bezier(.6,0,.3,1) .45s forwards}
 @media (prefers-reduced-motion:reduce){.bru::before{animation:none!important;clip-path:none}}
+.h-kick{display:table;margin:6px auto 12px;padding:6px 14px;border-radius:999px;background:#FFE1C2;color:#B84A00;font-weight:900;letter-spacing:1.4px}
+@media (min-width:900px){.hero2 .h-kick{margin-left:0}}
+@media (max-width:899px){.hero2{padding-bottom:6px!important}.b-story.school{padding-top:22px!important}}
 :root{--purple:#5E3E9E;--purple-soft:#EEE7F8;--purple-light:#C3AEEC}
 .c-k.c-contra{color:var(--purple);font-weight:900;font-size:clamp(16px,4.4vw,20px);letter-spacing:2px;display:table;margin:0 auto 18px;padding:9px 18px;border-radius:999px;background:var(--purple-soft)}
 body{font-family:var(--sans)}
