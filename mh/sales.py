@@ -84,6 +84,8 @@ for a, b in PALETTE:
 
 CSS += """
 /* Morning playbook additions: Morning Light palette, Fraunces + Nunito Sans */
+:root{--purple:#5E3E9E;--purple-soft:#EEE7F8;--purple-light:#C3AEEC}
+.c-k.c-contra{color:var(--purple);font-weight:900;font-size:clamp(16px,4.4vw,20px);letter-spacing:2px;display:table;margin:0 auto 18px;padding:9px 18px;border-radius:999px;background:var(--purple-soft)}
 body{font-family:var(--sans)}
 .hero h1{font-weight:800;letter-spacing:-1.2px}
 .hero h1 em{color:var(--ink);font-weight:800}
@@ -244,7 +246,7 @@ HERO = f"""
 </div></header>
 
 <section class="b-story school"><div class="wrap">
-  <p class="c-k b-r">Think they&rsquo;re not ready for that?</p>
+  <p class="c-k c-contra b-r">Think they&rsquo;re not ready for that?</p>
   <p class="b-big b-r">They follow a routine at school.<em class="b-2">Why can&rsquo;t they do it at home?</em></p>
   <p class="b-line b-r">Coat on the peg, bag on the hook, reading book in the tray, line up. Every morning, a whole class does it without being told five times.</p>
   <div class="dip">

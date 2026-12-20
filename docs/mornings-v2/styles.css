@@ -346,6 +346,8 @@ html{scroll-behavior:auto}
 .c-ps{font-family:var(--serif);font-size:17px;line-height:1.55;color:#3B4447;max-width:32em;margin:28px auto 0;text-align:left}
 
 /* Morning playbook additions: Morning Light palette, Fraunces + Nunito Sans */
+:root{--purple:#5E3E9E;--purple-soft:#EEE7F8;--purple-light:#C3AEEC}
+.c-k.c-contra{color:var(--purple);font-weight:900;font-size:clamp(16px,4.4vw,20px);letter-spacing:2px;display:table;margin:0 auto 18px;padding:9px 18px;border-radius:999px;background:var(--purple-soft)}
 body{font-family:var(--sans)}
 .hero h1{font-weight:800;letter-spacing:-1.2px}
 .hero h1 em{color:var(--ink);font-weight:800}
