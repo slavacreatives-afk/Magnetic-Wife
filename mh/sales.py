@@ -250,7 +250,7 @@ HERO = f"""
   </div>
   <p class="b-line b-r">At school, the job is theirs: their own peg, their own tray, their own part of the morning. Children love being given real responsibility and being treated as older than their age. Trust them with the job, and they take the lead.</p>
   <p class="b-big b-r">So what&rsquo;s really stopping them<em class="b-2">taking on more at home?</em></p>
-  <p class="b-line b-r">It isn&rsquo;t ability, and it isn&rsquo;t effort. It&rsquo;s who holds the job.</p>
+  <p class="b-line b-r">It isn&rsquo;t ability, and it isn&rsquo;t effort. It comes down to two questions: what do they get for doing the job, and what happens if they don&rsquo;t?</p>
 </div></section>
 
 <section class="b-story hw"><div class="wrap">
@@ -294,11 +294,10 @@ MID = f"""
 
 <section class="b-story b-blush" id="how"><div class="wrap">
   <p class="c-k b-r">The real reason</p>
-  <p class="b-big b-r">It has a name:<em class="b-2">the Borrowed Memory.</em></p>
-  <p class="b-line b-r">Sticker charts, rewards, reminding, doing it yourself: each one asks for the routine. None of them teaches it.</p>
-  <p class="b-line b-r">When you remind, you do the remembering for them. Their brain never has to store &ldquo;shoes after breakfast&rdquo;, because your voice delivers it at 8:02. So the routine stays in your head, not theirs.</p>
-  <p class="b-line b-r">And every reminder quietly tells them the morning is still your job. Kids rise to responsibility when they&rsquo;re treated as old enough to own it, at school and at home. Hand them the job, not the reminder, and they start taking the initiative.</p>
-  <div class="c-proof b-r"><b>Habits are built by the setting, not the speech.</b> Researchers at University College London found that habits form when people repeat the same action in the same situation, so that something in the setting starts to trigger it.<small>Lally et al., European Journal of Social Psychology, 2010</small></div>
+  <p class="b-big b-r">What&rsquo;s the reward?<em class="b-2">And what&rsquo;s the consequence?</em></p>
+  <p class="b-line b-r">Most parents reward with what they <em>think</em> their kids want. But there are over 30 different ways to reward a child: praise, more TV time, getting to plan a family outing (you&rsquo;d be surprised what your little one can plan!). Finding the right combination for your child is step one.</p>
+  <p class="b-line b-r">Then the consequence. Is it just more shouting? No TV? That only takes the reward away. It isn&rsquo;t a real consequence, so they never take the job seriously.</p>
+  <p class="b-line b-r">Kids love responsibility and being treated as older than their age. Give them the right reward and a real consequence, and the job becomes theirs. Then you have a system you can rely on, instead of your voice.</p>
 </div></section>
 
 <section class="b-story"><div class="wrap">
@@ -306,9 +305,9 @@ MID = f"""
   <p class="b-big b-r">Don&rsquo;t remind better.<em class="b-2">Hand it over.</em></p>
   <p class="b-line b-r"><b>The Handover Method</b> is how teachers hand over any routine (researchers call it the &ldquo;gradual release of responsibility&rdquo;). A photo takes the place of your voice.</p>
   <ol class="c-steps">
-    <li class="b-r"><span>Day 1</span><b>I Do</b>Walk through it together and take the <strong>Picture of Done</strong>: a photo of what &ldquo;ready&rdquo; looks like in your house.</li>
+    <li class="b-r"><span>Day 1</span><b>I Do</b>Walk through it together, take the <strong>Picture of Done</strong> (a photo of what &ldquo;ready&rdquo; looks like in your house) and set their reward and consequence.</li>
     <li class="b-r"><span>Days 2&ndash;5</span><b>We Do</b>They lead, you coach. Stuck? You don&rsquo;t say the step, you say &ldquo;Check your picture.&rdquo;</li>
-    <li class="b-r"><span>Days 6&ndash;21</span><b>You Do</b>They run it. You check the photo, not the child. One prize on Day 21, no daily rewards.</li>
+    <li class="b-r"><span>Days 6&ndash;21</span><b>You Do</b>They run it. You check the photo, not the child, and the reward or consequence does the rest.</li>
   </ol>
   {C()}
 </div></section>
@@ -328,7 +327,7 @@ MID = f"""
   <p class="c-k b-r">Everything you get</p>
   <figure class="c-mock b-r"><img src="{IMG['mockup']}" width="1100" height="829" loading="lazy" decoding="async" alt="The playbook, the 21-day tracker, routine cards and the graduation certificate on a table"></figure>
   <ul class="c-stack">
-    <li class="b-r"><span>01</span><div><b>The Handover Playbook</b>The 21 days step by step, with versions for ages 5&ndash;7 and 8&ndash;10.</div></li>
+    <li class="b-r"><span>01</span><div><b>The Handover Playbook</b>The 21 days step by step, including the Reward &amp; Consequence Finder: 30+ rewards, real consequences, and how to find your child&rsquo;s right combination. Versions for ages 5&ndash;7 and 8&ndash;10.</div></li>
     <li class="b-r"><span>02</span><div><b>The 21-Day Morning Kit</b>Picture of Done cards, routine strips, tracker and graduation certificate.</div></li>
     <li class="b-r"><span>03</span><div><b>The Chore Ownership Pack</b>The same handover for six everyday jobs.</div></li>
     <li class="b-r"><span>+</span><div><b>Bonus: Day-3 Pushback Scripts</b>For &ldquo;I don&rsquo;t want to&rdquo;, stalling and tears.</div></li>
