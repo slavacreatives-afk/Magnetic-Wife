@@ -253,215 +253,126 @@ HERO = f"""
     <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the hallway today and on Day 21">
   </div>
   <p class="ba-cap">Drag it. Same hallway, same child, 21 days apart.</p>
-  <div class="ve">
-    <div><b>The outcome</b><span>Dressed, teeth, shoes and bag, by themselves</span></div>
-    <div><b>The method</b><span>Show it, practise it together, hand it over</span></div>
-    <div><b>The time</b><span>About 10 minutes a day for the first 5 days</span></div>
-    <div><b>The proof</b><span>It&rsquo;s how they already learn routines at school</span></div>
-  </div>
 </div></section>
 """
 
 MID = f"""
 <section class="b-story"><div class="wrap">
-  <p class="c-k b-r">Here&rsquo;s what nobody tells you</p>
   <p class="b-big b-r">You&rsquo;re not a shouty mum.<em class="b-2">You&rsquo;re the only one holding the morning.</em></p>
-  <p class="b-line b-r">Every &ldquo;shoes on&rdquo;, every &ldquo;teeth!&rdquo;, every &ldquo;where&rsquo;s your bag?&rdquo; is you remembering the morning for everyone. By the fourth time, nobody&rsquo;s voice stays calm.</p>
-  <p class="b-line b-r">Yet at school, it already works. Coat on the peg. Bag on the hook. Reading book in the tray. Line up. A whole class does it every morning, and nobody says it five times.</p>
-  <p class="b-big b-r">They already can.<em class="b-2">Nobody&rsquo;s taught them at home.</em></p>
-  <p class="b-line b-r">Teachers don&rsquo;t just ask for a routine. They show it, practise it together, then step back, with pictures on the wall to do the remembering. At home, we&rsquo;ve only ever asked.</p>
+  <p class="b-line b-r">Every &ldquo;shoes on&rdquo;, every &ldquo;where&rsquo;s your bag?&rdquo; is you remembering the morning for everyone. By the fourth time, nobody&rsquo;s voice stays calm.</p>
+  <p class="b-line b-r">Yet at school it already works. Coat on the peg, bag on the hook, line up. A whole class does it, and nobody says it five times.</p>
 </div></section>
 
 <section class="b-story b-night"><div class="wrap">
   {pic("hallway", "A hallway at 8:02 on a school morning: a uniform jumper and one school shoe on the floor, an empty lunchbox and a cereal bowl on the stairs", "At home,<br><em>it all runs through you.</em>", dark=True)}
-  <p class="b-line b-r">You love them. They love you. But somewhere between the alarm and the school gate, getting everyone out of the door became one more thing only you can do.</p>
   <div class="c-proof c-proof-dark b-r"><b>You&rsquo;re far from the only one.</b> In a survey of 2,000 American parents, 58% said school-day mornings are the most stressful part of their day.<small>OnePoll for Amazon Devices, 2021</small></div>
-  <p class="b-line b-r">&ldquo;Shoes on.&rdquo; &ldquo;Shoes on, please.&rdquo; &ldquo;SHOES. ON.&rdquo; Then the quiet drive. The goodbye that didn&rsquo;t feel like a goodbye. The guilt that sits with you until pick-up.</p>
   <p class="c-k c-k-light b-r">Tick the ones that sound like your mornings</p>
   <ul class="c-check b-r" id="check">
-    <li><label><input type="checkbox"><span>You&rsquo;ve said &ldquo;shoes on&rdquo; more than twice before 8am.</span></label></li>
+    <li><label><input type="checkbox"><span>&ldquo;Shoes on&rdquo;, more than twice before 8am.</span></label></li>
     <li><label><input type="checkbox"><span>You packed the school bag. Again.</span></label></li>
-    <li><label><input type="checkbox"><span>&ldquo;I forgot&rdquo;, about the same thing as yesterday.</span></label></li>
+    <li><label><input type="checkbox"><span>&ldquo;I forgot&rdquo;, same thing as yesterday.</span></label></li>
     <li><label><input type="checkbox"><span>You did it yourself because asking takes longer.</span></label></li>
     <li><label><input type="checkbox"><span>You&rsquo;ve said sorry in the car for shouting.</span></label></li>
     <li><label><input type="checkbox"><span>You&rsquo;ve felt like a bad mum before 9am.</span></label></li>
-    <li><label><input type="checkbox"><span>There&rsquo;s a sticker chart on the fridge that stopped in week two.</span></label></li>
+    <li><label><input type="checkbox"><span>A sticker chart on the fridge stopped in week two.</span></label></li>
   </ul>
   <p class="c-count" id="count" aria-live="polite"></p>
   <p class="b-big b-r c-hit" id="hit">Three or more?<em class="b-2">Then this was never about discipline.</em></p>
 </div></section>
 
-<section class="b-story"><div class="wrap">
-  <p class="b-whisper b-r">&ldquo;I don&rsquo;t need a perfect morning.<br>I just want to stop becoming<br>the mum I hear myself turning into.&rdquo;</p>
-  <div class="c-proof b-r"><b>Almost half of parents feel it too.</b> In one survey, 77% of parents found school mornings stressful, and almost half said the rush left them feeling like &ldquo;bad parents&rdquo;.<small>My Name Tags survey, reported by GoodTo</small></div>
-  <p class="c-k b-r">So you tried</p>
-  <div class="c-tried">
-    <div class="b-r"><b>The sticker chart.</b><span>Exciting for a week. Then the stickers fell behind, nobody checked, and it became part of the wallpaper.</span></div>
-    <div class="b-r"><b>Rewards and pocket money.</b><span>It worked until the question became &ldquo;What do I get?&rdquo; After that, nothing happened without a price.</span></div>
-    <div class="b-r"><b>Reminding.</b><span>Calmly at first, then less calmly. It works for today, and never for tomorrow.</span></div>
-    <div class="b-r"><b>Doing it yourself.</b><span>Faster this morning. Slower every morning after, because they never get the practice.</span></div>
-    <div class="b-r"><b>Getting it all ready the night before.</b><span>It helps. But at 8:02 the morning still runs on your voice.</span></div>
-  </div>
-  <p class="b-line b-r">Each of these asks for the routine. None of them teaches it. That&rsquo;s why they don&rsquo;t stick, and it&rsquo;s why you&rsquo;re still the one remembering.</p>
-</div></section>
-
 <section class="b-story b-blush" id="how"><div class="wrap">
   <p class="c-k b-r">The real reason</p>
   <p class="b-big b-r">It has a name:<em class="b-2">the Borrowed Memory.</em></p>
-  <p class="b-line b-r">At school, the routine is taught, and the pictures on the wall do the reminding. At home, it&rsquo;s only asked for, and your voice does the reminding.</p>
-  <p class="b-line b-r">A routine sticks when the same steps happen in the same order, at the same moment, until the moment itself is the reminder.</p>
-  <p class="b-line b-r">But when you remind, you do the remembering for them. Their brain never has to store &ldquo;shoes after breakfast&rdquo;, because your voice will deliver it at 8:02. Every morning.</p>
-  <p class="b-line b-r">So the routine never moves into their head. It stays in yours.</p>
+  <p class="b-line b-r">Sticker charts, rewards, reminding, doing it yourself: each one asks for the routine. None of them teaches it.</p>
+  <p class="b-line b-r">When you remind, you do the remembering for them. Their brain never has to store &ldquo;shoes after breakfast&rdquo;, because your voice delivers it at 8:02. So the routine stays in your head, not theirs.</p>
   <div class="c-proof b-r"><b>Habits are built by the setting, not the speech.</b> Researchers at University College London found that habits form when people repeat the same action in the same situation, so that something in the setting starts to trigger it.<small>Lally et al., European Journal of Social Psychology, 2010</small></div>
-  <p class="b-big b-r">They aren&rsquo;t unwilling.<em class="b-2">They&rsquo;ve never had to remember.</em></p>
-  <p class="b-line b-r">And every reminder you give raises your voice a little more. That&rsquo;s where the shouting comes from. Not from a bad mum, but from the only memory in the house.</p>
 </div></section>
 
 <section class="b-story"><div class="wrap">
   <p class="c-k b-r">The way out</p>
-  <p class="b-big b-r">You don&rsquo;t need to remind better.<em class="b-2">You need to hand it over.</em></p>
-  <p class="b-line b-r">We call it <b>the Handover Method</b>: 21 days, three phases, about 10 minutes a day for the first five mornings. A photo takes the place of your voice, and the routine moves from your head into theirs.</p>
+  <p class="b-big b-r">Don&rsquo;t remind better.<em class="b-2">Hand it over.</em></p>
+  <p class="b-line b-r"><b>The Handover Method</b> is how teachers hand over any routine (researchers call it the &ldquo;gradual release of responsibility&rdquo;). A photo takes the place of your voice.</p>
   <ol class="c-steps">
-    <li class="b-r"><span>Day 1</span><b>I Do</b>The night before, walk through the routine together and take the <strong>Picture of Done</strong>: a photo of what &ldquo;ready&rdquo; looks like in your house. In the morning, you do it side by side, step by step.</li>
-    <li class="b-r"><span>Days 2&ndash;5</span><b>We Do</b>They lead and you coach. When they get stuck, you don&rsquo;t say the step. You say &ldquo;Check your picture.&rdquo; Day 3 is when the pushback usually peaks, so you get the exact words for it.</li>
-    <li class="b-r"><span>Days 6&ndash;21</span><b>You Do</b>They run it. You check the photo, not the child. On Day 21 they earn the one prize you chose together on Day 1, with no daily rewards to keep topping up.</li>
+    <li class="b-r"><span>Day 1</span><b>I Do</b>Walk through it together and take the <strong>Picture of Done</strong>: a photo of what &ldquo;ready&rdquo; looks like in your house.</li>
+    <li class="b-r"><span>Days 2&ndash;5</span><b>We Do</b>They lead, you coach. Stuck? You don&rsquo;t say the step, you say &ldquo;Check your picture.&rdquo;</li>
+    <li class="b-r"><span>Days 6&ndash;21</span><b>You Do</b>They run it. You check the photo, not the child. One prize on Day 21, no daily rewards.</li>
   </ol>
-  <div class="c-grid b-r">
-    <div class="c-grid-h"><span>Reminder mode</span><span>After the handover</span></div>
-    <div><span>&ldquo;Shoes on!&rdquo;</span><span>&ldquo;Check your picture.&rdquo;</span></div>
-    <div><span>&ldquo;Did you brush your teeth?&rdquo;</span><span>&ldquo;Show me your picture.&rdquo;</span></div>
-    <div><span>Packing the bag yourself</span><span>Bag by the door, packed by them</span></div>
-    <div><span>A sticker for every task</span><span>One prize on Day 21</span></div>
-    <div><span>You remember the morning</span><span>They remember the morning</span></div>
-  </div>
   {C()}
 </div></section>
 
 <section class="b-story b-night" id="try"><div class="wrap">
-  <p class="c-k c-k-light b-r">Don&rsquo;t take our word for it. Try Day 1 tonight, free.</p>
+  <p class="c-k c-k-light b-r">Try Day 1 tonight, free</p>
   <div class="c-sample b-r">
     <img src="{IMG['pod']}" alt="A printed photo of the hallway ready for school taped beside the front door, with a child's picture checklist underneath" loading="lazy" decoding="async" width="720" height="900">
     <div class="c-sample-k">Sample step · Day 1</div>
     <p class="c-sample-t">&ldquo;Take the picture.&rdquo;</p>
-    <p><b>1. The night before Day 1:</b> walk through tomorrow morning together: dressed, teeth, shoes, bag by the door. When it&rsquo;s all done, let them take a photo of themselves &ldquo;ready&rdquo;, or of the hallway. Print it, or keep it on a tablet by the door. In the morning, do it side by side.</p>
-    <p class="c-why"><b>Why it works:</b> &ldquo;done&rdquo; stops being an argument. It&rsquo;s a picture they made, so checking it becomes their job, not yours.</p>
-    <p class="c-lock"><b>2. When they say &ldquo;I don&rsquo;t want to&rdquo; on Day 3</b> The exact words that keep it theirs, without a fight. <i>In the playbook</i></p>
-    <p class="c-lock"><b>3. The morning you say nothing</b> How to step back on Day 6, and what to do if they stall. <i>In the playbook</i></p>
+    <p>The night before, walk through tomorrow together: dressed, teeth, shoes, bag by the door. Then let them photograph themselves &ldquo;ready&rdquo;. Print it or keep it on a tablet by the door.</p>
+    <p class="c-why"><b>Why it works:</b> &ldquo;done&rdquo; stops being an argument. It&rsquo;s their picture, so checking it is their job.</p>
+    <p class="c-lock"><b>Day 3: &ldquo;I don&rsquo;t want to&rdquo;</b> The exact words that keep it theirs. <i>In the playbook</i></p>
   </div>
-  <p class="b-line b-r">That&rsquo;s 1 day of 21. The others cover the first coached mornings, the Day 3 pushback, siblings who copy each other (or don&rsquo;t), the morning you stay quiet, choosing the prize, and what to do after a sick day or a holiday.</p>
 </div></section>
 
 <section class="b-story" id="research"><div class="wrap">
   <p class="c-k b-r">Why it works</p>
-  <p class="b-big b-r">It isn&rsquo;t willpower.<em class="b-2">It&rsquo;s how routines are learned.</em></p>
   <div class="c-cards">
-    <div class="b-r"><b>I do, we do, you do</b><span>It&rsquo;s how teachers hand over any new skill: show it, practise it together, then let the learner do it alone. Researchers call it the &ldquo;gradual release of responsibility&rdquo;.</span><small>Pearson &amp; Gallagher, Educational Leadership, 1983</small></div>
-    <div class="b-r"><b>Same place, same cue</b><span>New habits formed when people repeated an action in the same situation every day. Missing a single day didn&rsquo;t materially affect the process.</span><small>Lally et al., University College London, 2010</small></div>
-    <div class="b-r"><b>Rewards can backfire</b><span>Preschoolers who expected a reward for drawing later chose to draw less in their free time than children who didn&rsquo;t expect one.</span><small>Lepper, Greene &amp; Nisbett, Stanford, 1973</small></div>
     <div class="b-r"><b>Praise beats prizes</b><span>Across 128 studies, expected tangible rewards tended to lower children&rsquo;s own motivation, while positive feedback raised it.</span><small>Deci, Koestner &amp; Ryan, Psychological Bulletin, 1999</small></div>
   </div>
-  <p class="c-note b-r">These studies didn&rsquo;t test this playbook. They&rsquo;re the reason each step is built the way it is: the photo is the cue, &ldquo;well done&rdquo; replaces the stickers, and 21 days is the handover, not a promise that the habit is finished.</p>
-</div></section>
-
-<section class="b-story"><div class="wrap">
-  <p class="c-k b-r">Starting from zero?</p>
-  <p class="b-big b-r">Never done it on their own?<em class="b-2">Good. That&rsquo;s who it&rsquo;s for.</em></p>
-  <p class="b-line b-r">This isn&rsquo;t a test of whether your child can already run the morning. It assumes they can&rsquo;t yet.</p>
-  <p class="b-line b-r">That&rsquo;s why Day 1 is done together, Days 2&ndash;5 are coached, and they only take over on Day 6, after practising it five times with you beside them.</p>
-  <p class="b-line b-r">Nothing is expected of them that hasn&rsquo;t been shown first. Just like at school.</p>
+  <p class="c-note b-r">These studies didn&rsquo;t test this playbook. They&rsquo;re why each step is built the way it is.</p>
 </div></section>
 
 <section class="b-story b-blush" id="inside"><div class="wrap">
-  <p class="c-k b-r">Here&rsquo;s everything you get</p>
+  <p class="c-k b-r">Everything you get</p>
   <figure class="c-mock b-r"><img src="{IMG['mockup']}" width="1100" height="829" loading="lazy" decoding="async" alt="The playbook, the 21-day tracker, routine cards and the graduation certificate on a table"></figure>
   <ul class="c-stack">
-    <li class="b-r"><span>01</span><div><b>The Handover Playbook</b>Why reminders keep the routine in your head, and the 21 days step by step: what to do, what to say and what to look out for, with versions for ages 5&ndash;7 and 8&ndash;10.<i>Solves: not knowing where to start.</i></div></li>
-    <li class="b-r"><span>02</span><div><b>The 21-Day Morning Kit</b>Picture of Done cards, step-by-step routine strips for the door or fridge, the 21-day tracker and a graduation certificate.<i>Solves: &ldquo;Charts never stick in our house.&rdquo;</i></div></li>
-    <li class="b-r"><span>03</span><div><b>The Chore Ownership Pack</b>The same handover for six everyday jobs: bed, bedroom, school bag, dishes, laundry and the pet. Use it once mornings run themselves.<i>Solves: &ldquo;What about everything else?&rdquo;</i></div></li>
-    <li class="b-r"><span>+</span><div><b>Bonus: Day-3 Pushback Scripts</b>The exact words for &ldquo;I don&rsquo;t want to&rdquo;, &ldquo;You do it&rdquo;, stalling and tears, without bribes, threats or doing it for them.<i>Solves: giving up on Day 3.</i></div></li>
-    <li class="b-r"><span>+</span><div><b>Bonus: Say-This-Instead Cards</b>30 everyday swaps, like &ldquo;Shoes on!&rdquo; becoming &ldquo;Check your picture.&rdquo;<i>Solves: slipping back into reminding.</i></div></li>
-    <li class="b-r"><span>+</span><div><b>Bonus: The When-It-Slips Plan</b>How to get back on track after a sick day, a holiday or a chaotic weekend.<i>Solves: &ldquo;It worked until it didn&rsquo;t.&rdquo;</i></div></li>
-    <li class="b-r"><span>+</span><div><b>Bonus: 2-Minute Rough-Morning Version</b>The shortest version of the routine, for the days when you&rsquo;re all running late.<i>Solves: &ldquo;We don&rsquo;t have time today.&rdquo;</i></div></li>
+    <li class="b-r"><span>01</span><div><b>The Handover Playbook</b>The 21 days step by step, with versions for ages 5&ndash;7 and 8&ndash;10.</div></li>
+    <li class="b-r"><span>02</span><div><b>The 21-Day Morning Kit</b>Picture of Done cards, routine strips, tracker and graduation certificate.</div></li>
+    <li class="b-r"><span>03</span><div><b>The Chore Ownership Pack</b>The same handover for six everyday jobs.</div></li>
+    <li class="b-r"><span>+</span><div><b>Bonus: Day-3 Pushback Scripts</b>For &ldquo;I don&rsquo;t want to&rdquo;, stalling and tears.</div></li>
+    <li class="b-r"><span>+</span><div><b>Bonus: Say-This-Instead Cards</b>30 swaps, like &ldquo;Shoes on!&rdquo; to &ldquo;Check your picture.&rdquo;</div></li>
+    <li class="b-r"><span>+</span><div><b>Bonus: The When-It-Slips Plan</b>Back on track after a sick day or holiday.</div></li>
+    <li class="b-r"><span>+</span><div><b>Bonus: 2-Minute Rough-Morning Version</b>For the days you&rsquo;re all running late.</div></li>
   </ul>
   <!-- [PLACEHOLDER: real buyer testimonials go here once they arrive. Never invented ones.] -->
-</div></section>
-
-<section class="b-story"><div class="wrap">
-  {pic("fridge", "A 21-day tracker on the fridge with every day ticked and a gold star on day 21, next to a photo of a tidy hallway", "What three weeks<br><em>can look like.</em>")}
-  <div class="b-days">
-    <p class="b-r"><span>Day 3</span>The first wobble: &ldquo;I don&rsquo;t want to.&rdquo; You use the script instead of raising your voice, and it passes in a minute.</p>
-    <p class="b-r"><span>Day 9</span>You realise you haven&rsquo;t said &ldquo;shoes on&rdquo; all week.</p>
-    <p class="b-r"><span>Day 15</span>They point out the lunchbox you forgot.</p>
-    <p class="b-r"><span>Day 21</span>Graduation. They choose the prize. At the gate there&rsquo;s a hug, a wave, and nothing to feel guilty about.<br><em>All you said was &ldquo;well done&rdquo;.</em></p>
-  </div>
-  <p class="c-note b-r">Every child moves at their own pace. These are examples of the moments the method makes room for, not promises about your child.</p>
-</div></section>
-
-<section class="b-story b-blush"><div class="wrap">
-  <p class="c-k b-r">What else would it cost?</p>
   <div class="c-value b-r">
     <div><span>A session with a parenting coach</span><b>often $75+</b></div>
-    <div><span>Another school year as the family alarm clock</span><b>you know the cost</b></div>
     <div class="c-value-us"><span>The playbook, all 7 pieces</span><b>$27 once</b></div>
   </div>
-  <p class="b-line b-r">That&rsquo;s about $1.29 a day for the 21 days. Less than the coffee that went cold while you looked for the other shoe.</p>
-  <div class="c-not b-r">
-    <b>What this is not</b>
-    <span>Not a sticker chart. There&rsquo;s one prize, on Day 21, and that&rsquo;s it.</span>
-    <span>Not punishment. No taking things away, no shouting, no consequences chart.</span>
-    <span>Not about changing your child. It changes who remembers the routine.</span>
-    <span>Not a replacement for professional help. If your child has a diagnosed condition, please talk to their doctor or a specialist first.</span>
-  </div>
+  <p class="c-note b-r">Every child moves at their own pace. Not a replacement for professional help: if your child has a diagnosed condition, please talk to their doctor or a specialist first.</p>
 </div></section>
 """
 
 OFFER_HTML = f"""
 <section class="b-story b-close" id="offer"><div class="wrap">
   <p class="b-big b-r">Tomorrow can be<em class="b-2">the first calm one.</em></p>
-  <p class="b-line b-r">Let this be the last school year you&rsquo;re the family alarm clock.</p>
   <div class="b-price b-r">$27 <small>one-off · instant access · all 7 pieces</small></div>
   <div class="b-pay" id="checkout">
     <div class="b-pay-h">Secure checkout</div>
     <p class="b-pay-t">Tonight could be <em>Day 1.</em></p>
-    <ul class="b-pay-get">
-      <li>Every step for 21 days, word for word</li>
-      <li>Scripts for the Day-3 pushback</li>
-      <li>A plan for when it slips</li>
-    </ul>
     <div class="b-seal b-seal-top" id="guarantee"><span class="b-shield" aria-hidden="true">🛡</span><b>The Calmer-Mornings Promise</b><span>Try it for 30 days. If your mornings aren&rsquo;t calmer, reply to your receipt email and get every cent back. No questions, no forms, and you keep everything.</span></div>
     <div id="whop-checkout"></div>
     <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get the playbook: $27</a></div>
-    <p class="b-protect">Protected by our 30-day Calmer-Mornings Promise.</p>
     <ul class="b-assure">
-      <li><b>Print at home or use a tablet.</b> Every piece is a PDF. Print the kit on any home printer, or keep it on a screen by the door.</li>
+      <li><b>Print at home or use a tablet.</b> Every piece is a PDF.</li>
       <li><b>Instant access</b> to all 7 pieces. One payment, no subscription.</li>
       <li><b>Secure checkout by Whop.</b> Apple Pay, Google Pay, card or PayPal.</li>
     </ul>
   </div>
-  <p class="b-soft-q b-r">Too young or too old? It&rsquo;s built for ages 5 to 10, with versions for both ends.<br>Too busy? About 10 minutes on the first five mornings, then a glance at a photo.<br>Tried everything? This is the first thing that takes <em>you</em> out of the routine.</p>
 </div></section>
 
 <section class="b-story" id="obstacles"><div class="wrap">
   <p class="c-k b-r">Questions parents ask</p>
   <div class="c-faq">
-    <details class="b-r"><summary>My child has never done any of this alone. Will it work?</summary><p>That&rsquo;s exactly who it&rsquo;s built for. Nothing is handed over until it&rsquo;s been shown (Day 1) and practised together (Days 2&ndash;5). It&rsquo;s the same way they learned the cloakroom routine at school.</p></details>
-    <details class="b-r"><summary>How much time does it take?</summary><p>About 10 extra minutes on each of the first five mornings, plus 20 minutes to read the playbook. From Day 6, it&rsquo;s a quick look at the photo.</p></details>
-    <details class="b-r"><summary>Does it work for a five-year-old and a ten-year-old?</summary><p>Yes. The playbook has a version for ages 5&ndash;7, with picture-only routine strips, and one for ages 8&ndash;10, with more ownership and their own checklist.</p></details>
-    <details class="b-r"><summary>I have more than one child.</summary><p>Run the handover for each child over the same 21 days, each with their own Picture of Done and tracker. The playbook covers siblings who copy each other, and siblings who don&rsquo;t.</p></details>
-    <details class="b-r"><summary>What if my child just refuses?</summary><p>Most children push back around Day 3. That&rsquo;s expected, and it&rsquo;s why the Day-3 Pushback Scripts are included. And if it&rsquo;s still not for you, the 30-day promise covers you.</p></details>
-    <details class="b-r"><summary>Do I need a printer?</summary><p>It helps, but you don&rsquo;t need one. Every piece works on a phone or tablet, and the Picture of Done can simply be a photo on a screen by the door.</p></details>
-    <details class="b-r"><summary>Is it only for mornings?</summary><p>It starts with mornings, because that&rsquo;s where most of the stress is. The Chore Ownership Pack then uses the same three phases for six everyday jobs.</p></details>
-    <details class="b-r"><summary>How do I get it?</summary><p>Straight after payment, Whop emails you a link to all 7 pieces as downloads. One payment of $27, no subscription.</p></details>
+    <details class="b-r"><summary>My child has never done any of this alone.</summary><p>That&rsquo;s who it&rsquo;s for. Nothing is handed over until it&rsquo;s been shown (Day 1) and practised together (Days 2&ndash;5), just like at school.</p></details>
+    <details class="b-r"><summary>How much time does it take?</summary><p>About 10 extra minutes on each of the first five mornings, plus 20 minutes to read the playbook. From Day 6, a quick look at the photo.</p></details>
+    <details class="b-r"><summary>I have more than one child.</summary><p>Run it for each child over the same 21 days, each with their own Picture of Done and tracker.</p></details>
     <details class="b-r"><summary>What if it&rsquo;s not for us?</summary><p>Try it for 30 days. If your mornings aren&rsquo;t calmer, reply to your receipt email and get every cent back. No questions, no forms, and you keep everything.</p></details>
   </div>
 </div></section>
 
 <section class="b-story b-close" id="price"><div class="wrap">
-  <p class="b-big b-r">You have two choices tonight.</p>
-  <p class="b-line b-r">Keep being the morning alarm, and hope it gets easier next year.</p>
-  <p class="b-line b-r">Or hand it over, starting tonight, and see what they do with the job.</p>
+  <p class="b-line b-r">Keep being the morning alarm, or hand it over tonight and see what they do with the job.</p>
   <div class="c-cta b-r"><a class="btn" data-buy href="#checkout">Start Day 1 tonight: $27</a></div>
-  <p class="c-ps b-r"><b>P.S.</b> You&rsquo;re not a shouty mum. You&rsquo;re an overloaded one. Hand the remembering over, and the calm comes back. It starts with one photo tonight, and it&rsquo;s covered by the 30-day promise.</p>
+  <p class="c-ps b-r"><b>P.S.</b> You&rsquo;re not a shouty mum. You&rsquo;re an overloaded one. It starts with one photo tonight, covered by the 30-day promise.</p>
 </div></section>
 
 <div class="sticky" id="sticky"><span class="st-t"><b>Calmer school mornings</b><small>$27 · instant access</small></span><a class="btn sm" data-buy href="#checkout">Get it</a></div>
