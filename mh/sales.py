@@ -329,7 +329,7 @@ HERO = f"""
   <h1 id="hero-h1">In 21 Days, They&rsquo;ll Get Ready For School <em><span class="ul">All By</span> <span class="ul ul2">Themselves.</span></em></h1>
   <p class="hero-promise">Dressed, teeth brushed, shoes on and bag by the door, without you reminding them.</p>
   <div class="dip one">
-    <figure><img src="/img/mornings/hero-day21.webp" alt="7:50 on a school morning, seen from Mom's side with a mug of tea in her hand: her son sits on the bottom stair putting on his own school shoes, bag packed beside him" fetchpriority="high" decoding="async" width="900" height="1125"><figcaption><b>Day 21, 7:50</b>Shoes on. Bag packed. Tea still hot.</figcaption></figure>
+    <figure><img src="/img/mornings/hero-day21.webp" alt="7:50 on a school morning, seen from Mom's side with a mug of coffee in her hand: her son sits on the bottom stair putting on his own school shoes, bag packed beside him" fetchpriority="high" decoding="async" width="900" height="1125"><figcaption><b>Day 21, 7:50</b>Shoes on. Bag packed. Coffee still hot.</figcaption></figure>
   </div>
   <script>(function(){{var h=document.getElementById("hero-h1");if(h)setTimeout(function(){{h.classList.add("go")}},450)}})();</script>
   <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: $27</a></div>
