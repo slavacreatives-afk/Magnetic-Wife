@@ -15,13 +15,13 @@ h1{font:600 92px/1.04 Fr;letter-spacing:-1.5px;margin-top:28px}h1 em{font-style:
 .brand{position:absolute;left:0;right:0;bottom:62px;font:600 34px Fr}.brand:before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;background:#F2B57E;margin-right:14px;vertical-align:3px;box-shadow:0 0 0 6px rgba(242,181,126,.3)}"""
 def img(n): return "data:image/webp;base64,"+b(IMG/n)
 PINS={
-"M1_coffee_still_hot":f"""<div class="c" style="background:#FBF7EF"><div class="k">Day 21 · 7:50 am</div>
-<h1>Shoes on.<br>Bag packed.<br><em>Coffee still hot.</em></h1>
+"M1_all_by_themselves":f"""<div class="c" style="background:#FBF7EF"><div class="k">Day 21 · 7:50 am</div>
+<h1>Shoes on.<br>Bag packed.<br><em>All by themselves.</em></h1>
 <div class="ph" style="width:600px;height:640px"><img src="{img('hero-day21.webp')}"></div>
-<p class="sub">The calm school morning, where they get ready all by themselves.</p>
+<p class="sub">The calm school morning, with your coffee still hot.</p>
 <div class="brand">Parenting Compass</div></div>""",
-"M2_ready_by_themselves":f"""<div class="c" style="background:#F3EDE2"><div class="k">For moms of 5–10 year olds</div>
-<h1>Ready by 7:50.<br><em>All by themselves.</em></h1>
+"M2_didnt_say_a_word":f"""<div class="c" style="background:#F3EDE2"><div class="k">For moms of 5–10 year olds</div>
+<h1>Ready by 7:50.<br><em>I didn't say a word.</em></h1>
 <div class="ph" style="width:640px;height:720px"><img src="{img('hallway-750.webp')}" style="object-position:50% 60%"></div>
 <p class="sub">21 days to calm school mornings they run on their own.</p>
 <div class="brand">Parenting Compass</div></div>""",
