@@ -103,6 +103,7 @@ body{font-family:var(--sans)}
 .pc-brand:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#F2B57E;margin-right:8px;vertical-align:1px;box-shadow:0 0 0 4px rgba(242,181,126,.25)}
 .f-brand{font-family:"Instrument Serif",Georgia,serif;font-weight:700}
 .b-pay-get li:before{content:"\\2713";font-size:14px;top:5px;font-weight:700}
+.alt-pay{font-size:14px;text-align:center;margin:12px 0 0}.alt-pay a{color:inherit;text-decoration:underline}
 #checkout-fallback .soon{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
 /* desktop: two-column hero (school vs home left, pitch right) */
 @media (min-width:960px){
@@ -440,6 +441,7 @@ OFFER_HTML = f"""
     <div class="b-seal b-seal-top" id="guarantee"><span class="b-shield" aria-hidden="true">🛡</span><b>The Calmer-Mornings Promise</b><span>Try it for 30 days. If your mornings aren&rsquo;t calmer, reply to your receipt email and get every cent back. No questions, no forms, and you keep everything.</span></div>
     <div id="whop-checkout"></div>
     <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get the playbook: $27</a></div>
+    <p class="alt-pay"><a data-checkout-link href="https://whop.com/checkout/plan_OOD1fKLEEKfkb/">Checkout not loading? Pay on Whop&rsquo;s secure page &rarr;</a></p>
     <ul class="b-assure">
       <li><b>Print at home or use a tablet.</b> Every piece is a PDF.</li>
       <li><b>Instant access</b> to all 7 pieces. One payment, no subscription.</li>
@@ -488,12 +490,14 @@ function withUtm(url){{try{{var q=new URLSearchParams(location.search),u=new URL
 var atc=false;document.querySelectorAll("a[data-buy]").forEach(function(a){{a.addEventListener("click",function(){{ph("ClickedBuy");if(!atc&&typeof pintrk==="function"){{atc=true;pintrk("track","addtocart",{{value:P.value,currency:"USD",order_quantity:1,product_id:"{OFFER}",product_name:"{NAME_TXT}"}})}}}})}});
 var fb=document.getElementById("checkout-fallback"),box=document.getElementById("whop-checkout"),tries=0;
 document.querySelectorAll("a[data-checkout-link]").forEach(function(a){{if(C.checkoutUrl){{a.href=withUtm(C.checkoutUrl)}}else{{a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.textContent="Checkout opens soon";var s=document.createElement("p");s.className="soon";s.textContent="We're putting the finishing touches to the playbook. Checkout opens here very soon.";a.parentNode.appendChild(s)}}a.addEventListener("click",function(){{if(C.checkoutUrl)start("whop-page")}})}});
+var retried=false;
 function mount(){{if(!box||!C.plan)return;if(typeof window.WhopElements!=="function"){{if(++tries<250)setTimeout(mount,tries<50?100:200);else if(fb)fb.style.display="";return}}var q=new URLSearchParams(location.search);try{{
 var co=window.WhopElements().checkout.create({{plan:C.plan,metadata:{{offer:"{OFFER}",utm_content:q.get("utm_content")||"",utm_campaign:q.get("utm_campaign")||""}},returnUrl:location.origin+"{BASE}/thank-you/",
 onComplete:function(c){{if(!c||c.result!=="payment")return;location.href="{BASE}/thank-you/?status=succeeded"}}}});
-co.create("checkout",{{onReady:function(){{box.classList.add("on");if(fb)fb.hidden=true;ph("CheckoutLoaded")}},onError:function(e){{box.classList.remove("on");if(fb)fb.hidden=false;ph("CheckoutError",{{message:e&&e.message}})}}}}).mount(box);
-window.addEventListener("blur",function(){{setTimeout(function(){{var a=document.activeElement;if(a&&a.tagName==="IFRAME"&&box.contains(a))start("embedded")}},0)}});
+co.create("checkout",{{onReady:function(){{box.classList.add("on");if(fb)fb.hidden=true;ph("CheckoutLoaded",Object.assign({{retry:retried}},P))}},onError:function(e){{box.classList.remove("on");if(fb)fb.hidden=false;ph("CheckoutError",{{message:e&&e.message,retry:retried}});
+if(!retried){{retried=true;setTimeout(function(){{try{{co.destroy()}}catch(x){{}}box.innerHTML="";mount()}},0)}}}}}}).mount(box);
 }}catch(e){{}}}}
+if(box)window.addEventListener("blur",function(){{setTimeout(function(){{var a=document.activeElement;if(a&&a.tagName==="IFRAME"&&box.contains(a))start("embedded")}},0)}});
 mount();
 }})();</script>"""
 

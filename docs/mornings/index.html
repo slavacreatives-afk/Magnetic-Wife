@@ -5,9 +5,9 @@
 <meta property="og:title" content="Be The Calm Mom At School Drop-Off | The 21-Day Morning &amp; Chore Ownership Playbook"><meta property="og:description" content="No more shouty school mornings. A 21-day handover that turns your reminders into their routine, about 10 minutes a day for the first five mornings.">
 <meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3K3OwW5DBcGOrZNp6RsZUDYn5v5/3595c860-8643-41ac-a272-243222b95b4e.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/mornings/styles.css?v=3a106d39">
+<link rel="stylesheet" href="/mornings/styles.css?v=f2df2b7f">
 <link rel="preload" as="image" href="/img/mornings/hero-day21.webp?v=b1e3fdf3" type="image/webp" fetchpriority="high">
-<script src="/mornings/config.js?v=3a106d39"></script>
+<script src="/mornings/config.js?v=f2df2b7f"></script>
 
 <!-- Pinterest Tag -->
 <meta name="p:domain_verify" content="50e8be9c7fed30f0105571d95e734a6c"/>
@@ -138,6 +138,7 @@ posthog.register({offer:'morning-chore-playbook',page_variant:'sales'});
     <div class="b-seal b-seal-top" id="guarantee"><span class="b-shield" aria-hidden="true">🛡</span><b>The Calmer-Mornings Promise</b><span>Try it for 30 days. If your mornings aren&rsquo;t calmer, reply to your receipt email and get every cent back. No questions, no forms, and you keep everything.</span></div>
     <div id="whop-checkout"></div>
     <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get the playbook: $27</a></div>
+    <p class="alt-pay"><a data-checkout-link href="https://whop.com/checkout/plan_OOD1fKLEEKfkb/">Checkout not loading? Pay on Whop&rsquo;s secure page &rarr;</a></p>
     <ul class="b-assure">
       <li><b>Print at home or use a tablet.</b> Every piece is a PDF.</li>
       <li><b>Instant access</b> to all 7 pieces. One payment, no subscription.</li>
@@ -191,12 +192,14 @@ function withUtm(url){try{var q=new URLSearchParams(location.search),u=new URL(u
 var atc=false;document.querySelectorAll("a[data-buy]").forEach(function(a){a.addEventListener("click",function(){ph("ClickedBuy");if(!atc&&typeof pintrk==="function"){atc=true;pintrk("track","addtocart",{value:P.value,currency:"USD",order_quantity:1,product_id:"morning-chore-playbook",product_name:"The 21-Day Morning & Chore Ownership Playbook"})}})});
 var fb=document.getElementById("checkout-fallback"),box=document.getElementById("whop-checkout"),tries=0;
 document.querySelectorAll("a[data-checkout-link]").forEach(function(a){if(C.checkoutUrl){a.href=withUtm(C.checkoutUrl)}else{a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.textContent="Checkout opens soon";var s=document.createElement("p");s.className="soon";s.textContent="We're putting the finishing touches to the playbook. Checkout opens here very soon.";a.parentNode.appendChild(s)}a.addEventListener("click",function(){if(C.checkoutUrl)start("whop-page")})});
+var retried=false;
 function mount(){if(!box||!C.plan)return;if(typeof window.WhopElements!=="function"){if(++tries<250)setTimeout(mount,tries<50?100:200);else if(fb)fb.style.display="";return}var q=new URLSearchParams(location.search);try{
 var co=window.WhopElements().checkout.create({plan:C.plan,metadata:{offer:"morning-chore-playbook",utm_content:q.get("utm_content")||"",utm_campaign:q.get("utm_campaign")||""},returnUrl:location.origin+"/mornings/thank-you/",
 onComplete:function(c){if(!c||c.result!=="payment")return;location.href="/mornings/thank-you/?status=succeeded"}});
-co.create("checkout",{onReady:function(){box.classList.add("on");if(fb)fb.hidden=true;ph("CheckoutLoaded")},onError:function(e){box.classList.remove("on");if(fb)fb.hidden=false;ph("CheckoutError",{message:e&&e.message})}}).mount(box);
-window.addEventListener("blur",function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==="IFRAME"&&box.contains(a))start("embedded")},0)});
+co.create("checkout",{onReady:function(){box.classList.add("on");if(fb)fb.hidden=true;ph("CheckoutLoaded",Object.assign({retry:retried},P))},onError:function(e){box.classList.remove("on");if(fb)fb.hidden=false;ph("CheckoutError",{message:e&&e.message,retry:retried});
+if(!retried){retried=true;setTimeout(function(){try{co.destroy()}catch(x){}box.innerHTML="";mount()},0)}}}).mount(box);
 }catch(e){}}
+if(box)window.addEventListener("blur",function(){setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==="IFRAME"&&box.contains(a))start("embedded")},0)});
 mount();
 })();</script>
 </body></html>
