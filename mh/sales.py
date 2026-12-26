@@ -94,7 +94,8 @@ CSS += """
 .was{opacity:.7;text-decoration-thickness:2px;margin-right:2px}
 .cd{display:inline-block;font-variant-numeric:tabular-nums;margin-left:6px;padding:2px 10px;border-radius:999px;background:#E8692F;color:#fff;font-weight:800;white-space:nowrap}
 .nyp{margin:0 auto 6px;padding:12px 16px;border-radius:14px;background:#FFE1C2;color:#7A3300;text-align:center;max-width:560px}
-.hero-nyp{margin-top:14px;padding:12px 14px;border-radius:14px;background:#FFE1C2;color:#7A3300;font-size:15px}.hn2{margin-top:12px;font-size:16px;font-weight:800;color:var(--ink)}
+.nyny{margin:20px auto 8px;font:800 26px/1.15 var(--serif);font-style:italic;color:#D9481C!important;text-align:center}.b-trust.nyny{font-size:26px!important;font-weight:800!important;color:#D9481C!important;margin-top:20px!important;margin-bottom:8px!important}
+.hero-nyp{margin-top:0;padding:12px 14px;border-radius:14px;background:#FFE1C2;color:#7A3300;font-size:15px}.hn2{margin-top:12px;font-size:16px;font-weight:800;color:var(--ink)}
 .nyp-plan{list-style:none;padding:0;margin:8px auto 18px;max-width:560px;text-align:left}.nyp-plan li{padding:8px 0;border-top:1px solid rgba(31,42,46,.12);font-size:14.5px;line-height:1.4;font-weight:700;color:var(--ink)}.nyp-plan span{display:block;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#B84A00}
 .h-kick{display:table;margin:18px auto 12px;padding:9px 20px;border-radius:999px;background:#E8692F;color:#fff!important;font-weight:900;letter-spacing:1.6px;box-shadow:0 6px 16px rgba(232,105,47,.35);transform:rotate(-1.5deg)}
 @media (min-width:900px){.hero2 .h-kick{margin-left:0}}
@@ -347,6 +348,7 @@ HERO = f"""
   <script>(function(){{var end=Date.parse("2026-12-28T08:00:00Z");function t(){{var ms=end-Date.now(),els=document.querySelectorAll("[data-nyp]");if(ms<=0){{for(var i=0;i<els.length;i++)els[i].hidden=true;return}}var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sec=Math.floor(ms%6e4/1e3),txt="Ends in "+(d?d+"d ":"")+h+"h "+m+"m "+(sec<10?"0":"")+sec+"s",c=document.querySelectorAll("[data-cd]");for(var j=0;j<c.length;j++)c[j].textContent=txt;setTimeout(t,1000)}}if(document.readyState!="loading")t();else document.addEventListener("DOMContentLoaded",t)}})();</script>
   <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: <s class="was" data-nyp>$54</s> $27</a></div>
   <div class="b-trust">Instant access · Print or tablet · 30-day money-back promise</div>
+  <p class="b-trust nyny" data-nyp>New Year, New Mornings</p>
   <div class="b-trust hero-nyp" data-nyp><b>Half price this weekend:</b> $27, then $54 from Monday. <span class="cd" data-cd></span></div>
   <p class="b-trust hn2" data-nyp>Start small this weekend, and they&rsquo;re ready before school starts.</p>
 </div></header>
@@ -454,7 +456,8 @@ OFFER_HTML = f"""
   <div class="b-pay" id="checkout">
     <div class="b-pay-h">Secure checkout</div>
     <p class="b-pay-t">Start small this weekend. <em>Day 1 is one photo.</em></p>
-  <p class="nyp" data-nyp><b>New Year, New Mornings: half price this weekend.</b> $27 until Sunday midnight (Pacific), $54 from Monday. <span class="cd" data-cd></span></p>
+  <p class="nyny" data-nyp>New Year, New Mornings</p>
+  <p class="nyp" data-nyp><b>Half price this weekend.</b> $27 until Sunday midnight (Pacific), $54 from Monday. <span class="cd" data-cd></span></p>
   <ol class="nyp-plan" data-nyp>
     <li><span>This weekend</span>Day 1: take the Picture of Done together.</li>
     <li><span>Mon 28 &ndash; Thu 31 Dec</span>Days 2&ndash;5: practice over the break, no school run.</li>
