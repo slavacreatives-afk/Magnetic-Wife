@@ -353,11 +353,11 @@ html{scroll-behavior:auto}
 .season{background:#1F2A2E;color:#fff;text-align:center;font-size:15px;line-height:1.4;padding:10px 16px}.season b{color:#FFB27A}
 .season-note{font-weight:700}
 [data-nyp][hidden]{display:none!important}
-.cd{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:#E8692F;color:#fff;font-weight:800;white-space:nowrap}
+.cd{display:inline-block;font-variant-numeric:tabular-nums;margin-left:6px;padding:2px 10px;border-radius:999px;background:#E8692F;color:#fff;font-weight:800;white-space:nowrap}
 .nyp{margin:0 auto 6px;padding:12px 16px;border-radius:14px;background:#FFE1C2;color:#7A3300;text-align:center;max-width:560px}
-.hero-nyp{margin-top:14px;padding:12px 14px;border-radius:14px;background:#FFE1C2;color:#7A3300;font-size:15px}.hn2{display:block;margin-top:6px;font-weight:700}
-.nyp-plan{list-style:none;padding:0;margin:8px auto 18px;max-width:560px;text-align:left}.nyp-plan li{padding:10px 0;border-top:1px solid rgba(31,42,46,.12)}.nyp-plan span{display:block;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#B84A00}
-.h-kick{display:table;margin:6px auto 12px;padding:6px 14px;border-radius:999px;background:#FFE1C2;color:#B84A00;font-weight:900;letter-spacing:1.4px}
+.hero-nyp{margin-top:14px;padding:12px 14px;border-radius:14px;background:#FFE1C2;color:#7A3300;font-size:15px}.hn2{margin-top:12px;font-size:16px;font-weight:800;color:var(--ink)}
+.nyp-plan{list-style:none;padding:0;margin:8px auto 18px;max-width:560px;text-align:left}.nyp-plan li{padding:8px 0;border-top:1px solid rgba(31,42,46,.12);font-size:14.5px;line-height:1.4;font-weight:700;color:var(--ink)}.nyp-plan span{display:block;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#B84A00}
+.h-kick{display:table;margin:18px auto 12px;padding:9px 20px;border-radius:999px;background:#E8692F;color:#fff!important;font-weight:900;letter-spacing:1.6px;box-shadow:0 6px 16px rgba(232,105,47,.35);transform:rotate(-1.5deg)}
 @media (min-width:900px){.hero2 .h-kick{margin-left:0}}
 @media (max-width:899px){.hero2{padding-bottom:6px!important}.b-story.school{padding-top:22px!important}}
 :root{--purple:#5E3E9E;--purple-soft:#EEE7F8;--purple-light:#C3AEEC}
@@ -458,6 +458,9 @@ body{font:400 18px/1.7 var(--sans);color:var(--text);-webkit-font-smoothing:anti
 .c-k,.c-k.c-contra,.h-kick{display:block;background:none!important;padding:0!important;border-radius:0;font:700 12px/1.5 var(--sans)!important;letter-spacing:2.6px!important;text-transform:uppercase;color:var(--accent)!important;margin:0 auto 22px!important;max-width:30em;text-wrap:balance}
 .c-k-light{color:var(--hl)!important;margin-top:48px!important}
 .h-kick{margin:18px auto 14px!important}
+.hero2 p.h-kick{display:table!important;width:auto;max-width:none;background:#E8692F!important;color:#fff!important;padding:9px 20px!important;border-radius:999px!important;font:900 13.5px/1.2 var(--sans)!important;letter-spacing:1.8px!important;box-shadow:0 6px 16px rgba(232,105,47,.35);transform:rotate(-1.5deg)}
+.b-trust.hn2{color:var(--ink)!important;font-weight:800!important;font-size:16px!important}
+@media (min-width:900px){.hero2 p.h-kick{margin-left:0!important}}
 /* headlines */
 .hero h1,.hero2 h1{font-weight:700!important;letter-spacing:-.8px!important;line-height:1.08;font-size:clamp(34px,9.6vw,44px)}
 .hero h1 em{font-weight:700!important}

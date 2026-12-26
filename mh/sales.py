@@ -91,11 +91,11 @@ CSS += """
 .season{background:#1F2A2E;color:#fff;text-align:center;font-size:15px;line-height:1.4;padding:10px 16px}.season b{color:#FFB27A}
 .season-note{font-weight:700}
 [data-nyp][hidden]{display:none!important}
-.cd{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:#E8692F;color:#fff;font-weight:800;white-space:nowrap}
+.cd{display:inline-block;font-variant-numeric:tabular-nums;margin-left:6px;padding:2px 10px;border-radius:999px;background:#E8692F;color:#fff;font-weight:800;white-space:nowrap}
 .nyp{margin:0 auto 6px;padding:12px 16px;border-radius:14px;background:#FFE1C2;color:#7A3300;text-align:center;max-width:560px}
-.hero-nyp{margin-top:14px;padding:12px 14px;border-radius:14px;background:#FFE1C2;color:#7A3300;font-size:15px}.hn2{display:block;margin-top:6px;font-weight:700}
-.nyp-plan{list-style:none;padding:0;margin:8px auto 18px;max-width:560px;text-align:left}.nyp-plan li{padding:10px 0;border-top:1px solid rgba(31,42,46,.12)}.nyp-plan span{display:block;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#B84A00}
-.h-kick{display:table;margin:6px auto 12px;padding:6px 14px;border-radius:999px;background:#FFE1C2;color:#B84A00;font-weight:900;letter-spacing:1.4px}
+.hero-nyp{margin-top:14px;padding:12px 14px;border-radius:14px;background:#FFE1C2;color:#7A3300;font-size:15px}.hn2{margin-top:12px;font-size:16px;font-weight:800;color:var(--ink)}
+.nyp-plan{list-style:none;padding:0;margin:8px auto 18px;max-width:560px;text-align:left}.nyp-plan li{padding:8px 0;border-top:1px solid rgba(31,42,46,.12);font-size:14.5px;line-height:1.4;font-weight:700;color:var(--ink)}.nyp-plan span{display:block;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#B84A00}
+.h-kick{display:table;margin:18px auto 12px;padding:9px 20px;border-radius:999px;background:#E8692F;color:#fff!important;font-weight:900;letter-spacing:1.6px;box-shadow:0 6px 16px rgba(232,105,47,.35);transform:rotate(-1.5deg)}
 @media (min-width:900px){.hero2 .h-kick{margin-left:0}}
 @media (max-width:899px){.hero2{padding-bottom:6px!important}.b-story.school{padding-top:22px!important}}
 :root{--purple:#5E3E9E;--purple-soft:#EEE7F8;--purple-light:#C3AEEC}
@@ -196,6 +196,9 @@ body{font:400 18px/1.7 var(--sans);color:var(--text);-webkit-font-smoothing:anti
 .c-k,.c-k.c-contra,.h-kick{display:block;background:none!important;padding:0!important;border-radius:0;font:700 12px/1.5 var(--sans)!important;letter-spacing:2.6px!important;text-transform:uppercase;color:var(--accent)!important;margin:0 auto 22px!important;max-width:30em;text-wrap:balance}
 .c-k-light{color:var(--hl)!important;margin-top:48px!important}
 .h-kick{margin:18px auto 14px!important}
+.hero2 p.h-kick{display:table!important;width:auto;max-width:none;background:#E8692F!important;color:#fff!important;padding:9px 20px!important;border-radius:999px!important;font:900 13.5px/1.2 var(--sans)!important;letter-spacing:1.8px!important;box-shadow:0 6px 16px rgba(232,105,47,.35);transform:rotate(-1.5deg)}
+.b-trust.hn2{color:var(--ink)!important;font-weight:800!important;font-size:16px!important}
+@media (min-width:900px){.hero2 p.h-kick{margin-left:0!important}}
 /* headlines */
 .hero h1,.hero2 h1{font-weight:700!important;letter-spacing:-.8px!important;line-height:1.08;font-size:clamp(34px,9.6vw,44px)}
 .hero h1 em{font-weight:700!important}
@@ -332,7 +335,6 @@ def pic(key, alt, line, dark=False):
 
 HERO = f"""
 <div class="season" data-nyp><b>New Year, New Mornings:</b> half price this weekend. $27 until Sunday midnight (Pacific), $54 from Monday. <span class="cd" data-cd></span></div>
-<div class="pc-brand">Parenting Compass</div>
 <header class="hero hero2" id="top"><div class="wrap">
   <p class="h-kick">For moms of 5&ndash;10 year olds</p>
   <h1 id="hero-h1">In 21 Days, They&rsquo;ll Get Ready For School <em><span class="ul">All By</span> <span class="ul ul2">Themselves.</span></em></h1>
@@ -341,10 +343,11 @@ HERO = f"""
     <figure><img src="/img/mornings/hero-day21.webp" alt="7:50 on a school morning, seen from Mom's side with a mug of coffee in her hand: her son sits on the bottom stair putting on his own school shoes, bag packed beside him" fetchpriority="high" decoding="async" width="900" height="1125"><figcaption><b>Day 21, 7:50</b>Shoes on. Bag packed. Coffee still hot.</figcaption></figure>
   </div>
   <script>(function(){{var h=document.getElementById("hero-h1");if(h)setTimeout(function(){{h.classList.add("go")}},450)}})();</script>
-  <script>(function(){{var end=Date.parse("2026-12-28T08:00:00Z");function t(){{var ms=end-Date.now(),els=document.querySelectorAll("[data-nyp]");if(ms<=0){{for(var i=0;i<els.length;i++)els[i].hidden=true;return}}var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),txt="Ends in "+(d?d+"d ":"")+h+"h "+m+"m",c=document.querySelectorAll("[data-cd]");for(var j=0;j<c.length;j++)c[j].textContent=txt;setTimeout(t,30000)}}if(document.readyState!="loading")t();else document.addEventListener("DOMContentLoaded",t)}})();</script>
+  <script>(function(){{var end=Date.parse("2026-12-28T08:00:00Z");function t(){{var ms=end-Date.now(),els=document.querySelectorAll("[data-nyp]");if(ms<=0){{for(var i=0;i<els.length;i++)els[i].hidden=true;return}}var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sec=Math.floor(ms%6e4/1e3),txt="Ends in "+(d?d+"d ":"")+h+"h "+m+"m "+(sec<10?"0":"")+sec+"s",c=document.querySelectorAll("[data-cd]");for(var j=0;j<c.length;j++)c[j].textContent=txt;setTimeout(t,1000)}}if(document.readyState!="loading")t();else document.addEventListener("DOMContentLoaded",t)}})();</script>
   <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: $27</a></div>
   <div class="b-trust">Instant access · Print or tablet · 30-day money-back promise</div>
-  <div class="b-trust hero-nyp" data-nyp><b>Half price this weekend:</b> $27, then $54 from Monday. <span class="cd" data-cd></span><span class="hn2">Start this weekend and they&rsquo;re ready before school starts back.</span></div>
+  <div class="b-trust hero-nyp" data-nyp><b>Half price this weekend:</b> $27, then $54 from Monday. <span class="cd" data-cd></span></div>
+  <p class="b-trust hn2" data-nyp>Start small this weekend, and they&rsquo;re ready before school starts.</p>
 </div></header>
 
 <section class="b-story school"><div class="wrap">
@@ -449,7 +452,7 @@ OFFER_HTML = f"""
   <div class="b-price b-r">$27 <small>one-off · instant access · all 7 pieces</small></div>
   <div class="b-pay" id="checkout">
     <div class="b-pay-h">Secure checkout</div>
-    <p class="b-pay-t">Start this weekend. <em>Ready before school starts back.</em></p>
+    <p class="b-pay-t">Start small this weekend. <em>Day 1 is one photo.</em></p>
   <p class="nyp" data-nyp><b>New Year, New Mornings: half price this weekend.</b> $27 until Sunday midnight (Pacific), $54 from Monday. <span class="cd" data-cd></span></p>
   <ol class="nyp-plan" data-nyp>
     <li><span>This weekend</span>Day 1: take the Picture of Done together.</li>
