@@ -93,7 +93,8 @@ CSS += """
 [data-nyp][hidden]{display:none!important}
 .cd{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:#E8692F;color:#fff;font-weight:800;white-space:nowrap}
 .nyp{margin:0 auto 6px;padding:12px 16px;border-radius:14px;background:#FFE1C2;color:#7A3300;text-align:center;max-width:560px}
-.nyp-plan{list-style:none;padding:0;margin:0 auto 28px;max-width:560px;text-align:left}.nyp-plan li{padding:10px 0;border-top:1px solid rgba(31,42,46,.12)}.nyp-plan span{display:block;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#B84A00}
+.hero-nyp{margin-top:14px;padding:12px 14px;border-radius:14px;background:#FFE1C2;color:#7A3300;font-size:15px}.hn2{display:block;margin-top:6px;font-weight:700}
+.nyp-plan{list-style:none;padding:0;margin:8px auto 18px;max-width:560px;text-align:left}.nyp-plan li{padding:10px 0;border-top:1px solid rgba(31,42,46,.12)}.nyp-plan span{display:block;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#B84A00}
 .h-kick{display:table;margin:6px auto 12px;padding:6px 14px;border-radius:999px;background:#FFE1C2;color:#B84A00;font-weight:900;letter-spacing:1.4px}
 @media (min-width:900px){.hero2 .h-kick{margin-left:0}}
 @media (max-width:899px){.hero2{padding-bottom:6px!important}.b-story.school{padding-top:22px!important}}
@@ -343,6 +344,7 @@ HERO = f"""
   <script>(function(){{var end=Date.parse("2026-12-28T08:00:00Z");function t(){{var ms=end-Date.now(),els=document.querySelectorAll("[data-nyp]");if(ms<=0){{for(var i=0;i<els.length;i++)els[i].hidden=true;return}}var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),txt="Ends in "+(d?d+"d ":"")+h+"h "+m+"m",c=document.querySelectorAll("[data-cd]");for(var j=0;j<c.length;j++)c[j].textContent=txt;setTimeout(t,30000)}}if(document.readyState!="loading")t();else document.addEventListener("DOMContentLoaded",t)}})();</script>
   <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: $27</a></div>
   <div class="b-trust">Instant access · Print or tablet · 30-day money-back promise</div>
+  <div class="b-trust hero-nyp" data-nyp><b>Half price this weekend:</b> $27, then $54 from Monday. <span class="cd" data-cd></span><span class="hn2">Start this weekend and they&rsquo;re ready before school starts back.</span></div>
 </div></header>
 
 <section class="b-story school"><div class="wrap">
@@ -444,16 +446,16 @@ MID = f"""
 OFFER_HTML = f"""
 <section class="b-story b-close" id="offer"><div class="wrap">
   <p class="b-big b-r">Make the first morning back<em class="b-2">the calm one.</em></p>
-  <p class="nyp b-r" data-nyp><b>New Year, New Mornings: half price this weekend.</b> $27 until Sunday midnight (Pacific), then $54. <span class="cd" data-cd></span></p>
   <div class="b-price b-r">$27 <small>one-off · instant access · all 7 pieces</small></div>
-  <ol class="nyp-plan b-r" data-nyp>
+  <div class="b-pay" id="checkout">
+    <div class="b-pay-h">Secure checkout</div>
+    <p class="b-pay-t">Start this weekend. <em>Ready before school starts back.</em></p>
+  <p class="nyp" data-nyp><b>New Year, New Mornings: half price this weekend.</b> $27 until Sunday midnight (Pacific), $54 from Monday. <span class="cd" data-cd></span></p>
+  <ol class="nyp-plan" data-nyp>
     <li><span>This weekend</span>Day 1: take the Picture of Done together.</li>
     <li><span>Mon 28 &ndash; Thu 31 Dec</span>Days 2&ndash;5: practice over the break, no school run.</li>
     <li><span>First morning back</span>They lead the routine. You hold the coffee.</li>
   </ol>
-  <div class="b-pay" id="checkout">
-    <div class="b-pay-h">Secure checkout</div>
-    <p class="b-pay-t">Tonight could be <em>Day 1.</em></p>
     <div class="b-seal b-seal-top" id="guarantee"><span class="b-shield" aria-hidden="true">🛡</span><b>The Calmer-Mornings Promise</b><span>Try it for 30 days. If your mornings aren&rsquo;t calmer, reply to your receipt email and get every cent back. No questions, no forms, and you keep everything.</span></div>
     <div id="whop-checkout"></div>
     <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get the playbook: $27</a></div>
