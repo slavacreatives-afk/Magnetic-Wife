@@ -463,7 +463,7 @@ OFFER_HTML = f"""
     <li><span>Mon 28 &ndash; Thu 31 Dec</span>Days 2&ndash;5: practice over the break, no school run.</li>
     <li><span>First morning back</span>They lead the routine. You hold the coffee.</li>
   </ol>
-    <div class="b-seal b-seal-top" id="guarantee"><span class="b-shield" aria-hidden="true">🛡</span><b>The Calmer-Mornings Promise</b><span>Try it for 30 days. If your mornings aren&rsquo;t calmer, reply to your receipt email and get every cent back. No questions, no forms, and you keep everything.</span></div>
+    <div class="b-seal b-seal-top" id="guarantee"><span class="b-shield" aria-hidden="true">🛡</span><b>100% Money-Back Guarantee</b><span>Don&rsquo;t see results within 30 days? Get every cent back. No questions asked.</span></div>
     <div id="whop-checkout"></div>
     <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get the playbook: <s class="was" data-nyp>$54</s> $27</a></div>
     <p class="alt-pay"><a data-checkout-link href="https://whop.com/checkout/plan_OOD1fKLEEKfkb/">Checkout not loading? Pay on Whop&rsquo;s secure page &rarr;</a></p>
