@@ -91,6 +91,7 @@ CSS += """
 .season{background:#1F2A2E;color:#fff;text-align:center;font-size:15px;line-height:1.4;padding:10px 16px}.season b{color:#FFB27A}
 .season-note{font-weight:700}
 [data-nyp][hidden]{display:none!important}
+.was{opacity:.7;text-decoration-thickness:2px;margin-right:2px}
 .cd{display:inline-block;font-variant-numeric:tabular-nums;margin-left:6px;padding:2px 10px;border-radius:999px;background:#E8692F;color:#fff;font-weight:800;white-space:nowrap}
 .nyp{margin:0 auto 6px;padding:12px 16px;border-radius:14px;background:#FFE1C2;color:#7A3300;text-align:center;max-width:560px}
 .hero-nyp{margin-top:14px;padding:12px 14px;border-radius:14px;background:#FFE1C2;color:#7A3300;font-size:15px}.hn2{margin-top:12px;font-size:16px;font-weight:800;color:var(--ink)}
@@ -323,7 +324,7 @@ def page(title, desc, body, scripts="", head=""):
 </body></html>"""
 
 
-def C(text="Get the playbook: $27"):
+def C(text='Get the playbook: <s class="was" data-nyp>$54</s> $27'):
     return f'<div class="c-cta b-r"><a class="btn" data-buy href="#checkout">{text}</a></div>'
 
 
@@ -344,7 +345,7 @@ HERO = f"""
   </div>
   <script>(function(){{var h=document.getElementById("hero-h1");if(h)setTimeout(function(){{h.classList.add("go")}},450)}})();</script>
   <script>(function(){{var end=Date.parse("2026-12-28T08:00:00Z");function t(){{var ms=end-Date.now(),els=document.querySelectorAll("[data-nyp]");if(ms<=0){{for(var i=0;i<els.length;i++)els[i].hidden=true;return}}var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sec=Math.floor(ms%6e4/1e3),txt="Ends in "+(d?d+"d ":"")+h+"h "+m+"m "+(sec<10?"0":"")+sec+"s",c=document.querySelectorAll("[data-cd]");for(var j=0;j<c.length;j++)c[j].textContent=txt;setTimeout(t,1000)}}if(document.readyState!="loading")t();else document.addEventListener("DOMContentLoaded",t)}})();</script>
-  <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: $27</a></div>
+  <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: <s class="was" data-nyp>$54</s> $27</a></div>
   <div class="b-trust">Instant access · Print or tablet · 30-day money-back promise</div>
   <div class="b-trust hero-nyp" data-nyp><b>Half price this weekend:</b> $27, then $54 from Monday. <span class="cd" data-cd></span></div>
   <p class="b-trust hn2" data-nyp>Start small this weekend, and they&rsquo;re ready before school starts.</p>
@@ -461,7 +462,7 @@ OFFER_HTML = f"""
   </ol>
     <div class="b-seal b-seal-top" id="guarantee"><span class="b-shield" aria-hidden="true">🛡</span><b>The Calmer-Mornings Promise</b><span>Try it for 30 days. If your mornings aren&rsquo;t calmer, reply to your receipt email and get every cent back. No questions, no forms, and you keep everything.</span></div>
     <div id="whop-checkout"></div>
-    <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get the playbook: $27</a></div>
+    <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get the playbook: <s class="was" data-nyp>$54</s> $27</a></div>
     <p class="alt-pay"><a data-checkout-link href="https://whop.com/checkout/plan_OOD1fKLEEKfkb/">Checkout not loading? Pay on Whop&rsquo;s secure page &rarr;</a></p>
     <ul class="b-assure">
       <li><b>Print at home or use a tablet.</b> Every piece is a PDF.</li>
@@ -483,11 +484,11 @@ OFFER_HTML = f"""
 
 <section class="b-story b-close" id="price"><div class="wrap">
   <p class="b-line b-r">Keep being the morning alarm, or hand it over tonight and see what they do with the job.</p>
-  <div class="c-cta b-r"><a class="btn" data-buy href="#checkout">Start Day 1 tonight: $27</a></div>
+  <div class="c-cta b-r"><a class="btn" data-buy href="#checkout">Start Day 1 tonight: <s class="was" data-nyp>$54</s> $27</a></div>
   <p class="c-ps b-r"><b>P.S.</b> You&rsquo;re not a shouty mom. You&rsquo;re an overloaded one. It starts with one photo tonight, covered by the 30-day promise.</p>
 </div></section>
 
-<div class="sticky" id="sticky"><span class="st-t"><b>Calmer school mornings</b><small>$27 · instant access</small></span><a class="btn sm" data-buy href="#checkout">Get it</a></div>
+<div class="sticky" id="sticky"><span class="st-t"><b>Calmer school mornings</b><small><s class="was" data-nyp>$54</s> $27 · instant access</small></span><a class="btn sm" data-buy href="#checkout">Get it</a></div>
 """
 
 PAGE_JS = f"""<script>(function(){{var els=document.querySelectorAll(".b-r");if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){{els.forEach(function(e){{e.classList.add("in")}});return}}var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add("in");io.unobserve(e.target)}}}})}},{{rootMargin:"0px 0px -4% 0px"}});els.forEach(function(e){{io.observe(e)}})}})();</script>
