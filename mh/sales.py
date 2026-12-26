@@ -88,6 +88,8 @@ CSS += """
 .bru::before{content:'';position:absolute;z-index:-1;left:-.18em;right:-.18em;top:-.1em;bottom:-.14em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath fill='%23F2B57E' d='M8 30 C60 12 140 18 210 14 C280 10 350 8 394 22 C398 40 392 58 396 74 C340 92 260 86 190 90 C120 94 50 92 6 80 C2 62 10 46 8 30 Z'/%3E%3Cpath fill='%23F2B57E' opacity='.6' d='M20 14 C120 4 260 2 380 10 L382 16 C260 10 120 12 22 22 Z'/%3E%3Cpath fill='%23F2B57E' opacity='.6' d='M14 86 C120 98 280 96 388 84 L386 92 C280 102 120 104 16 94 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;clip-path:inset(0 100% 0 0)}
 .b-r.in .bru::before{animation:brush .55s cubic-bezier(.6,0,.3,1) .45s forwards}
 @media (prefers-reduced-motion:reduce){.bru::before{animation:none!important;clip-path:none}}
+.season{background:#1F2A2E;color:#fff;text-align:center;font-size:15px;line-height:1.4;padding:10px 16px}.season b{color:#FFB27A}
+.season-note{font-weight:700}
 .h-kick{display:table;margin:6px auto 12px;padding:6px 14px;border-radius:999px;background:#FFE1C2;color:#B84A00;font-weight:900;letter-spacing:1.4px}
 @media (min-width:900px){.hero2 .h-kick{margin-left:0}}
 @media (max-width:899px){.hero2{padding-bottom:6px!important}.b-story.school{padding-top:22px!important}}
@@ -324,6 +326,7 @@ def pic(key, alt, line, dark=False):
 
 
 HERO = f"""
+<div class="season"><b>School&rsquo;s back in January.</b> Start over the break, and the first morning back is the calm one.</div>
 <div class="pc-brand">Parenting Compass</div>
 <header class="hero hero2" id="top"><div class="wrap">
   <p class="h-kick">For moms of 5&ndash;10 year olds</p>
@@ -388,6 +391,7 @@ MID = f"""
     <li class="b-r"><span>Days 2&ndash;5</span><b>We Do</b>They lead, you coach. Stuck? You don&rsquo;t say the step, you say &ldquo;Check your picture.&rdquo;</li>
     <li class="b-r"><span>Days 6&ndash;21</span><b>You Do</b>They run it. You check the photo, not the child, and the reward or consequence does the rest.</li>
   </ol>
+  <p class="b-line b-r season-note">Starting over the break? Even better: the practice days are easiest with no school run.</p>
   {C()}
 </div></section>
 
@@ -433,7 +437,7 @@ MID = f"""
 
 OFFER_HTML = f"""
 <section class="b-story b-close" id="offer"><div class="wrap">
-  <p class="b-big b-r">Tomorrow can be<em class="b-2">the first calm one.</em></p>
+  <p class="b-big b-r">Make the first morning back<em class="b-2">the calm one.</em></p>
   <div class="b-price b-r">$27 <small>one-off · instant access · all 7 pieces</small></div>
   <div class="b-pay" id="checkout">
     <div class="b-pay-h">Secure checkout</div>
@@ -453,6 +457,7 @@ OFFER_HTML = f"""
 <section class="b-story" id="obstacles"><div class="wrap">
   <p class="c-k b-r">Questions parents ask</p>
   <div class="c-faq">
+    <details class="b-r"><summary>Should I wait until school starts again?</summary><p>No. Days 1&ndash;5 are practice together, and they&rsquo;re much easier on a slow holiday morning. Start this week, and by the first morning back they&rsquo;ll already know the routine.</p></details>
     <details class="b-r"><summary>My child has never done any of this alone.</summary><p>That&rsquo;s who it&rsquo;s for. Nothing is handed over until it&rsquo;s been shown (Day 1) and practiced together (Days 2&ndash;5), just like at school.</p></details>
     <details class="b-r"><summary>How much time does it take?</summary><p>About 10 extra minutes on each of the first five mornings, plus 20 minutes to read the playbook. From Day 6, a quick look at the photo.</p></details>
     <details class="b-r"><summary>What if it&rsquo;s not for us?</summary><p>Try it for 30 days. If your mornings aren&rsquo;t calmer, reply to your receipt email and get every cent back. No questions, no forms, and you keep everything.</p></details>
