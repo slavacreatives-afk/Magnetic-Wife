@@ -531,3 +531,14 @@ body{font:400 18px/1.7 var(--sans);color:var(--text);-webkit-font-smoothing:anti
  .hero2 .hero-promise{font-size:20px!important}
  .b-big{font-size:42px}
 }
+
+.c-stack li{align-items:flex-start}.c-stack img.c-cover{width:64px;height:auto;flex:0 0 64px;border-radius:6px;border:1px solid var(--line);box-shadow:0 8px 18px rgba(31,42,46,.14)}
+.c-look-k{margin-top:40px}.c-look{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:14px auto 30px}
+.c-look figure{margin:0}.c-look img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(31,42,46,.12);background:#fff}
+.c-look figcaption{font:700 13px/1.3 var(--sans);margin-top:8px;text-align:center}
+.c-swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px -22px 0;padding:6px 22px 22px;scroll-padding:0 22px;-webkit-overflow-scrolling:touch}
+.c-swipe figure{flex:0 0 min(80%,360px);margin:0;position:relative;scroll-snap-align:start;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px rgba(31,42,46,.16);aspect-ratio:4/5;background:#2A3538}
+.c-swipe img{display:block;width:100%;height:100%;object-fit:cover}
+.c-swipe figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(31,42,46,.9));color:#EDEFEA;font:500 13.5px/1.35 var(--sans);text-align:left}
+.c-swipe figcaption b{display:block;font:600 17px/1.2 var(--serif);color:#fff;margin-bottom:2px}
+.c-swipe-note{font-size:13px;color:var(--mute);margin:0}

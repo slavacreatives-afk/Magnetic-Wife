@@ -421,16 +421,23 @@ MID = f"""
 
 <section class="b-story b-blush" id="inside"><div class="wrap">
   <p class="c-k b-r">Everything you get</p>
-  <figure class="c-mock b-r"><img src="{IMG['mockup']}" width="1100" height="829" loading="lazy" decoding="async" alt="The playbook, the 21-day tracker, routine cards and the graduation certificate on a table"></figure>
+  <figure class="c-mock b-r"><img src="/img/mornings/bundle.webp" width="1100" height="900" loading="lazy" decoding="async" alt="The covers of all 7 pieces, with the morning routine strip, the 21-day tracker and the graduation certificate"></figure>
   <ul class="c-stack">
-    <li class="b-r"><span>01</span><div><b>The Handover Playbook</b>The 21 days step by step, including the Reward &amp; Consequence Finder: 30+ rewards, real consequences, and how to find your child&rsquo;s right combination. Versions for ages 5&ndash;7 and 8&ndash;10.</div></li>
-    <li class="b-r"><span>02</span><div><b>The 21-Day Morning Kit</b>Picture of Done cards, routine strips, tracker and graduation certificate.</div></li>
-    <li class="b-r"><span>03</span><div><b>The Chore Ownership Pack</b>The same handover for six everyday jobs.</div></li>
-    <li class="b-r"><span>+</span><div><b>Bonus: Day-3 Pushback Scripts</b>For &ldquo;I don&rsquo;t want to&rdquo;, stalling and tears.</div></li>
-    <li class="b-r"><span>+</span><div><b>Bonus: Say-This-Instead Cards</b>30 swaps, like &ldquo;Shoes on!&rdquo; to &ldquo;Check your picture.&rdquo;</div></li>
-    <li class="b-r"><span>+</span><div><b>Bonus: The When-It-Slips Plan</b>Back on track after a sick day or vacation.</div></li>
-    <li class="b-r"><span>+</span><div><b>Bonus: 2-Minute Rough-Morning Version</b>For the days you&rsquo;re all running late.</div></li>
+    <li class="b-r"><img class="c-cover" src="/img/mornings/piece-1.webp" width="264" height="342" loading="lazy" decoding="async" alt="Cover of The Handover Playbook"><div><b>The Handover Playbook</b>The 21 days step by step, including the Reward &amp; Consequence Finder: 30+ rewards, real consequences, and how to find your child&rsquo;s right combination. Versions for ages 5&ndash;7 and 8&ndash;10.</div></li>
+    <li class="b-r"><img class="c-cover" src="/img/mornings/piece-2.webp" width="264" height="342" loading="lazy" decoding="async" alt="Cover of The 21-Day Morning Kit"><div><b>The 21-Day Morning Kit</b>Picture of Done cards, routine strips, tracker and graduation certificate.</div></li>
+    <li class="b-r"><img class="c-cover" src="/img/mornings/piece-3.webp" width="264" height="342" loading="lazy" decoding="async" alt="Cover of The Chore Ownership Pack"><div><b>The Chore Ownership Pack</b>The same handover for six everyday jobs.</div></li>
+    <li class="b-r"><img class="c-cover" src="/img/mornings/piece-4.webp" width="264" height="342" loading="lazy" decoding="async" alt="Cover of Day-3 Pushback Scripts"><div><b>Bonus: Day-3 Pushback Scripts</b>For &ldquo;I don&rsquo;t want to&rdquo;, stalling and tears.</div></li>
+    <li class="b-r"><img class="c-cover" src="/img/mornings/piece-5.webp" width="264" height="342" loading="lazy" decoding="async" alt="Cover of Say-This-Instead Cards"><div><b>Bonus: Say-This-Instead Cards</b>30 swaps, like &ldquo;Shoes on!&rdquo; to &ldquo;Check your picture.&rdquo;</div></li>
+    <li class="b-r"><img class="c-cover" src="/img/mornings/piece-6.webp" width="264" height="342" loading="lazy" decoding="async" alt="Cover of The When-It-Slips Plan"><div><b>Bonus: The When-It-Slips Plan</b>Back on track after a sick day or vacation.</div></li>
+    <li class="b-r"><img class="c-cover" src="/img/mornings/piece-7.webp" width="264" height="342" loading="lazy" decoding="async" alt="Cover of 2-Minute Rough-Morning Version"><div><b>Bonus: 2-Minute Rough-Morning Version</b>For the days you&rsquo;re all running late.</div></li>
   </ul>
+  <p class="c-k b-r c-look-k">Look inside the Morning Kit</p>
+  <div class="c-look b-r">
+    <figure><img src="/img/mornings/page-routine.webp" width="571" height="739" loading="lazy" decoding="async" alt='The "My morning" routine strip with ten picture steps and boxes to check'><figcaption>Morning routine strip</figcaption></figure>
+    <figure><img src="/img/mornings/page-cards.webp" width="571" height="739" loading="lazy" decoding="async" alt='Cut-out picture step cards such as Get dressed, Shoes on and Brush teeth'><figcaption>Step cards</figcaption></figure>
+    <figure><img src="/img/mornings/page-tracker.webp" width="571" height="739" loading="lazy" decoding="async" alt='The "My 21 days" tracker page'><figcaption>21-day tracker</figcaption></figure>
+    <figure><img src="/img/mornings/page-certificate.webp" width="571" height="739" loading="lazy" decoding="async" alt='The Morning Graduate certificate'><figcaption>Graduation certificate</figcaption></figure>
+  </div>
   <!-- [PLACEHOLDER: real buyer testimonials go here once they arrive. Never invented ones.] -->
   <div class="c-value b-r">
     <div><span>A session with a parenting coach</span><b>often $75+</b></div>
@@ -473,6 +480,19 @@ OFFER_HTML = f"""
       <li><b>Secure checkout by Whop.</b> Apple Pay, Google Pay, card or PayPal.</li>
     </ul>
   </div>
+</div></section>
+
+<section class="b-story c-goals" id="goals"><div class="wrap">
+  <p class="c-k b-r">What you&rsquo;re working toward</p>
+  <p class="b-big b-r">Picture the morning<em class="b-2">they run themselves.</em></p>
+  <div class="c-swipe b-r" tabindex="0" aria-label="Five pictures of the goal. Swipe to see more.">
+    <figure><img src="/img/mornings/goal-1.webp" width="720" height="900" loading="lazy" decoding="async" alt="A girl ties her own sneakers on the entry bench while her mom holds a mug of coffee"><figcaption><b>Laces, done</b>You just hold the coffee.</figcaption></figure>
+    <figure><img src="/img/mornings/goal-2.webp" width="720" height="900" loading="lazy" decoding="async" alt="A boy with his backpack on opens the front door, a school bus down the street"><figcaption><b>Out the door</b>Backpack on, door open, bus coming.</figcaption></figure>
+    <figure><img src="/img/mornings/goal-3.webp" width="720" height="900" loading="lazy" decoding="async" alt="Two children put on their own boots in the mudroom"><figcaption><b>Both of them</b>Boots on by themselves.</figcaption></figure>
+    <figure><img src="/img/mornings/goal-4.webp" width="720" height="900" loading="lazy" decoding="async" alt="A boy packs his own school bag at the kitchen island"><figcaption><b>Bag packed</b>Their job now, not yours.</figcaption></figure>
+    <figure><img src="/img/mornings/goal-5.webp" width="720" height="900" loading="lazy" decoding="async" alt="A girl walks down the porch steps to school, seen from the doorway"><figcaption><b>Off they go</b>No shouting on the way out.</figcaption></figure>
+  </div>
+  <p class="c-swipe-note b-r">Swipe &rarr; These pictures show the goal; they aren&rsquo;t customer photos. Every child moves at their own pace.</p>
 </div></section>
 
 <section class="b-story" id="obstacles"><div class="wrap">
@@ -550,6 +570,19 @@ PRIVACY = f"""<main class="simple"><div class="wrap"><h1>Privacy notice</h1>
 <h2>Your rights</h2><p>You can ask us to access, correct or delete your information at any time by emailing {M}.</p>
 <h2>Children</h2><p>This page is for adults. If you believe a child has given us information, contact {M} and we'll delete it.</p>
 </div></main>"""
+
+CSS += """
+.c-stack li{align-items:flex-start}.c-stack img.c-cover{width:64px;height:auto;flex:0 0 64px;border-radius:6px;border:1px solid var(--line);box-shadow:0 8px 18px rgba(31,42,46,.14)}
+.c-look-k{margin-top:40px}.c-look{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:14px auto 30px}
+.c-look figure{margin:0}.c-look img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(31,42,46,.12);background:#fff}
+.c-look figcaption{font:700 13px/1.3 var(--sans);margin-top:8px;text-align:center}
+.c-swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px -22px 0;padding:6px 22px 22px;scroll-padding:0 22px;-webkit-overflow-scrolling:touch}
+.c-swipe figure{flex:0 0 min(80%,360px);margin:0;position:relative;scroll-snap-align:start;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px rgba(31,42,46,.16);aspect-ratio:4/5;background:#2A3538}
+.c-swipe img{display:block;width:100%;height:100%;object-fit:cover}
+.c-swipe figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(31,42,46,.9));color:#EDEFEA;font:500 13.5px/1.35 var(--sans);text-align:left}
+.c-swipe figcaption b{display:block;font:600 17px/1.2 var(--serif);color:#fff;margin-bottom:2px}
+.c-swipe-note{font-size:13px;color:var(--mute);margin:0}
+"""
 
 BODY = HERO + MID + OFFER_HTML
 
