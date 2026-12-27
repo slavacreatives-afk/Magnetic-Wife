@@ -452,7 +452,7 @@ MID = f"""
 OFFER_HTML = f"""
 <section class="b-story b-close" id="offer"><div class="wrap">
   <p class="b-big b-r">Make the first morning back<em class="b-2">the calm one.</em></p>
-  <div class="b-price b-r">$27 <small>one-off · instant access · all 7 pieces</small></div>
+  <div class="b-price b-r">$27 <small>one-off · instant access · all 7 pieces · plus sales tax where it applies</small></div>
   <div class="b-pay" id="checkout">
     <div class="b-pay-h">Secure checkout</div>
     <p class="b-pay-t">Start small this weekend. <em>Day 1 is one photo.</em></p>
