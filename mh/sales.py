@@ -408,6 +408,19 @@ MID = f"""
   {C()}
 </div></section>
 
+<section class="b-story c-goals" id="goals"><div class="wrap">
+  <p class="c-k b-r">What you&rsquo;re working toward</p>
+  <p class="b-big b-r">Picture the morning<em class="b-2">they run themselves.</em></p>
+  <div class="c-swipe b-r" tabindex="0" aria-label="Five pictures of the goal. Swipe to see more.">
+    <figure><img src="/img/mornings/goal-1.webp" width="720" height="900" loading="lazy" decoding="async" alt="A girl ties her own sneakers on the entry bench while her mom holds a mug of coffee"><figcaption><b>Laces, done</b>You just hold the coffee.</figcaption></figure>
+    <figure><img src="/img/mornings/goal-2.webp" width="720" height="900" loading="lazy" decoding="async" alt="A boy with his backpack on opens the front door, a school bus down the street"><figcaption><b>Out the door</b>Backpack on, door open, bus coming.</figcaption></figure>
+    <figure><img src="/img/mornings/goal-3.webp" width="720" height="900" loading="lazy" decoding="async" alt="Two children put on their own boots in the mudroom"><figcaption><b>Both of them</b>Boots on by themselves.</figcaption></figure>
+    <figure><img src="/img/mornings/goal-4.webp" width="720" height="900" loading="lazy" decoding="async" alt="A boy packs his own school bag at the kitchen island"><figcaption><b>Bag packed</b>Their job now, not yours.</figcaption></figure>
+    <figure><img src="/img/mornings/goal-5.webp" width="720" height="900" loading="lazy" decoding="async" alt="A girl walks down the porch steps to school, seen from the doorway"><figcaption><b>Off they go</b>No shouting on the way out.</figcaption></figure>
+  </div>
+  <p class="c-swipe-note b-r">Swipe &rarr; These pictures show the goal; they aren&rsquo;t customer photos. Every child moves at their own pace.</p>
+</div></section>
+
 <section class="b-story b-night" id="try"><div class="wrap">
   <p class="c-k c-k-light b-r">Try Day 1 tonight, free</p>
   <div class="c-sample b-r">
@@ -480,19 +493,6 @@ OFFER_HTML = f"""
       <li><b>Secure checkout by Whop.</b> Apple Pay, Google Pay, card or PayPal.</li>
     </ul>
   </div>
-</div></section>
-
-<section class="b-story c-goals" id="goals"><div class="wrap">
-  <p class="c-k b-r">What you&rsquo;re working toward</p>
-  <p class="b-big b-r">Picture the morning<em class="b-2">they run themselves.</em></p>
-  <div class="c-swipe b-r" tabindex="0" aria-label="Five pictures of the goal. Swipe to see more.">
-    <figure><img src="/img/mornings/goal-1.webp" width="720" height="900" loading="lazy" decoding="async" alt="A girl ties her own sneakers on the entry bench while her mom holds a mug of coffee"><figcaption><b>Laces, done</b>You just hold the coffee.</figcaption></figure>
-    <figure><img src="/img/mornings/goal-2.webp" width="720" height="900" loading="lazy" decoding="async" alt="A boy with his backpack on opens the front door, a school bus down the street"><figcaption><b>Out the door</b>Backpack on, door open, bus coming.</figcaption></figure>
-    <figure><img src="/img/mornings/goal-3.webp" width="720" height="900" loading="lazy" decoding="async" alt="Two children put on their own boots in the mudroom"><figcaption><b>Both of them</b>Boots on by themselves.</figcaption></figure>
-    <figure><img src="/img/mornings/goal-4.webp" width="720" height="900" loading="lazy" decoding="async" alt="A boy packs his own school bag at the kitchen island"><figcaption><b>Bag packed</b>Their job now, not yours.</figcaption></figure>
-    <figure><img src="/img/mornings/goal-5.webp" width="720" height="900" loading="lazy" decoding="async" alt="A girl walks down the porch steps to school, seen from the doorway"><figcaption><b>Off they go</b>No shouting on the way out.</figcaption></figure>
-  </div>
-  <p class="c-swipe-note b-r">Swipe &rarr; These pictures show the goal; they aren&rsquo;t customer photos. Every child moves at their own pace.</p>
 </div></section>
 
 <section class="b-story" id="obstacles"><div class="wrap">
