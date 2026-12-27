@@ -542,3 +542,6 @@ body{font:400 18px/1.7 var(--sans);color:var(--text);-webkit-font-smoothing:anti
 .c-swipe figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(31,42,46,.9));color:#EDEFEA;font:500 13.5px/1.35 var(--sans);text-align:left}
 .c-swipe figcaption b{display:block;font:600 17px/1.2 var(--serif);color:#fff;margin-bottom:2px}
 .c-swipe-note{font-size:13px;color:var(--mute);margin:0}
+
+.c-guar{margin:12px 0 14px;padding:10px 12px;border:1.5px dashed var(--gold);border-radius:12px;font-size:14px;line-height:1.45;text-align:center}
+.c-assure{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute);text-align:center}

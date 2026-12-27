@@ -478,20 +478,11 @@ OFFER_HTML = f"""
     <p class="b-pay-t">Start small this weekend. <em>Day 1 is one photo.</em></p>
   <p class="nyny" data-nyp>New Year, New Mornings</p>
   <p class="nyp" data-nyp><b>Half price this weekend.</b> $27 until Sunday midnight (Pacific), $54 from Monday. <span class="cd" data-cd></span></p>
-  <ol class="nyp-plan" data-nyp>
-    <li><span>This weekend</span>Day 1: take the Picture of Done together.</li>
-    <li><span>Mon 28 &ndash; Thu 31 Dec</span>Days 2&ndash;5: practice over the break, no school run.</li>
-    <li><span>First morning back</span>They lead the routine. You hold the coffee.</li>
-  </ol>
-    <div class="b-seal b-seal-top" id="guarantee"><span class="b-shield" aria-hidden="true">🛡</span><b>100% Money-Back Guarantee</b><span>Don&rsquo;t see results within 30 days? Get every cent back. No questions asked.</span></div>
+    <p class="c-guar" id="guarantee"><span aria-hidden="true">🛡</span> <b>30-day money-back guarantee.</b> Don&rsquo;t see results? Every cent back, no questions asked.</p>
     <div id="whop-checkout"></div>
     <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get the playbook: <s class="was" data-nyp>$54</s> $27</a></div>
     <p class="alt-pay"><a data-checkout-link href="https://whop.com/checkout/plan_OOD1fKLEEKfkb/">Checkout not loading? Pay on Whop&rsquo;s secure page &rarr;</a></p>
-    <ul class="b-assure">
-      <li><b>Print at home or use a tablet.</b> Every piece is a PDF.</li>
-      <li><b>Instant access</b> to all 7 pieces. One payment, no subscription.</li>
-      <li><b>Secure checkout by Whop.</b> Apple Pay, Google Pay, card or PayPal.</li>
-    </ul>
+    <p class="c-assure">Instant access to all 7 PDFs · Print or tablet · One payment, no subscription · Secure checkout by Whop</p>
   </div>
 </div></section>
 
@@ -582,6 +573,11 @@ CSS += """
 .c-swipe figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(31,42,46,.9));color:#EDEFEA;font:500 13.5px/1.35 var(--sans);text-align:left}
 .c-swipe figcaption b{display:block;font:600 17px/1.2 var(--serif);color:#fff;margin-bottom:2px}
 .c-swipe-note{font-size:13px;color:var(--mute);margin:0}
+"""
+
+CSS += """
+.c-guar{margin:12px 0 14px;padding:10px 12px;border:1.5px dashed var(--gold);border-radius:12px;font-size:14px;line-height:1.45;text-align:center}
+.c-assure{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute);text-align:center}
 """
 
 BODY = HERO + MID + OFFER_HTML
