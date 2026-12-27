@@ -317,7 +317,7 @@ def page(title, desc, body, scripts="", head=""):
 </head><body>
 {body}
 <footer class="foot"><div class="wrap">
-<div class="f-brand">Parenting Compass</div>
+<div class="f-brand">Life Compass</div>
 <p>This is a parenting guide, not medical, psychological or professional advice. Every child is different, and results vary. Research findings are summarised from the published studies named on this page, which did not test this product. If your child has a diagnosed condition, or you're worried about their development or wellbeing, please speak to their doctor.</p>
 <p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{BASE}/privacy/">Privacy</a> · © 2026</p>
 </div></footer>
@@ -452,7 +452,7 @@ MID = f"""
 OFFER_HTML = f"""
 <section class="b-story b-close" id="offer"><div class="wrap">
   <p class="b-big b-r">Make the first morning back<em class="b-2">the calm one.</em></p>
-  <div class="b-price b-r">$27 <small>one-off · instant access · all 7 pieces · plus sales tax where it applies</small></div>
+  <div class="b-price b-r">$27 <small>one-off · instant access · all 7 pieces</small></div>
   <div class="b-pay" id="checkout">
     <div class="b-pay-h">Secure checkout</div>
     <p class="b-pay-t">Start small this weekend. <em>Day 1 is one photo.</em></p>
