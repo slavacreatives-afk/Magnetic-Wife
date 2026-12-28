@@ -336,7 +336,7 @@ def pic(key, alt, line, dark=False):
 
 
 HERO = f"""
-<div class="season" data-nyp><b>New Year, New Mornings:</b> half price this weekend. $27 until Sunday midnight (Pacific), $54 from Monday. <span class="cd" data-cd></span></div>
+<div class="season" data-nyp><b>New Year, New Mornings:</b> half price. $27 until Tuesday midnight (Pacific), $54 from Wednesday. <span class="cd" data-cd></span></div>
 <header class="hero hero2" id="top"><div class="wrap">
   <p class="h-kick">For moms of 5&ndash;10 year olds</p>
   <h1 id="hero-h1">In 21 Days, They&rsquo;ll Get Ready For School <em><span class="ul">All By</span> <span class="ul ul2">Themselves.</span></em></h1>
@@ -345,11 +345,11 @@ HERO = f"""
     <figure><img src="/img/mornings/hero-day21.webp" alt="7:50 on a school morning, seen from Mom's side with a mug of coffee in her hand: her son sits on the bottom stair putting on his own school shoes, bag packed beside him" fetchpriority="high" decoding="async" width="900" height="1125"><figcaption><b>Day 21, 7:50</b>Shoes on. Bag packed. Coffee still hot.</figcaption></figure>
   </div>
   <script>(function(){{var h=document.getElementById("hero-h1");if(h)setTimeout(function(){{h.classList.add("go")}},450)}})();</script>
-  <script>(function(){{var end=Date.parse("2026-12-28T08:00:00Z");function t(){{var ms=end-Date.now(),els=document.querySelectorAll("[data-nyp]");if(ms<=0){{for(var i=0;i<els.length;i++)els[i].hidden=true;return}}var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sec=Math.floor(ms%6e4/1e3),txt="Ends in "+(d?d+"d ":"")+h+"h "+m+"m "+(sec<10?"0":"")+sec+"s",c=document.querySelectorAll("[data-cd]");for(var j=0;j<c.length;j++)c[j].textContent=txt;setTimeout(t,1000)}}if(document.readyState!="loading")t();else document.addEventListener("DOMContentLoaded",t)}})();</script>
+  <script>(function(){{var end=Date.parse("2026-12-30T08:00:00Z");function t(){{var ms=end-Date.now(),els=document.querySelectorAll("[data-nyp]");if(ms<=0){{for(var i=0;i<els.length;i++)els[i].hidden=true;return}}var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sec=Math.floor(ms%6e4/1e3),txt="Ends in "+(d?d+"d ":"")+h+"h "+m+"m "+(sec<10?"0":"")+sec+"s",c=document.querySelectorAll("[data-cd]");for(var j=0;j<c.length;j++)c[j].textContent=txt;setTimeout(t,1000)}}if(document.readyState!="loading")t();else document.addEventListener("DOMContentLoaded",t)}})();</script>
   <div class="b-cta"><a class="btn" data-buy href="#checkout">Get the playbook: <s class="was" data-nyp>$54</s> $27</a></div>
   <div class="b-trust">Instant access · Print or tablet · 30-day money-back promise</div>
   <p class="b-trust nyny" data-nyp>New Year, New Mornings</p>
-  <div class="b-trust hero-nyp" data-nyp><b>Half price this weekend:</b> $27, then $54 from Monday. <span class="cd" data-cd></span></div>
+  <div class="b-trust hero-nyp" data-nyp><b>Half price:</b> $27, then $54 from Wednesday. <span class="cd" data-cd></span></div>
   <p class="b-trust hn2" data-nyp>Start small this weekend, and they&rsquo;re ready before school starts.</p>
 </div></header>
 
@@ -455,7 +455,7 @@ MID = f"""
   <div class="c-value b-r">
     <div><span>A session with a parenting coach</span><b>often $75+</b></div>
     <div class="c-value-us"><span>The playbook, all 7 pieces</span><b>$27 once</b></div>
-    <div data-nyp><span>The same playbook from Monday 28 Dec</span><b>$54</b></div>
+    <div data-nyp><span>The same playbook from Wednesday 30 Dec</span><b>$54</b></div>
   </div>
   <p class="c-note b-r">Every child moves at their own pace. Not a replacement for professional help: if your child has a diagnosed condition, please talk to their doctor or a specialist first.</p>
   <div class="ba-slide b-r" id="ba" style="--x:50%">
@@ -477,7 +477,7 @@ OFFER_HTML = f"""
     <div class="b-pay-h">Secure checkout</div>
     <p class="b-pay-t">Start small this weekend. <em>Day 1 is one photo.</em></p>
   <p class="nyny" data-nyp>New Year, New Mornings</p>
-  <p class="nyp" data-nyp><b>Half price this weekend.</b> $27 until Sunday midnight (Pacific), $54 from Monday. <span class="cd" data-cd></span></p>
+  <p class="nyp" data-nyp><b>Half price.</b> $27 until Tuesday midnight (Pacific), $54 from Wednesday. <span class="cd" data-cd></span></p>
     <p class="c-guar" id="guarantee"><span aria-hidden="true">🛡</span> <b>30-day money-back guarantee.</b> Don&rsquo;t see results? Every cent back, no questions asked.</p>
     <div id="whop-checkout"></div>
     <div id="checkout-fallback"><a class="btn" data-checkout-link href="#checkout">Get the playbook: <s class="was" data-nyp>$54</s> $27</a></div>
