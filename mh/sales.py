@@ -350,7 +350,7 @@ HERO = f"""
   <div class="b-trust">Instant access · Print or tablet · 30-day money-back promise</div>
   <p class="b-trust nyny" data-nyp>New Year, New Mornings</p>
   <div class="b-trust hero-nyp" data-nyp><b>Half price:</b> $27, then $54 from Wednesday. <span class="cd" data-cd></span></div>
-  <p class="b-trust hn2" data-nyp>Start small this weekend, and they&rsquo;re ready before school starts.</p>
+  <p class="b-trust hn2" data-nyp>Start small this week, and they&rsquo;re ready before school starts.</p>
 </div></header>
 
 <section class="b-story school"><div class="wrap">
@@ -475,7 +475,7 @@ OFFER_HTML = f"""
   <div class="b-price b-r">$27 <small>one-off · instant access · all 7 pieces</small></div>
   <div class="b-pay" id="checkout">
     <div class="b-pay-h">Secure checkout</div>
-    <p class="b-pay-t">Start small this weekend. <em>Day 1 is one photo.</em></p>
+    <p class="b-pay-t">Start small this week. <em>Day 1 is one photo.</em></p>
   <p class="nyny" data-nyp>New Year, New Mornings</p>
   <p class="nyp" data-nyp><b>Half price.</b> $27 until Tuesday midnight (Pacific), $54 from Wednesday. <span class="cd" data-cd></span></p>
     <p class="c-guar" id="guarantee"><span aria-hidden="true">🛡</span> <b>30-day money-back guarantee.</b> Don&rsquo;t see results? Every cent back, no questions asked.</p>
